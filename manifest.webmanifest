@@ -1,0 +1,33 @@
+{
+  "name": "KDMP Kecamatan Jatibarang — Indramayu",
+  "short_name": "KDMP Jatibarang",
+  "description": "Portal Induk, 6 Layanan Desa & Multi-Storefront Koperasi Desa/Kelurahan Merah Putih Kecamatan Jatibarang, Kabupaten Indramayu.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#991B1B",
+  "background_color": "#FFFFFF",
+  "lang": "id-ID",
+  "categories": ["business", "shopping", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

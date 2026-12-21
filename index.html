@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#991B1B" />
+  <meta name="description" content="Portal Induk, 6 Layanan Desa & Multi-Storefront Koperasi Desa/Kelurahan Merah Putih (KDMP) Kecamatan Jatibarang, Kabupaten Indramayu." />
+  <title>KDMP Kecamatan Jatibarang — Portal Layanan Desa &amp; Katalog Mangga Gedong Gincu</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kdmp: {
+              primary: '#991B1B',
+              secondary: '#B91C1C',
+              accent: '#DC2626',
+              mango: '#D97706',
+              surface: '#F8FAFC',
+              ink: '#0F172A',
+              muted: '#475569'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Prevent mobile floating pill overlap */
+    @media (max-width: 767px) {
+      main { padding-bottom: 5.75rem; }
+      footer { padding-bottom: 6.5rem; }
+    }
+  </style>
+</head>
+<body class="bg-kdmp-surface text-kdmp-ink antialiased selection:bg-red-100 selection:text-red-900">
+  <!-- Skip to Content (A11y) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-kdmp-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold">
+    Lewati ke konten utama
+  </a>
+
+  <!-- TOP NAVIGATION (3 Breakpoints: Mobile Slim, Tablet Compact, Desktop Full) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#/" class="flex items-center gap-2.5 min-w-0 group" aria-label="Beranda KDMP Kecamatan Jatibarang">
+        <span class="w-10 h-10 rounded-xl bg-kdmp-primary text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-kdmp-secondary transition">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="24" height="24" rx="6" fill="#FFFFFF"/>
+            <rect x="7" y="7" width="18" height="9" rx="2.5" fill="#B91C1C"/>
+            <circle cx="16" cy="21" r="3.5" fill="#D97706"/>
+          </svg>
+        </span>
+        <div class="truncate">
+          <div class="text-sm sm:text-base font-extrabold tracking-tight text-kdmp-ink leading-tight truncate">KDMP Jatibarang</div>
+          <div class="text-[11px] font-medium text-kdmp-muted leading-tight truncate">Koperasi Merah Putih • Indramayu</div>
+        </div>
+      </a>
+
+      <!-- Tablet Nav (768px - 1023px): Compact Top Navigation, NO bottom pill -->
+      <nav aria-label="Navigasi Tablet" class="hidden md:flex lg:hidden items-center gap-1">
+        <a href="#/" data-nav="/" class="nav-link px-2.5 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Beranda</a>
+        <a href="#/layanan" data-nav="/layanan" class="nav-link px-2.5 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Layanan</a>
+        <a href="#/katalog" data-nav="/katalog" class="nav-link px-2.5 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Katalog</a>
+        <a href="#/unit/krasak" data-nav="/unit" class="nav-link px-2.5 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Unit Desa</a>
+        <a href="#/trace" data-nav="/trace" class="nav-link px-2.5 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Trace QR</a>
+        <button type="button" id="btn-tablet-more" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-slate-100 flex items-center gap-1" aria-label="Buka menu halaman lainnya">
+          Lainnya <i data-lucide="chevron-down" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        </button>
+      </nav>
+
+      <!-- Desktop Nav (>=1024px): Full Horizontal Navbar -->
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-0.5">
+        <a href="#/" data-nav="/" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_home">Beranda</a>
+        <a href="#/tentang" data-nav="/tentang" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_about">Tentang</a>
+        <a href="#/layanan" data-nav="/layanan" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_services">Layanan</a>
+        <a href="#/katalog" data-nav="/katalog" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_catalog">Katalog</a>
+        <a href="#/unit/krasak" data-nav="/unit" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_units">Unit Desa</a>
+        <a href="#/trace" data-nav="/trace" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_trace">Trace QR</a>
+        <a href="#/b2b" data-nav="/b2b" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_b2b">B2B</a>
+        <a href="#/galeri" data-nav="/galeri" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_gallery">Galeri</a>
+        <a href="#/artikel" data-nav="/artikel" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_news">Artikel</a>
+        <a href="#/kontak" data-nav="/kontak" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_contact">Kontak</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Toggle (Real ID/EN UI switch, no overlay widget) -->
+        <button type="button" id="btn-lang-toggle" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100 transition" aria-label="Ganti bahasa tampilan Indonesia atau Inggris">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-kdmp-primary" aria-hidden="true"></i>
+          <span id="lang-label">ID</span>
+        </button>
+
+        <!-- Mobile quick search -->
+        <button type="button" id="btn-mobile-search" class="md:hidden p-2 rounded-lg text-kdmp-ink hover:bg-slate-100" aria-label="Cari produk katalog">
+          <i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+
+        <!-- Cart Button -->
+        <button type="button" id="btn-open-cart" class="relative p-2 rounded-lg border border-slate-200 text-kdmp-ink hover:border-kdmp-primary hover:text-kdmp-primary transition" aria-label="Buka keranjang belanja">
+          <i data-lucide="shopping-cart" class="w-5 h-5" aria-hidden="true"></i>
+          <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-kdmp-accent text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Admin shortcut (tablet/desktop) -->
+        <a href="#/login" class="hidden md:inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-kdmp-ink hover:bg-slate-100 transition" aria-label="Masuk Panel Admin KDMP">
+          <i data-lucide="shield-check" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i>
+          <span>Admin</span>
+        </a>
+
+        <!-- Desktop Primary CTA -->
+        <a href="#/kontak" class="hidden lg:inline-flex whitespace-nowrap items-center gap-1.5 px-3 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold shadow-sm transition" data-i18n="cta_join">
+          Gabung / Kemitraan
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle PWA Install Banner -->
+  <div id="pwa-install-bar" class="bg-red-950 text-white text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white/15 text-amber-300 shrink-0">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        </span>
+        <span><strong>Aplikasi PWA KDMP Jatibarang</strong> — Pasang di layar utama ponsel untuk akses cepat layanan desa &amp; katalog.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-install-pwa" class="px-3 py-1 rounded-lg bg-white text-kdmp-primary font-bold text-xs hover:bg-red-50 transition">
+          Pasang Aplikasi KDMP
+        </button>
+        <button type="button" id="btn-ios-guide" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition">
+          Panduan iOS
+        </button>
+        <button type="button" id="btn-dismiss-pwa" class="p-1 rounded-md hover:bg-white/15 text-white/90" aria-label="Tutup banner pemasangan aplikasi">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEWPORT -->
+  <main id="main-content" class="min-h-[70vh]"></main>
+
+  <!-- FOOTER (Lengkap sesuai Bagian 7 PRD) -->
+  <footer class="bg-slate-900 text-slate-200 border-t border-slate-800 mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-9 h-9 rounded-lg bg-kdmp-primary text-white flex items-center justify-center font-black text-sm">MP</span>
+            <div>
+              <div class="font-bold text-white leading-tight">KDMP Kecamatan Jatibarang</div>
+              <div class="text-xs text-slate-400">Kabupaten Indramayu, Jawa Barat</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Portal Induk, 6 Layanan Desa &amp; Multi-Storefront Koperasi Desa/Kelurahan Merah Putih Kecamatan Jatibarang berdasarkan Inpres No. 9 Tahun 2025.
+          </p>
+          <a href="https://websitemanggagincuindramayu.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+            Portal Mangga Gedong Gincu Indramayu
+            <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Navigasi Portal</h2>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#/layanan" class="text-slate-300 hover:text-white transition">Layanan KDMP (6 Pilar)</a></li>
+            <li><a href="#/katalog" class="text-slate-300 hover:text-white transition">Katalog Bibit–Olahan &amp; Unit</a></li>
+            <li><a href="#/unit/krasak" class="text-slate-300 hover:text-white transition">Desa / Unit KDMP</a></li>
+            <li><a href="#/galeri" class="text-slate-300 hover:text-white transition">Galeri Kegiatan</a></li>
+            <li><a href="#/artikel" class="text-slate-300 hover:text-white transition">Artikel &amp; Pengumuman</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Ekosistem &amp; Kemitraan</h2>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#/tentang" class="text-slate-300 hover:text-white transition">Tentang KDMP &amp; Mangga IG</a></li>
+            <li><a href="#/trace" class="text-slate-300 hover:text-white transition">Cek QR Traceability Batch</a></li>
+            <li><a href="#/b2b" class="text-slate-300 hover:text-white transition">Kemitraan Grosir, Ekspor &amp; RFQ</a></li>
+            <li><a href="#/kontak" class="text-slate-300 hover:text-white transition">Daftar Anggota &amp; Kontak</a></li>
+            <li><a href="#/login" class="text-slate-300 hover:text-white transition">Panel Admin &amp; CMS Pengurus</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Sekretariat Kecamatan</h2>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-red-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span>[Alamat Sekretariat KDMP Kecamatan Jatibarang, Kabupaten Indramayu]</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-red-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span>WA / Telepon Sekretariat: [Nomor WA Sekretariat]</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-red-400 shrink-0 mt-0.5" aria-hidden="true"></i>
+              <span>Senin–Sabtu, 08.00–16.00 WIB</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; 2026 KDMP Kecamatan Jatibarang, Kabupaten Indramayu. Seluruh hak cipta dilindungi.</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="button" id="btn-open-privacy" class="hover:text-white underline underline-offset-4">Kebijakan Privasi</button>
+          <button type="button" id="btn-open-terms" class="hover:text-white underline underline-offset-4">Syarat Layanan</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE FLOATING PILL BOTTOM NAVIGATION (<768px ONLY) -->
+  <nav aria-label="Navigasi Cepat Mobile" class="md:hidden fixed bottom-3 inset-x-3 z-40">
+    <div class="bg-slate-900/95 backdrop-blur-md text-white rounded-full shadow-2xl border border-slate-700/80 px-2 py-1.5 grid grid-cols-5 items-center">
+      <a href="#/" data-mnav="/" class="mnav-link flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white">
+        <i data-lucide="home" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+        <span>Beranda</span>
+      </a>
+      <a href="#/layanan" data-mnav="/layanan" class="mnav-link flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white">
+        <i data-lucide="grid-2x2" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+        <span>Layanan</span>
+      </a>
+      <a href="#/katalog" data-mnav="/katalog" class="mnav-link flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white">
+        <i data-lucide="shopping-bag" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+        <span>Katalog</span>
+      </a>
+      <a href="#/trace" data-mnav="/trace" class="mnav-link flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white">
+        <i data-lucide="qr-code" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+        <span>Trace QR</span>
+      </a>
+      <button type="button" id="btn-mobile-more" class="flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white" aria-label="Buka menu lainnya">
+        <i data-lucide="menu" class="w-4 h-4 mb-0.5" aria-hidden="true"></i>
+        <span>Lainnya</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MORE MENU DRAWER (Mobile & Tablet) -->
+  <div id="more-sheet" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end md:items-start md:justify-end">
+    <div role="dialog" aria-modal="true" aria-labelledby="more-sheet-title" class="bg-white w-full md:w-80 md:mt-16 md:mr-4 rounded-t-3xl md:rounded-2xl p-5 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="more-sheet-title" class="text-base font-bold text-kdmp-ink">Menu Portal KDMP</h2>
+        <button type="button" id="btn-close-more" class="p-2 rounded-lg text-kdmp-muted hover:bg-slate-100" aria-label="Tutup menu lainnya">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 gap-1.5 text-sm font-semibold">
+        <a href="#/tentang" class="more-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="info" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i> Tentang KDMP &amp; Mangga IG</a>
+        <a href="#/unit/krasak" class="more-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="store" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i> Multi-Storefront Unit Desa</a>
+        <a href="#/b2b" class="more-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="briefcase" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i> Kemitraan B2B, Ekspor &amp; RFQ</a>
+        <a href="#/galeri" class="more-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="image" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i> Galeri Kegiatan</a>
+        <a href="#/artikel" class="more-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="newspaper" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i> Berita &amp; Pengumuman</a>
+        <a href="#/kontak" class="more-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="phone-call" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i> Kontak &amp; Daftar Anggota</a>
+        <a href="#/login" class="more-link flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100 text-kdmp-ink"><i data-lucide="shield-check" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i> Panel Admin &amp; CMS</a>
+        <button type="button" id="btn-more-lang" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-100 text-kdmp-ink text-left">
+          <i data-lucide="globe" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i> Ganti Bahasa (ID / EN)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER (1 Transaksi = 1 Unit KDMP + Checkout WA + QRIS Resmi Unit) -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex justify-end">
+    <div role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 id="cart-drawer-title" class="text-base font-extrabold text-kdmp-ink">Keranjang Belanja KDMP</h2>
+          <p id="cart-unit-indicator" class="text-xs font-medium text-kdmp-muted">Aturan: 1 transaksi = 1 unit desa KDMP</p>
+        </div>
+        <button type="button" id="btn-close-cart" class="p-2 rounded-lg text-kdmp-muted hover:bg-slate-100" aria-label="Tutup keranjang belanja">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="cart-body" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div id="cart-footer" class="p-4 border-t border-slate-200 bg-slate-50 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- UNIVERSAL IN-PAGE MODAL (Unit Switch Confirm, Testimoni, Lightbox, iOS Guide, Legal) -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="app-modal-title" class="bg-white rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between gap-3 sticky top-0 bg-white z-10">
+        <h2 id="app-modal-title" class="text-base sm:text-lg font-extrabold text-kdmp-ink">Informasi</h2>
+        <button type="button" id="btn-close-modal" class="p-2 rounded-lg text-kdmp-muted hover:bg-slate-100" aria-label="Tutup jendela dialog">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="app-modal-body" class="p-4 sm:p-5 text-sm text-kdmp-ink"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" aria-live="polite" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. GROUNDED DATA & STATE (Sesuai PRD v1.1 — Tanpa Data Pribadi / Fiktif)
+    // =========================================================================
+    const ASSETS = {
+      hero: "assets/hero.webp",
+      bibit: "assets/bibit.webp",
+      buah: "assets/buah.webp",
+      olahan: "assets/olahan.webp",
+      sembako: "assets/sembako.webp"
+    };
+
+    const I18N = {
+      id: {
+        nav_home: 'Beranda', nav_about: 'Tentang', nav_services: 'Layanan', nav_catalog: 'Katalog',
+        nav_units: 'Unit Desa', nav_trace: 'Trace QR', nav_b2b: 'B2B', nav_gallery: 'Galeri',
+        nav_news: 'Artikel', nav_contact: 'Kontak', cta_join: 'Gabung / Kemitraan',
+        hero_badge: 'Inpres No. 9 Tahun 2025 • Kecamatan Jatibarang, Indramayu',
+        hero_title: 'Portal Resmi Koperasi Desa Merah Putih Kecamatan Jatibarang',
+        hero_desc: 'Menyatukan 6 layanan inti kerakyatan KDMP dengan katalog lengkap komoditas unggulan Mangga Gedong Gincu Indramayu (IG ID G 000000205) dari bibit bersertifikat hingga produk olahan.',
+        btn_services: 'Jelajahi 6 Layanan KDMP',
+        btn_catalog: 'Belanja Katalog Mangga & Unit',
+        btn_trace: 'Cek QR Traceability'
+      },
+      en: {
+        nav_home: 'Home', nav_about: 'About', nav_services: 'Services', nav_catalog: 'Catalog',
+        nav_units: 'Village Units', nav_trace: 'QR Trace', nav_b2b: 'B2B', nav_gallery: 'Gallery',
+        nav_news: 'News', nav_contact: 'Contact', cta_join: 'Join / Partner',
+        hero_badge: 'Presidential Instruction No. 9/2025 • Jatibarang District, Indramayu',
+        hero_title: 'Official Portal of Merah Putih Village Cooperative (KDMP) Jatibarang',
+        hero_desc: 'Uniting 6 core village cooperative services with the complete Indramayu Gedong Gincu Mango catalog (GI ID G 000000205) from certified seedlings to artisanal processed products.',
+        btn_services: 'Explore 6 KDMP Services',
+        btn_catalog: 'Shop Mango & Unit Catalog',
+        btn_trace: 'Verify QR Batch'
+      }
+    };
+
+    const SERVICES = [
+      {
+        id: 'simpan-pinjam',
+        icon: 'landmark',
+        title: 'Simpan Pinjam',
+        badge: 'Hingga Rp3 Miliar • 6%/Tahun',
+        short: 'Kredit modal usaha bunga rendah hingga Rp3 miliar (6%/tahun) sesuai skema pembiayaan resmi KDMP.',
+        requirements: 'Anggota aktif KDMP Kecamatan Jatibarang; verifikasi kelayakan usaha, agunan/tenor, dan ketentuan resmi pada unit pelaksana.',
+        hours: 'Senin–Jumat, 08.00–15.00 WIB',
+        waText: 'Halo Pengurus KDMP Jatibarang, saya ingin menanyakan persyaratan layanan Simpan Pinjam.'
+      },
+      {
+        id: 'sembako-murah',
+        icon: 'shopping-basket',
+        title: 'Sembako Murah',
+        badge: 'Langsung Distributor',
+        short: 'Beras, minyak goreng, gula, dan kebutuhan pokok langsung dari distributor resmi tanpa tengkulak.',
+        requirements: 'Terbuka untuk anggota dan warga desa wilayah Kecamatan Jatibarang sesuai kuota distribusi gerai unit.',
+        hours: 'Senin–Sabtu, 08.00–17.00 WIB',
+        waText: 'Halo Gerai Sembako KDMP Jatibarang, mohon info stok dan harga sembako hari ini.'
+      },
+      {
+        id: 'apotek-desa',
+        icon: 'pill',
+        title: 'Apotek Desa',
+        badge: 'Obat Esensial Bersubsidi',
+        short: 'Penyediaan obat-obatan esensial dengan harga bersubsidi dan terjangkau bagi masyarakat desa.',
+        requirements: 'Pelayanan langsung di gerai Apotek Desa KDMP dengan pendampingan tenaga kefarmasian unit.',
+        hours: 'Senin–Sabtu, 08.00–20.00 WIB',
+        waText: 'Halo Apotek Desa KDMP Jatibarang, saya ingin menanyakan ketersediaan obat esensial.'
+      },
+      {
+        id: 'klinik-kesehatan',
+        icon: 'stethoscope',
+        title: 'Klinik Kesehatan',
+        badge: 'Layanan Dasar Terjangkau',
+        short: 'Layanan pemeriksaan kesehatan dasar yang ramah dan terjangkau bagi warga Kecamatan Jatibarang.',
+        requirements: 'Pendaftaran langsung di loket Klinik Desa KDMP sesuai jadwal praktik tenaga medis.',
+        hours: 'Senin–Sabtu, 08.00–14.00 WIB',
+        waText: 'Halo Klinik Kesehatan KDMP Jatibarang, mohon informasi jadwal pemeriksaan hari ini.'
+      },
+      {
+        id: 'logistik-panen',
+        icon: 'truck',
+        title: 'Logistik Panen',
+        badge: 'Pertanian & Perikanan',
+        short: 'Penampungan, sortasi, distribusi, dan pemasaran hasil pertanian (termasuk mangga) maupun perikanan.',
+        requirements: 'Petani/pembudidaya mitra mendaftarkan estimasi jadwal dan volume panen melalui admin unit desa.',
+        hours: 'Setiap hari (musim panen), 07.00–17.00 WIB',
+        waText: 'Halo Unit Logistik Panen KDMP Jatibarang, saya ingin menjadwalkan penyerapan hasil panen.'
+      },
+      {
+        id: 'pupuk-saprotan',
+        icon: 'sprout',
+        title: 'Pupuk & Saprotan',
+        badge: 'Sesuai HET Resmi',
+        short: 'Penyediaan pupuk bersubsidi sesuai Harga Eceran Tertinggi (HET) resmi serta sarana produksi pertanian.',
+        requirements: 'Mengikuti alokasi resmi penyaluran pupuk bersubsidi (e-RDKK) dan ketentuan kelompok tani desa.',
+        hours: 'Senin–Sabtu, 07.30–16.00 WIB',
+        waText: 'Halo Unit Saprotan KDMP Jatibarang, mohon info jadwal tebus pupuk bersubsidi HET.'
+      }
+    ];
+
+    const UNITS = [
+      {
+        slug: 'krasak',
+        name: 'KDMP Desa Krasak',
+        village: 'Desa Krasak, Kec. Jatibarang',
+        focus: 'Bibit Okulasi, Buah Segar Grade A & Gerai Sembako',
+        address: '[Alamat Sekretariat KDMP Desa Krasak, Kec. Jatibarang]',
+        hours: 'Senin–Sabtu, 08.00–16.00 WIB',
+        waDisplay: '[Nomor WA Admin Desa Krasak]',
+        waDigits: '6280000000001',
+        qrisLabel: '[QRIS Resmi Unit — KDMP Desa Krasak]',
+        managerRole: 'Koordinator Unit Desa Krasak ([Nama Pengurus])'
+      },
+      {
+        slug: 'lobener',
+        name: 'KDMP Desa Lobener',
+        village: 'Desa Lobener, Kec. Jatibarang',
+        focus: 'Logistik Panen Box Kolektif, Grade C Jus & Pupuk HET',
+        address: '[Alamat Sekretariat KDMP Desa Lobener, Kec. Jatibarang]',
+        hours: 'Senin–Sabtu, 08.00–16.00 WIB',
+        waDisplay: '[Nomor WA Admin Desa Lobener]',
+        waDigits: '6280000000002',
+        qrisLabel: '[QRIS Resmi Unit — KDMP Desa Lobener]',
+        managerRole: 'Koordinator Unit Desa Lobener ([Nama Pengurus])'
+      },
+      {
+        slug: 'kalimati',
+        name: 'KDMP Desa Kalimati',
+        village: 'Desa Kalimati, Kec. Jatibarang',
+        focus: 'Sentra Olahan Mangga Gedong Gincu (Dodol, Selai, Jus, Keripik)',
+        address: '[Alamat Sekretariat KDMP Desa Kalimati, Kec. Jatibarang]',
+        hours: 'Senin–Sabtu, 08.00–16.30 WIB',
+        waDisplay: '[Nomor WA Admin Desa Kalimati]',
+        waDigits: '6280000000003',
+        qrisLabel: '[QRIS Resmi Unit — KDMP Desa Kalimati]',
+        managerRole: 'Koordinator Unit Desa Kalimati ([Nama Pengurus])'
+      }
+    ];
+
+    const INITIAL_CATALOG = [
+      {
+        id: 'sku-bb-60', sku: 'BB-IND-60', unitSlug: 'krasak',
+        name: 'Bibit Okulasi Mangga Gedong Gincu (60 cm)',
+        category: 'Bibit Mangga', isMangoIG: true,
+        price: 45000, unitLabel: 'polybag', stock: 120,
+        image: ASSETS.bibit,
+        desc: 'Bibit okulasi sehat tinggi ±60 cm dari entres indukan Mangga Gedong Gincu Indramayu siap tanam.'
+      },
+      {
+        id: 'sku-bb-100', sku: 'BB-IND-100', unitSlug: 'krasak',
+        name: 'Bibit Okulasi Mangga Gedong Gincu (80–100 cm)',
+        category: 'Bibit Mangga', isMangoIG: true,
+        price: 75000, unitLabel: 'polybag', stock: 85,
+        image: ASSETS.bibit,
+        desc: 'Bibit okulasi batang kokoh tinggi 80–100 cm, perakaran mapan untuk percepatan tanam kebun.'
+      },
+      {
+        id: 'sku-bh-gradea', sku: 'BH-IND-A', unitSlug: 'krasak',
+        name: 'Buah Segar Mangga Gedong Gincu Grade A',
+        category: 'Buah Segar', isMangoIG: true,
+        price: 48000, unitLabel: 'kg', stock: 240,
+        image: ASSETS.buah,
+        desc: 'Buah segar pilihan rona merah-jingga khas Indikasi Geografis ID G 000000205, aroma harum manis.'
+      },
+      {
+        id: 'sku-bh-box5', sku: 'BH-IND-BOX5', unitSlug: 'lobener',
+        name: 'Buah Segar Box Kolektif 5 kg',
+        category: 'Buah Segar', isMangoIG: true,
+        price: 215000, unitLabel: 'box 5 kg', stock: 60,
+        image: ASSETS.buah,
+        desc: 'Kemasan kardus kolektif 5 kg langsung dari kebun anggota KDMP Desa Lobener, cocok untuk keluarga & hampers.'
+      },
+      {
+        id: 'sku-bh-gradec10', sku: 'BH-IND-C10', unitSlug: 'lobener',
+        name: 'Buah Segar Grade C Bahan Jus (Box 10 kg)',
+        category: 'Buah Segar', isMangoIG: true,
+        price: 260000, unitLabel: 'box 10 kg', stock: 45,
+        image: ASSETS.buah,
+        desc: 'Mangga matang pohon ukuran variatif khusus bahan baku jus, katering, dan UMKM minuman.'
+      },
+      {
+        id: 'sku-ol-dodol', sku: 'OL-IND-DS', unitSlug: 'kalimati',
+        name: 'Dodol & Selai Mangga Gedong Gincu',
+        category: 'Olahan Mangga', isMangoIG: true,
+        price: 35000, unitLabel: 'paket', stock: 90,
+        image: ASSETS.olahan,
+        desc: 'Olahan tradisional dodol legit dan selai buah asli Mangga Gedong Gincu tanpa pemanis buatan.'
+      },
+      {
+        id: 'sku-ol-frozen', sku: 'OL-IND-FRZ', unitSlug: 'kalimati',
+        name: 'Jus / Frozen Mangga Gedong Gincu (500 g)',
+        category: 'Olahan Mangga', isMangoIG: true,
+        price: 32000, unitLabel: 'pouch 500 g', stock: 75,
+        image: ASSETS.olahan,
+        desc: 'Puree dan potongan daging buah beku higienis 500 g untuk kafe, restoran, dan konsumsi rumah tangga.'
+      },
+      {
+        id: 'sku-ol-manisan', sku: 'OL-IND-MK', unitSlug: 'kalimati',
+        name: 'Manisan Kering & Keripik Mangga',
+        category: 'Olahan Mangga', isMangoIG: true,
+        price: 28000, unitLabel: 'kemasan 150 g', stock: 110,
+        image: ASSETS.olahan,
+        desc: 'Camilan renyah dan manisan kering berbahan mangga pilihan khas sentra olahan KDMP Desa Kalimati.'
+      },
+      {
+        id: 'sku-sb-paket', sku: 'SB-JTB-01', unitSlug: 'krasak',
+        name: 'Paket Sembako Murah KDMP (Beras 5 kg, Minyak 1 L, Gula 1 kg)',
+        category: 'Sembako', isMangoIG: false,
+        price: 98000, unitLabel: 'paket', stock: 150,
+        image: ASSETS.sembako,
+        desc: 'Paket kebutuhan pokok langsung dari distributor mitra KDMP tanpa tengkulak untuk warga Jatibarang.'
+      },
+      {
+        id: 'sku-sp-het', sku: 'SP-JTB-01', unitSlug: 'lobener',
+        name: 'Pupuk & Saprotan Bersubsidi Sesuai HET Resmi',
+        category: 'Pupuk & Saprotan', isMangoIG: false,
+        price: 112500, unitLabel: 'sak 50 kg (acuan HET)', stock: 200,
+        image: ASSETS.sembako,
+        desc: 'Penyaluran pupuk bersubsidi dan sarana produksi pertanian sesuai ketentuan HET dan alokasi resmi kelompok tani.'
+      }
+    ];
+
+    const INITIAL_QR_BATCHES = [
+      {
+        code: 'BB-IND-2026-001',
+        unitSlug: 'krasak',
+        commodity: 'Bibit Mangga Gedong Gincu',
+        productName: 'Bibit Okulasi 80–100 cm Bersertifikat',
+        date: '2026-11-18',
+        grade: 'Bibit Unggul Indramayu',
+        ig: 'IG ID G 000000205 (DJKI Kemenkum RI, 6 Agt 2025)',
+        steps: [
+          'Seleksi entres pohon induk di blok pembibitan Desa Krasak',
+          'Okulasi & karantina media polybag oleh tim teknis KDMP',
+          'Verifikasi kesehatan daun & siap distribusi anggota'
+        ]
+      },
+      {
+        code: 'BH-IND-2026-014',
+        unitSlug: 'krasak',
+        commodity: 'Buah Segar Mangga Gedong Gincu',
+        productName: 'Buah Segar Grade A Sortasi Kebun',
+        date: '2026-12-10',
+        grade: 'Grade A (Rona Merah-Jingga >50%)',
+        ig: 'IG ID G 000000205 (DJKI Kemenkum RI, 6 Agt 2025)',
+        steps: [
+          'Panen petik matang pohon di kebun mitra Kecamatan Jatibarang',
+          'Sortasi mutu, pencucian getah, dan grading di gudang KDMP Desa Krasak',
+          'Pengemasan ventilasi & label QR Traceability resmi'
+        ]
+      },
+      {
+        code: 'OL-IND-2026-008',
+        unitSlug: 'kalimati',
+        commodity: 'Olahan Mangga Gedong Gincu',
+        productName: 'Dodol, Selai & Manisan Kering Mangga',
+        date: '2026-12-14',
+        grade: 'Standar Higienis Rumah Produksi KDMP',
+        ig: 'Bahan baku IG ID G 000000205',
+        steps: [
+          'Penerimaan buah segar dari unit logistik panen Jatibarang',
+          'Pengolahan higienis di sentra UMKM KDMP Desa Kalimati',
+          'Pengemasan kedap udara & uji mutu sebelum pemasaran'
+        ]
+      },
+      {
+        code: 'SB-JTB-2026-021',
+        unitSlug: 'krasak',
+        commodity: 'Sembako Murah KDMP',
+        productName: 'Beras Medium, Minyak Goreng & Gula Pasir',
+        date: '2026-12-16',
+        grade: 'Pangan Pokok Langsung Distributor',
+        ig: 'Distribusi Resmi KDMP Jatibarang',
+        steps: [
+          'Pengadaan langsung dari distributor mitra tanpa perantara',
+          'Pengecekan berat bersih dan tanggal kedaluwarsa di gudang unit',
+          'Siap ditebus warga di Gerai Sembako Murah Desa Krasak'
+        ]
+      },
+      {
+        code: 'HP-JTB-2026-009',
+        unitSlug: 'lobener',
+        commodity: 'Logistik Hasil Panen',
+        productName: 'Konsolidasi Hasil Pertanian & Perikanan Desa',
+        date: '2026-12-18',
+        grade: 'Lolos Timbang & Sortasi Unit',
+        ig: 'Jaringan Logistik KDMP Jatibarang',
+        steps: [
+          'Pencatatan hasil panen petani/pembudidaya di titik kumpul Desa Lobener',
+          'Penimbangan transparan & pencatatan log digital KDMP',
+          'Distribusi ke pasar grosir dan mitra penyerapan B2B'
+        ]
+      },
+      {
+        code: 'SP-JTB-2026-004',
+        unitSlug: 'lobener',
+        commodity: 'Pupuk & Saprotan HET',
+        productName: 'Pupuk Bersubsidi Alokasi Kelompok Tani',
+        date: '2026-12-12',
+        grade: 'Sesuai Harga Eceran Tertinggi (HET) Resmi',
+        ig: 'Distribusi Saprotan KDMP Jatibarang',
+        steps: [
+          'Penerimaan kuota resmi distributor pupuk bersubsidi',
+          'Pencocokan alokasi e-RDKK anggota di unit Desa Lobener',
+          'Penyaluran transparan sesuai HET resmi pemerintah'
+        ]
+      }
+    ];
+
+    const GALLERY_ITEMS = [
+      { id: 'g1', cat: 'Panen Raya', title: 'Konsolidasi Panen Raya Mangga Gedong Gincu Jatibarang', date: 'Desember 2026', img: ASSETS.hero, caption: 'Aktivitas penimbangan dan sortasi hasil panen petani anggota di pendopo KDMP Kecamatan Jatibarang.' },
+      { id: 'g2', cat: 'Panen Raya', title: 'Sortasi Buah Segar Grade A Indikasi Geografis', date: 'Desember 2026', img: ASSETS.buah, caption: 'Seleksi buah segar Mangga Gedong Gincu Indramayu (ID G 000000205) siap kirim kolektif dan grosir.' },
+      { id: 'g3', cat: 'RAT & Kelembagaan', title: 'Pembibitan Okulasi Mangga Standar Kebun', date: 'November 2026', img: ASSETS.bibit, caption: 'Pemeliharaan bibit okulasi 60 cm dan 80–100 cm hasil bimbingan teknis kelembagaan KDMP.' },
+      { id: 'g4', cat: 'Layanan Masyarakat', title: 'Hilirisasi Produk Olahan UMKM Desa Kalimati', date: 'Desember 2026', img: ASSETS.olahan, caption: 'Pengembangan dodol, selai, jus beku, dan manisan kering untuk menjaga nilai tambah saat puncak panen.' },
+      { id: 'g5', cat: 'Distribusi Sembako/Saprotan', title: 'Gerai Sembako Murah & Penyaluran Saprotan HET', date: 'Desember 2026', img: ASSETS.sembako, caption: 'Penataan stok beras, minyak, gula, dan sarana produksi pertanian langsung dari distributor resmi.' }
+    ];
+
+    const INITIAL_ARTICLES = [
+      {
+        id: 'art-1',
+        slug: 'peluncuran-6-layanan-kdmp-jatibarang',
+        category: 'Pengumuman',
+        date: '20 Desember 2026',
+        title: 'Penguatan 6 Layanan Inti KDMP Kecamatan Jatibarang Sesuai Inpres No. 9 Tahun 2025',
+        image: ASSETS.hero,
+        summary: 'KDMP Kecamatan Jatibarang menyatukan Simpan Pinjam, Sembako Murah, Apotek Desa, Klinik Kesehatan, Logistik Panen, dan Pupuk HET dalam satu portal PWA.',
+        body: 'Sebagai tindak lanjut Inpres No. 9 Tahun 2025 tentang Percepatan Pembentukan Koperasi Desa/Kelurahan Merah Putih, KDMP Kecamatan Jatibarang mengintegrasikan 6 pilar layanan ekonomi dan kesejahteraan desa. Warga kini dapat memeriksa jadwal operasional, persyaratan layanan, ketersediaan sembako dan saprotan, hingga memesan komoditas unggulan daerah langsung dari ponsel.'
+      },
+      {
+        id: 'art-2',
+        slug: 'edukasi-indikasi-geografis-mangga-gedong-gincu',
+        category: 'Edukasi Mangga',
+        date: '15 Desember 2026',
+        title: 'Mengenal Indikasi Geografis Mangga Gedong Gincu Indramayu (ID G 000000205)',
+        image: ASSETS.buah,
+        summary: 'Perlindungan Indikasi Geografis dari DJKI Kemenkum RI tertanggal 6 Agustus 2025 memperkuat daya saing petani Jatibarang di pasar nasional hingga ekspor.',
+        body: 'Mangga Gedong Gincu Indramayu resmi tercatat sebagai produk Indikasi Geografis dengan nomor pendaftaran ID G 000000205 oleh DJKI Kemenkum RI pada 6 Agustus 2025. Melalui pencatatan QR Traceability Batch di portal KDMP Jatibarang, pembeli ritel maupun mitra B2B dapat menelusuri keaslian asal kebun mulai dari bibit okulasi bersertifikat, buah segar Grade A–C, hingga aneka olahan.'
+      },
+      {
+        id: 'art-3',
+        slug: 'jadwal-tebus-pupuk-het-dan-layanan-klinik',
+        category: 'Jadwal Layanan',
+        date: '10 Desember 2026',
+        title: 'Jadwal Penyaluran Pupuk Bersubsidi HET & Layanan Klinik Desa Bulan Desember',
+        image: ASSETS.sembako,
+        summary: 'Informasi alokasi penyaluran pupuk sesuai HET resmi serta jadwal operasional Apotek Desa dan Klinik Kesehatan untuk warga Kecamatan Jatibarang.',
+        body: 'Pengurus unit desa mengimbau kelompok tani anggota untuk mencocokkan jadwal penebusan pupuk bersubsidi sesuai alokasi resmi dan Harga Eceran Tertinggi (HET) di unit desa masing-masing. Sementara itu, layanan Apotek Desa dan Klinik Kesehatan beroperasi Senin hingga Sabtu dengan tarif dasar terjangkau bagi masyarakat.'
+      }
+    ];
+
+    const TESTIMONIALS = [
+      {
+        role: 'Anggota Petani Mangga — Desa Krasak',
+        rating: 5,
+        quote: 'Penyerapan hasil panen melalui Logistik Panen KDMP membuat sortasi lebih transparan dan harga jual lebih terjaga saat puncak musim.'
+      },
+      {
+        role: 'Warga Pengguna Gerai Sembako — Desa Lobener',
+        rating: 5,
+        quote: 'Belanja beras, minyak, dan gula di Gerai Sembako Murah lebih hemat karena langsung dari distributor tanpa perantara.'
+      },
+      {
+        role: 'Mitra Pembeli Grosir Buah & Olahan',
+        rating: 5,
+        quote: 'Fitur QR Traceability memudahkan kami memastikan asal kebun Mangga Gedong Gincu Indramayu dan konsistensi mutu kiriman.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE WITH SAFE LOCALSTORAGE
+    // =========================================================================
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+    function safeSave(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) { /* ignore storage errors in restricted environments */ }
+    }
+
+    const state = {
+      lang: safeLoad('kdmp_lang', 'id'),
+      route: window.location.hash.replace(/^#/, '') || '/',
+      catalog: safeLoad('kdmp_catalog', INITIAL_CATALOG),
+      qrBatches: safeLoad('kdmp_qr', INITIAL_QR_BATCHES),
+      articles: safeLoad('kdmp_articles', INITIAL_ARTICLES),
+      cart: safeLoad('kdmp_cart', []), // [{ id, qty }]
+      orders: safeLoad('kdmp_orders', [
+        {
+          orderCode: 'ORD-JTB-2026-001',
+          unitSlug: 'krasak',
+          customerName: 'Pembeli Kolektif (Sampel Sistem)',
+          customerWa: '[Nomor WA Pembeli]',
+          itemsSummary: 'Buah Segar Grade A x2 kg',
+          total: 96000,
+          status: 'menunggu_konfirmasi',
+          createdAt: '2026-12-20 10:15'
+        }
+      ]),
+      inbox: safeLoad('kdmp_inbox', [
+        {
+          id: 'inq-1',
+          type: 'rfq_b2b',
+          sender: 'Mitra Distributor Buah (Sampel Sistem)',
+          org: 'Distributor Pangan Regional',
+          contact: '[Kontak Mitra]',
+          topic: 'Buah Segar Grade A & Box Kolektif 5 kg',
+          volume: '500 kg / minggu',
+          message: 'Mohon penawaran harga grosir dan jadwal pasokan musim panen.',
+          status: 'baru',
+          createdAt: '2026-12-19 14:20'
+        }
+      ]),
+      syncLogs: safeLoad('kdmp_sync_logs', [
+        { time: '2026-12-21 19:50', direction: 'scheduled_10m', table: 'all_tables', rows: 10, status: 'success', note: 'Sinkronisasi rutin 10 menit (simulasi lokal)' }
+      ]),
+      session: safeLoad('kdmp_session', null), // { role: 'super_admin' | 'unit_admin', unitSlug: 'krasak' | null, label: '...' }
+      catalogFilter: { cat: 'Semua', unit: 'Semua', query: '' },
+      galleryFilter: 'Semua',
+      adminTab: 'catalog',
+      deferredInstallPrompt: null,
+      pwaDismissed: false
+    };
+
+    function persistState() {
+      safeSave('kdmp_lang', state.lang);
+      safeSave('kdmp_catalog', state.catalog);
+      safeSave('kdmp_qr', state.qrBatches);
+      safeSave('kdmp_articles', state.articles);
+      safeSave('kdmp_cart', state.cart);
+      safeSave('kdmp_orders', state.orders);
+      safeSave('kdmp_inbox', state.inbox);
+      safeSave('kdmp_sync_logs', state.syncLogs);
+      safeSave('kdmp_session', state.session);
+    }
+
+    // =========================================================================
+    // 3. HELPERS
+    // =========================================================================
+    function formatRp(num) {
+      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getUnit(slug) {
+      return UNITS.find((u) => u.slug === slug) || UNITS[0];
+    }
+
+    function getCartUnitSlug() {
+      if (state.cart.length === 0) return null;
+      const first = state.catalog.find((c) => c.id === state.cart[0].id);
+      return first ? first.unitSlug : null;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-900 text-white border-red-700'
+        : type === 'success'
+        ? 'bg-emerald-800 text-white border-emerald-600'
+        : 'bg-slate-900 text-white border-slate-700';
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium fade-in ${colors}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById('app-modal-title').textContent = title;
+      document.getElementById('app-modal-body').innerHTML = htmlContent;
+      document.getElementById('app-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+    }
+
+    function renderQrisSvg(unitName, qrisLabel) {
+      return `
+        <div class="bg-white border border-slate-200 rounded-xl p-3 text-center">
+          <svg viewBox="0 0 160 160" class="w-36 h-36 mx-auto mb-2" role="img" aria-label="Slot QRIS Resmi ${escapeHtml(unitName)}">
+            <rect width="160" height="160" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+            <rect x="14" y="14" width="38" height="38" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+            <rect x="25" y="25" width="16" height="16" fill="#991B1B"/>
+            <rect x="108" y="14" width="38" height="38" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+            <rect x="119" y="25" width="16" height="16" fill="#0F172A"/>
+            <rect x="14" y="108" width="38" height="38" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+            <rect x="25" y="119" width="16" height="16" fill="#0F172A"/>
+            <rect x="64" y="18" width="10" height="10" fill="#0F172A"/>
+            <rect x="82" y="18" width="10" height="10" fill="#0F172A"/>
+            <rect x="64" y="36" width="28" height="10" fill="#991B1B"/>
+            <rect x="18" y="64" width="16" height="10" fill="#0F172A"/>
+            <rect x="44" y="64" width="14" height="28" fill="#0F172A"/>
+            <rect x="68" y="64" width="24" height="24" rx="4" fill="#991B1B"/>
+            <rect x="102" y="64" width="16" height="12" fill="#0F172A"/>
+            <rect x="128" y="64" width="16" height="26" fill="#0F172A"/>
+            <rect x="68" y="98" width="14" height="14" fill="#0F172A"/>
+            <rect x="92" y="98" width="24" height="12" fill="#0F172A"/>
+            <rect x="68" y="124" width="30" height="16" fill="#0F172A"/>
+            <rect x="110" y="122" width="34" height="18" fill="#991B1B"/>
+          </svg>
+          <div class="text-xs font-bold text-kdmp-ink">${escapeHtml(qrisLabel)}</div>
+          <div class="text-[11px] text-kdmp-muted mt-0.5">Unggah PNG/SVG QRIS resmi unit di Panel Admin</div>
+        </div>
+      `;
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      if (totalQty > 0) {
+        badge.textContent = String(totalQty);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 4. CART LOGIC (ENFORCE: 1 TRANSAKSI = 1 UNIT KDMP)
+    // =========================================================================
+    function addToCart(itemId) {
+      const product = state.catalog.find((p) => p.id === itemId);
+      if (!product) return;
+
+      const currentUnitSlug = getCartUnitSlug();
+      if (currentUnitSlug && currentUnitSlug !== product.unitSlug) {
+        const curUnit = getUnit(currentUnitSlug);
+        const newUnit = getUnit(product.unitSlug);
+        openModal('Aturan 1 Transaksi = 1 Unit KDMP', `
+          <div class="space-y-4">
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm leading-relaxed">
+              Keranjang Anda saat ini berisi produk dari <strong>${escapeHtml(curUnit.name)}</strong>. Agar pencatatan keuangan, admin WhatsApp, dan QRIS unit tidak tercampur, satu transaksi hanya boleh memuat produk dari <strong>1 unit desa</strong>.
+            </div>
+            <p class="text-sm text-kdmp-muted">Apakah Anda ingin mengosongkan keranjang saat ini dan mulai transaksi baru di <strong>${escapeHtml(newUnit.name)}</strong>?</p>
+            <div class="flex flex-col sm:flex-row gap-2 justify-end pt-2">
+              <button type="button" id="btn-keep-cart" class="px-4 py-2.5 rounded-xl border border-slate-300 font-semibold text-sm text-kdmp-ink hover:bg-slate-100">Tetap di ${escapeHtml(curUnit.name)}</button>
+              <button type="button" id="btn-switch-unit" class="px-4 py-2.5 rounded-xl bg-kdmp-primary text-white font-bold text-sm hover:bg-kdmp-secondary">Ganti ke ${escapeHtml(newUnit.name)}</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('btn-keep-cart').addEventListener('click', closeModal);
+        document.getElementById('btn-switch-unit').addEventListener('click', () => {
+          state.cart = [{ id: product.id, qty: 1 }];
+          persistState();
+          updateCartBadge();
+          closeModal();
+          showToast(`Keranjang diganti ke ${newUnit.name} (${product.name})`, 'success');
+        });
+        return;
+      }
+
+      const existing = state.cart.find((c) => c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: itemId, qty: 1 });
+      }
+      persistState();
+      updateCartBadge();
+      showToast(`"${product.name}" ditambahkan ke keranjang`, 'success');
+    }
+
+    function updateCartQty(itemId, delta) {
+      const idx = state.cart.findIndex((c) => c.id === itemId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      persistState();
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cart-body');
+      const footer = document.getElementById('cart-footer');
+      const unitIndicator = document.getElementById('cart-unit-indicator');
+
+      if (state.cart.length === 0) {
+        unitIndicator.textContent = 'Aturan: 1 transaksi = 1 unit desa KDMP';
+        body.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
+              <i data-lucide="shopping-cart" class="w-7 h-7" aria-hidden="true"></i>
+            </div>
+            <p class="font-bold text-kdmp-ink mb-1">Keranjang masih kosong</p>
+            <p class="text-xs text-kdmp-muted mb-4">Pilih produk Mangga Gedong Gincu (bibit hingga olahan), sembako, atau saprotan dari katalog.</p>
+            <button type="button" id="btn-cart-browse" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">Lihat Katalog</button>
+          </div>
+        `;
+        footer.innerHTML = '';
+        document.getElementById('btn-cart-browse').addEventListener('click', () => {
+          document.getElementById('cart-drawer').classList.add('hidden');
+          navigate('/katalog');
+        });
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const unitSlug = getCartUnitSlug();
+      const unit = getUnit(unitSlug);
+      unitIndicator.textContent = `Unit Transaksi Aktif: ${unit.name}`;
+
+      let subtotal = 0;
+      const rowsHtml = state.cart.map((entry) => {
+        const prod = state.catalog.find((p) => p.id === entry.id);
+        if (!prod) return '';
+        const lineTotal = prod.price * entry.qty;
+        subtotal += lineTotal;
+        return `
+          <div class="flex gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+            <img src="${prod.image}" alt="${escapeHtml(prod.name)}" width="64" height="48" class="w-16 h-12 object-cover rounded-lg shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-kdmp-ink leading-snug line-clamp-2">${escapeHtml(prod.name)}</div>
+              <div class="text-xs font-semibold text-kdmp-primary mt-0.5">${formatRp(prod.price)} / ${escapeHtml(prod.unitLabel)}</div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center border border-slate-300 rounded-lg overflow-hidden">
+                  <button type="button" data-cart-dec="${prod.id}" class="px-2 py-0.5 text-xs font-bold hover:bg-slate-100" aria-label="Kurangi jumlah ${escapeHtml(prod.name)}">-</button>
+                  <span class="px-2.5 py-0.5 text-xs font-bold bg-slate-50">${entry.qty}</span>
+                  <button type="button" data-cart-inc="${prod.id}" class="px-2 py-0.5 text-xs font-bold hover:bg-slate-100" aria-label="Tambah jumlah ${escapeHtml(prod.name)}">+</button>
+                </div>
+                <span class="text-xs font-extrabold text-kdmp-ink">${formatRp(lineTotal)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 font-medium">
+          <strong>${escapeHtml(unit.name)}</strong> • WA Admin: ${escapeHtml(unit.waDisplay)}
+        </div>
+        ${rowsHtml}
+        ${renderQrisSvg(unit.name, unit.qrisLabel)}
+        <div class="space-y-2 pt-1">
+          <label class="block text-xs font-bold text-kdmp-ink" for="checkout-name">Nama Pemesan</label>
+          <input id="checkout-name" type="text" placeholder="Nama lengkap pemesan" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-kdmp-primary" />
+          <label class="block text-xs font-bold text-kdmp-ink" for="checkout-wa">Nomor WhatsApp Aktif</label>
+          <input id="checkout-wa" type="tel" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-kdmp-primary" />
+        </div>
+      `;
+
+      footer.innerHTML = `
+        <div class="flex items-center justify-between text-sm">
+          <span class="font-semibold text-kdmp-muted">Total Estimasi</span>
+          <span class="text-base font-extrabold text-kdmp-primary">${formatRp(subtotal)}</span>
+        </div>
+        <button type="button" id="btn-checkout-wa" class="w-full py-3 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+          Checkout via WhatsApp &amp; Catat Pesanan
+        </button>
+      `;
+
+      body.querySelectorAll('[data-cart-dec]').forEach((b) =>
+        b.addEventListener('click', () => updateCartQty(b.dataset.cartDec, -1))
+      );
+      body.querySelectorAll('[data-cart-inc]').forEach((b) =>
+        b.addEventListener('click', () => updateCartQty(b.dataset.cartInc, 1))
+      );
+      document.getElementById('btn-checkout-wa').addEventListener('click', () => handleCheckout(unit, subtotal));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleCheckout(unit, subtotal) {
+      const nameInput = document.getElementById('checkout-name');
+      const waInput = document.getElementById('checkout-wa');
+      const customerName = (nameInput?.value || '').trim();
+      const customerWa = (waInput?.value || '').trim();
+
+      if (!customerName || !customerWa) {
+        showToast('Lengkapi Nama Pemesan dan Nomor WhatsApp terlebih dahulu.', 'error');
+        return;
+      }
+
+      const itemsList = state.cart.map((entry) => {
+        const p = state.catalog.find((c) => c.id === entry.id);
+        return p ? `${p.name} x${entry.qty} (${formatRp(p.price * entry.qty)})` : '';
+      }).filter(Boolean);
+
+      const orderCode = 'ORD-JTB-' + String(Date.now()).slice(-6);
+      const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      state.orders.unshift({
+        orderCode,
+        unitSlug: unit.slug,
+        customerName,
+        customerWa,
+        itemsSummary: itemsList.join('; '),
+        total: subtotal,
+        status: 'menunggu_konfirmasi',
+        createdAt: nowStr
+      });
+
+      const waMessage = [
+        `Halo Admin ${unit.name},`,
+        `Saya ingin konfirmasi pesanan *${orderCode}*:`,
+        ...itemsList.map((line) => `- ${line}`),
+        `Total: *${formatRp(subtotal)}*`,
+        `Pemesan: ${customerName} (${customerWa})`,
+        `Pembayaran: QRIS Resmi Unit / Konfirmasi Admin`
+      ].join('\n');
+
+      state.cart = [];
+      persistState();
+      updateCartBadge();
+      document.getElementById('cart-drawer').classList.add('hidden');
+
+      openModal(`Pesanan ${orderCode} Tercatat`, `
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm">
+            Pesanan Anda untuk <strong>${escapeHtml(unit.name)}</strong> telah dicatat dengan status <strong>menunggu_konfirmasi</strong>. Lanjutkan kirim format pesanan ke WhatsApp admin unit.
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-kdmp-muted mb-1">Format Pesan WhatsApp Siap Kirim</label>
+            <textarea id="wa-msg-preview" rows="6" readonly class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-kdmp-ink">${escapeHtml(waMessage)}</textarea>
+          </div>
+          <div class="flex flex-wrap gap-2 justify-end">
+            <button type="button" id="btn-copy-wa" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100">Salin Pesan</button>
+            <a href="https://wa.me/${unit.waDigits}?text=${encodeURIComponent(waMessage)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center gap-1.5">
+              Buka WhatsApp Unit <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      `);
+      document.getElementById('btn-copy-wa').addEventListener('click', () => {
+        const ta = document.getElementById('wa-msg-preview');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).then(() => showToast('Format pesanan disalin!', 'success')).catch(() => {
+            ta.select(); document.execCommand('copy'); showToast('Format pesanan disalin!', 'success');
+          });
+        } else {
+          ta.select(); document.execCommand('copy'); showToast('Format pesanan disalin!', 'success');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. PAGE RENDERERS (ALL 11 ROUTES)
+    // =========================================================================
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.id[key] || key;
+    }
+
+    function renderHome() {
+      const previewCatalog = state.catalog.slice(0, 4);
+      return `
+        <div class="fade-in">
+          <!-- HERO -->
+          <section class="relative bg-slate-900 text-white overflow-hidden">
+            <img src="${ASSETS.hero}" alt="Pendopo Koperasi Desa Merah Putih Kecamatan Jatibarang bersama hasil panen Mangga Gedong Gincu" width="1200" height="675" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+            <div class="absolute inset-0 bg-gradient-to-r from-red-950/95 via-red-900/80 to-slate-900/65"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+              <div class="max-w-3xl">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-amber-200 text-xs font-bold mb-5">
+                  <i data-lucide="award" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  ${escapeHtml(t('hero_badge'))}
+                </span>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-4">
+                  ${escapeHtml(t('hero_title'))}
+                </h1>
+                <p class="text-base sm:text-lg text-slate-100 leading-relaxed mb-7">
+                  ${escapeHtml(t('hero_desc'))}
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <a href="#/layanan" class="px-5 py-3 rounded-xl bg-kdmp-accent hover:bg-red-700 text-white font-bold text-sm shadow-lg transition inline-flex items-center gap-2">
+                    <i data-lucide="grid-2x2" class="w-4 h-4" aria-hidden="true"></i>
+                    ${escapeHtml(t('btn_services'))}
+                  </a>
+                  <a href="#/katalog" class="px-5 py-3 rounded-xl bg-white hover:bg-red-50 text-kdmp-primary font-bold text-sm shadow-lg transition inline-flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+                    ${escapeHtml(t('btn_catalog'))}
+                  </a>
+                  <a href="#/trace" class="px-5 py-3 rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-white/30 text-white font-bold text-sm transition inline-flex items-center gap-2">
+                    <i data-lucide="qr-code" class="w-4 h-4" aria-hidden="true"></i>
+                    ${escapeHtml(t('btn_trace'))}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- KPI STRIP -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                <div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">6 Pilar</div>
+                <div class="text-xs sm:text-sm font-semibold text-kdmp-muted mt-0.5">Layanan Resmi KDMP</div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                <div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">${UNITS.length} Unit</div>
+                <div class="text-xs sm:text-sm font-semibold text-kdmp-muted mt-0.5">Storefront Desa Aktif</div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                <div class="text-lg sm:text-xl font-extrabold text-amber-700 leading-snug">ID G 000000205</div>
+                <div class="text-xs sm:text-sm font-semibold text-kdmp-muted mt-0.5">IG Mangga Gedong Gincu</div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                <div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">${state.catalog.length} SKU</div>
+                <div class="text-xs sm:text-sm font-semibold text-kdmp-muted mt-0.5">Bibit–Olahan &amp; Unit KDMP</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6 LAYANAN RESMI KDMP -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Program Resmi Inpres No. 9 Tahun 2025</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink mt-1">6 Layanan Utama KDMP Kecamatan Jatibarang</h2>
+              </div>
+              <a href="#/layanan" class="text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-1">
+                Lihat Detail &amp; Persyaratan <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${SERVICES.map((svc, idx) => `
+                <article class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-red-300 hover:shadow-md transition flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="w-11 h-11 rounded-xl bg-red-50 text-kdmp-primary flex items-center justify-center">
+                        <i data-lucide="${svc.icon}" class="w-5 h-5" aria-hidden="true"></i>
+                      </span>
+                      <span class="px-2.5 py-1 rounded-full bg-slate-100 text-kdmp-ink text-[11px] font-bold">${escapeHtml(svc.badge)}</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-kdmp-ink mb-1.5">${idx + 1}. ${escapeHtml(svc.title)}</h3>
+                    <p class="text-sm text-kdmp-muted leading-relaxed">${escapeHtml(svc.short)}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="text-kdmp-muted font-medium">${escapeHtml(svc.hours)}</span>
+                    <a href="#/layanan" class="font-bold text-kdmp-primary hover:underline">Detail</a>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- PREVIEW KATALOG MANGGA GEDONG GINCU (BIBIT - OLAHAN) -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Komoditas Unggulan Indramayu</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink mt-1">Katalog Mangga Gedong Gincu (Bibit–Olahan)</h2>
+              </div>
+              <a href="#/katalog" class="text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-1">
+                Buka Semua ${state.catalog.length} Produk <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${previewCatalog.map((item) => renderProductCard(item)).join('')}
+            </div>
+          </section>
+
+          <!-- BERITA TERBARU + TESTIMONI + KARTU MITRA -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-extrabold text-kdmp-ink">Berita &amp; Pengumuman Terbaru</h2>
+                <a href="#/artikel" class="text-xs font-bold text-kdmp-primary hover:underline">Semua Artikel</a>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${state.articles.slice(0, 3).map((art) => `
+                  <article class="py-3.5 first:pt-0 last:pb-0 flex gap-4 items-start">
+                    <img src="${art.image}" alt="${escapeHtml(art.title)}" width="120" height="90" loading="lazy" class="w-24 h-18 object-cover rounded-xl shrink-0" />
+                    <div class="min-w-0">
+                      <div class="text-[11px] font-bold text-kdmp-primary">${escapeHtml(art.category)} • ${escapeHtml(art.date)}</div>
+                      <h3 class="text-sm font-bold text-kdmp-ink mt-0.5 leading-snug">${escapeHtml(art.title)}</h3>
+                      <button type="button" data-read-article="${art.id}" class="mt-1.5 text-xs font-bold text-kdmp-primary hover:underline">Baca selengkapnya</button>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <!-- Testimoni Card -->
+              <div class="bg-white rounded-2xl p-6 border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="text-lg font-extrabold text-kdmp-ink">Suara Anggota &amp; Mitra</h2>
+                  <span role="img" aria-label="Penilaian 5 dari 5 bintang" class="text-amber-500 text-sm font-bold">★★★★★</span>
+                </div>
+                <p class="text-sm text-kdmp-muted italic leading-relaxed mb-3">"${escapeHtml(TESTIMONIALS[0].quote)}"</p>
+                <div class="text-xs font-bold text-kdmp-ink mb-4">${escapeHtml(TESTIMONIALS[0].role)}</div>
+                <button type="button" id="btn-open-testimonials" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-50 transition">
+                  Lihat Semua Testimoni (${TESTIMONIALS.length})
+                </button>
+              </div>
+
+              <!-- Partner Ecosystem Card -->
+              <div class="bg-gradient-to-br from-amber-50 to-red-50 rounded-2xl p-6 border border-amber-200">
+                <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold mb-2">Sinergi Ekosistem Indramayu</span>
+                <h2 class="text-lg font-extrabold text-kdmp-ink mb-1.5">Portal Mangga Gedong Gincu Indramayu</h2>
+                <p class="text-xs text-kdmp-muted leading-relaxed mb-4">
+                  KDMP Kecamatan Jatibarang terhubung sebagai mitra resmi ekosistem agribisnis Mangga Gedong Gincu Indramayu.
+                </p>
+                <a href="https://websitemanggagincuindramayu.vercel.app" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition">
+                  Kunjungi Portal Induk Mangga
+                  <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderProductCard(item) {
+      const unit = getUnit(item.unitSlug);
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+          <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+            <img src="${item.image}" alt="${escapeHtml(item.name)}" width="800" height="600" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-900/85 text-white text-[11px] font-bold">${escapeHtml(item.category)}</span>
+              ${item.isMangoIG ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[11px] font-bold">IG Mangga</span>' : ''}
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <a href="#/unit/${unit.slug}" class="text-[11px] font-bold text-kdmp-primary hover:underline">${escapeHtml(unit.name)}</a>
+              <h3 class="text-sm font-extrabold text-kdmp-ink mt-1 leading-snug">${escapeHtml(item.name)}</h3>
+              <p class="text-xs text-kdmp-muted mt-1.5 line-clamp-2">${escapeHtml(item.desc)}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="flex items-baseline justify-between mb-2.5">
+                <span class="text-base font-extrabold text-kdmp-primary">${formatRp(item.price)}</span>
+                <span class="text-[11px] font-semibold text-kdmp-muted">/ ${escapeHtml(item.unitLabel)} • Stok ${item.stock}</span>
+              </div>
+              <button type="button" data-add-cart="${item.id}" class="w-full py-2.5 px-3 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i>
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 fade-in">
+          <div class="max-w-3xl">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Profil Lembaga &amp; Komoditas Daerah</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">Tentang KDMP Kecamatan Jatibarang &amp; Mangga Gedong Gincu</h1>
+          </div>
+
+          <!-- BAGIAN A: TENTANG KDMP -->
+          <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-6">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-red-100 text-kdmp-primary text-xs font-extrabold">Bagian A</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-kdmp-ink">Koperasi Desa/Kelurahan Merah Putih (KDMP) Kecamatan Jatibarang</h2>
+            </div>
+            <p class="text-sm sm:text-base text-kdmp-muted leading-relaxed">
+              KDMP Kecamatan Jatibarang merupakan wadah ekonomi kerakyatan berbasis desa yang dibentuk mengacu pada <strong>Instruksi Presiden (Inpres) No. 9 Tahun 2025</strong> tentang Percepatan Pembentukan Koperasi Desa/Kelurahan Merah Putih. Portal mandiri ini menyatukan tata kelola unit desa, keterbukaan layanan publik, dan pemasaran hasil pertanian/perikanan secara transparan tanpa menampilkan data pribadi anggota di ruang publik.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider mb-3">Legalitas &amp; Identitas Resmi</h3>
+                <dl class="space-y-2 text-sm">
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Dasar Program</dt><dd class="font-bold text-right">Inpres No. 9 Tahun 2025</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Nomor Akta Pendirian</dt><dd class="font-semibold text-right">[Nomor Akta]</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">NIB</dt><dd class="font-semibold text-right">[NIB]</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">NPWP Koperasi</dt><dd class="font-semibold text-right">[NPWP Koperasi]</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Wilayah Kerja</dt><dd class="font-bold text-right">Kec. Jatibarang, Kab. Indramayu</dd></div>
+                </dl>
+              </div>
+              <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider mb-3">Struktur Pengurus (Label Peran)</h3>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Ketua Pengurus Kecamatan</span><span class="font-semibold">[Nama Pengurus]</span></li>
+                  <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Sekretaris</span><span class="font-semibold">[Nama Pengurus]</span></li>
+                  <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Bendahara</span><span class="font-semibold">[Nama Pengurus]</span></li>
+                  <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Dewan Pengawas</span><span class="font-semibold">[Nama Pengurus]</span></li>
+                  <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Koordinator Unit Desa</span><span class="font-semibold">Krasak, Lobener, Kalimati</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAGIAN B: TENTANG MANGGA GEDONG GINCU INDRAMAYU -->
+          <section class="bg-white rounded-2xl p-6 sm:p-8 border border-amber-200 space-y-6">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Bagian B</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-kdmp-ink">Mangga Gedong Gincu Indramayu — Komoditas Unggulan Daerah</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+              <img src="${ASSETS.buah}" alt="Mangga Gedong Gincu Indramayu Indikasi Geografis" width="800" height="600" loading="lazy" class="rounded-2xl w-full aspect-[4/3] object-cover border border-slate-200" />
+              <div class="lg:col-span-2 space-y-3 text-sm sm:text-base text-kdmp-muted leading-relaxed">
+                <p>
+                  <strong>Mangga Gedong Gincu Indramayu</strong> adalah ikon hortikultura Kabupaten Indramayu yang dikenal dengan rona kulit merah-jingga menyerupai gincu, aroma wangi kuat, dan rasa manis segar. Komoditas ini telah memperoleh sertifikat <strong>Indikasi Geografis (IG) nomor <code>ID G 000000205</code></strong> dari <strong>DJKI Kemenkum RI pada 6 Agustus 2025</strong>.
+                </p>
+                <p>
+                  Melalui sinergi antara petani anggota di Kecamatan Jatibarang dan <strong>Portal Mangga Gedong Gincu Indramayu</strong>, KDMP mengawal rantai nilai secara utuh: mulai dari penyediaan <strong>bibit okulasi bersertifikat (60 cm &amp; 80–100 cm)</strong>, penyerapan <strong>buah segar (Grade A, Box Kolektif 5 kg, Grade C Bahan Jus 10 kg)</strong>, hingga hilirisasi <strong>olahan (dodol, selai, jus beku 500 g, manisan kering, dan keripik)</strong>.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                  <a href="#/katalog" class="px-4 py-2.5 rounded-xl bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">Belanja Produk Mangga</a>
+                  <a href="https://websitemanggagincuindramayu.vercel.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-amber-500 text-amber-900 bg-amber-50 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-amber-100">
+                    Buka Portal Mangga Gedong Gincu <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderServices() {
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+          <div class="max-w-3xl mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Enam Pilar Resmi KDMP</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">Layanan KDMP Kecamatan Jatibarang</h1>
+            <p class="text-sm sm:text-base text-kdmp-muted mt-2">
+              Seluruh layanan dikelola secara transparan oleh unit pelaksana KDMP di tingkat kecamatan dan desa anggota. Verifikasi syarat khusus dapat dilakukan langsung melalui admin unit.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${SERVICES.map((svc, idx) => `
+              <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                      <span class="w-12 h-12 rounded-xl bg-red-50 text-kdmp-primary flex items-center justify-center shrink-0">
+                        <i data-lucide="${svc.icon}" class="w-6 h-6" aria-hidden="true"></i>
+                      </span>
+                      <div>
+                        <span class="text-xs font-bold text-kdmp-primary">Layanan #${idx + 1}</span>
+                        <h2 class="text-lg font-extrabold text-kdmp-ink">${escapeHtml(svc.title)}</h2>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-red-50 text-kdmp-primary text-xs font-bold">${escapeHtml(svc.badge)}</span>
+                  </div>
+                  <p class="text-sm text-kdmp-ink leading-relaxed mb-4">${escapeHtml(svc.short)}</p>
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+                    <div><strong class="text-kdmp-ink">Persyaratan:</strong> <span class="text-kdmp-muted">${escapeHtml(svc.requirements)}</span></div>
+                    <div><strong class="text-kdmp-ink">Jam Operasional:</strong> <span class="text-kdmp-muted">${escapeHtml(svc.hours)}</span></div>
+                  </div>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  <a href="#/kontak" class="flex-1 py-2.5 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold text-center transition">Ajukan / Daftar Layanan</a>
+                  <a href="https://wa.me/6280000000000?text=${encodeURIComponent(svc.waText)}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl border border-emerald-600 text-emerald-800 hover:bg-emerald-50 text-xs font-bold inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i> Tanya WA
+                  </a>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      const categories = ['Semua', 'Bibit Mangga', 'Buah Segar', 'Olahan Mangga', 'Sembako', 'Pupuk & Saprotan'];
+      const counts = {};
+      categories.forEach((cat) => {
+        counts[cat] = cat === 'Semua'
+          ? state.catalog.length
+          : state.catalog.filter((i) => i.category === cat).length;
+      });
+
+      const q = state.catalogFilter.query.trim().toLowerCase();
+      const filtered = state.catalog.filter((item) => {
+        const matchCat = state.catalogFilter.cat === 'Semua' || item.category === state.catalogFilter.cat;
+        const matchUnit = state.catalogFilter.unit === 'Semua' || item.unitSlug === state.catalogFilter.unit;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.sku.toLowerCase().includes(q);
+        return matchCat && matchUnit && matchQ;
+      });
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Aturan Transaksi: 1 Keranjang = 1 Unit Desa KDMP</span>
+              <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Katalog Mangga Gedong Gincu &amp; Unit KDMP</h1>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+              <input id="catalog-search" type="search" value="${escapeHtml(state.catalogFilter.query)}" placeholder="Cari bibit, buah, olahan, sembako..." aria-label="Cari produk katalog" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-kdmp-primary" />
+              <select id="catalog-unit-select" aria-label="Filter unit desa" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-kdmp-ink focus:outline-none focus:ring-2 focus:ring-kdmp-primary">
+                <option value="Semua" ${state.catalogFilter.unit === 'Semua' ? 'selected' : ''}>Semua Unit Desa</option>
+                ${UNITS.map((u) => `<option value="${u.slug}" ${state.catalogFilter.unit === u.slug ? 'selected' : ''}>${escapeHtml(u.name)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <!-- Category Pills with 100% Accurate Dynamic Item Counts -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6" role="tablist" aria-label="Filter kategori produk">
+            ${categories.map((cat) => {
+              const active = state.catalogFilter.cat === cat;
+              return `
+                <button type="button" role="tab" aria-selected="${active}" data-cat-filter="${escapeHtml(cat)}" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition ${active ? 'bg-kdmp-primary text-white border-kdmp-primary shadow-xs' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
+                  ${escapeHtml(cat)} (${counts[cat]})
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+              <p class="font-bold text-kdmp-ink mb-1">Produk tidak ditemukan</p>
+              <p class="text-sm text-kdmp-muted mb-4">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+              <button type="button" id="btn-reset-catalog" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold">Reset Filter</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              ${filtered.map((item) => renderProductCard(item)).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderUnitStorefront(slug) {
+      const unit = getUnit(slug);
+      const unitItems = state.catalog.filter((i) => i.unitSlug === unit.slug);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 fade-in">
+          <!-- Village Switcher Tabs -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-kdmp-muted mr-1">Pilih Storefront Desa:</span>
+            ${UNITS.map((u) => `
+              <a href="#/unit/${u.slug}" class="px-4 py-2 rounded-full text-xs font-bold border transition ${u.slug === unit.slug ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
+                ${escapeHtml(u.name)}
+              </a>
+            `).join('')}
+          </div>
+
+          <!-- Unit Profile Header -->
+          <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            <div class="lg:col-span-2 space-y-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-kdmp-primary text-xs font-extrabold">
+                <i data-lucide="store" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                Multi-Storefront Unit Desa
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink">${escapeHtml(unit.name)}</h1>
+              <p class="text-sm text-kdmp-muted">${escapeHtml(unit.focus)}</p>
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="text-kdmp-muted font-medium">Alamat Unit</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.address)}</dd></div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="text-kdmp-muted font-medium">Jam Operasional</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.hours)}</dd></div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="text-kdmp-muted font-medium">WhatsApp Admin Unit</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.waDisplay)}</dd></div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="text-kdmp-muted font-medium">Penanggung Jawab</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.managerRole)}</dd></div>
+              </dl>
+            </div>
+            <div>
+              ${renderQrisSvg(unit.name, unit.qrisLabel)}
+            </div>
+          </section>
+
+          <!-- Unit Catalog -->
+          <section>
+            <h2 class="text-xl font-extrabold text-kdmp-ink mb-4">Katalog Khusus ${escapeHtml(unit.name)} (${unitItems.length} Produk)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${unitItems.map((item) => renderProductCard(item)).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderTrace() {
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 fade-in">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Verifikasi Keaslian &amp; Rantai Pasok</span>
+            <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">QR Traceability Batch KDMP Jatibarang</h1>
+            <p class="text-sm text-kdmp-muted mt-1.5">
+              Masukkan kode batch dari label kemasan komoditas Mangga Gedong Gincu (<code>BB-IND</code>, <code>BH-IND</code>, <code>OL-IND</code>) maupun logistik KDMP (<code>SB-JTB</code>, <code>HP-JTB</code>, <code>SP-JTB</code>), atau pindai QR dengan kamera.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
+            <form id="trace-form" class="flex flex-col sm:flex-row gap-2.5">
+              <label for="trace-input" class="sr-only">Kode Batch QR</label>
+              <input id="trace-input" type="text" placeholder="Contoh: BH-IND-2026-014" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-kdmp-primary" />
+              <button type="submit" class="px-5 py-3 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm inline-flex items-center justify-center gap-2">
+                <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i> Verifikasi Kode
+              </button>
+              <button type="button" id="btn-scan-camera" class="px-4 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-kdmp-ink font-bold text-sm inline-flex items-center justify-center gap-2">
+                <i data-lucide="camera" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i> Scan Kamera
+              </button>
+            </form>
+
+            <div>
+              <div class="text-xs font-bold text-kdmp-muted mb-2">Contoh Kode Batch Terdaftar (klik untuk uji):</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${state.qrBatches.map((b) => `
+                  <button type="button" data-sample-qr="${escapeHtml(b.code)}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-kdmp-primary text-xs font-mono font-bold text-kdmp-ink border border-slate-200 transition">
+                    ${escapeHtml(b.code)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div id="camera-box" class="hidden rounded-xl border border-slate-200 bg-slate-900 p-4 text-center text-white space-y-3">
+              <video id="qr-video" autoplay playsinline class="w-full max-h-64 rounded-lg mx-auto bg-black"></video>
+              <p id="camera-status" class="text-xs text-slate-300">Arahkan kamera ke kode QR pada kemasan...</p>
+              <button type="button" id="btn-stop-camera" class="px-4 py-1.5 rounded-lg bg-red-700 text-white text-xs font-bold">Tutup Kamera</button>
+            </div>
+          </div>
+
+          <div id="trace-result"></div>
+        </div>
+      `;
+    }
+
+    function renderTraceResult(code) {
+      const box = document.getElementById('trace-result');
+      if (!box) return;
+      const clean = (code || '').trim().toUpperCase();
+      const found = state.qrBatches.find((b) => b.code.toUpperCase() === clean);
+      if (!found) {
+        box.innerHTML = `
+          <div class="bg-red-50 border border-red-200 rounded-2xl p-5 text-sm text-red-900">
+            <strong>Kode batch "${escapeHtml(clean)}" tidak ditemukan.</strong> Pastikan penulisan kode sesuai label atau hubungi sekretariat KDMP Kecamatan Jatibarang.
+          </div>
+        `;
+        return;
+      }
+      const unit = getUnit(found.unitSlug);
+      box.innerHTML = `
+        <article class="bg-white rounded-2xl p-6 border-2 border-emerald-500 shadow-sm space-y-4 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+              <i data-lucide="badge-check" class="w-4 h-4" aria-hidden="true"></i> Terverifikasi Resmi KDMP
+            </div>
+            <span class="font-mono text-sm font-extrabold text-kdmp-primary">${escapeHtml(found.code)}</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-extrabold text-kdmp-ink">${escapeHtml(found.productName)}</h2>
+            <p class="text-xs font-bold text-amber-800 mt-0.5">${escapeHtml(found.ig)}</p>
+          </div>
+          <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="text-kdmp-muted">Unit Asal</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.name)}</dd></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="text-kdmp-muted">Tanggal Rilis / Panen</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(found.date)}</dd></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><dt class="text-kdmp-muted">Mutu / Standar</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(found.grade)}</dd></div>
+          </dl>
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-kdmp-muted mb-2">Jejak Rantai Pasok</h3>
+            <ol class="space-y-2 border-l-2 border-emerald-500 pl-4 text-sm text-kdmp-ink">
+              ${found.steps.map((step, i) => `<li><span class="font-bold text-emerald-800">Tahap ${i + 1}:</span> ${escapeHtml(step)}</li>`).join('')}
+            </ol>
+          </div>
+        </article>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderB2B() {
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 fade-in">
+          <div class="max-w-3xl">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Adopsi Penuh Halaman /export</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">Kemitraan Grosir, Ekspor &amp; Penyerapan Hasil Panen (B2B)</h1>
+            <p class="text-sm sm:text-base text-kdmp-muted mt-2">
+              Terbuka bagi pembeli grosir Mangga Gedong Gincu Indramayu (IG ID G 000000205), eksportir hortikultura, distributor pangan, serta mitra penyerapan hasil pertanian dan perikanan Kecamatan Jatibarang.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div class="lg:col-span-2 space-y-4">
+              <div class="bg-white rounded-2xl p-5 border border-slate-200">
+                <h2 class="text-base font-extrabold text-kdmp-ink mb-3">Spesifikasi Pasokan Grosir &amp; Ekspor</h2>
+                <ul class="space-y-2.5 text-sm text-kdmp-muted">
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-kdmp-primary shrink-0 mt-0.5" aria-hidden="true"></i><span><strong>Mangga Segar Grade A &amp; Ekspor:</strong> Sortasi warna merah-jingga, kadar brix terjaga, label QR Traceability batch.</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-kdmp-primary shrink-0 mt-0.5" aria-hidden="true"></i><span><strong>Bahan Baku Industri (Grade C / Frozen):</strong> Box 10 kg dan puree beku 500 g untuk pabrik minuman &amp; katering.</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-kdmp-primary shrink-0 mt-0.5" aria-hidden="true"></i><span><strong>Konsolidasi Logistik Panen:</strong> Penyerapan hasil pertanian &amp; perikanan lintas desa Kecamatan Jatibarang.</span></li>
+                </ul>
+              </div>
+              <div class="bg-amber-50 rounded-2xl p-5 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+                <strong>Catatan Privasi &amp; Transparansi:</strong> Pengajuan RFQ dicatat langsung ke Kotak Masuk Pengurus Kecamatan KDMP dan dapat disinkronkan ke log Google Sheets.
+              </div>
+            </div>
+
+            <form id="rfq-form" class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
+              <h2 class="text-lg font-extrabold text-kdmp-ink">Formulir Request for Quotation (RFQ)</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="rfq-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama PIC</label>
+                  <input id="rfq-name" required type="text" placeholder="Nama lengkap penanggung jawab" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label for="rfq-org" class="block text-xs font-bold text-kdmp-ink mb-1">Perusahaan / Instansi</label>
+                  <input id="rfq-org" required type="text" placeholder="Nama perusahaan / distributor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="rfq-contact" class="block text-xs font-bold text-kdmp-ink mb-1">WhatsApp / Email Bisnis</label>
+                  <input id="rfq-contact" required type="text" placeholder="Nomor WA atau email resmi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label for="rfq-volume" class="block text-xs font-bold text-kdmp-ink mb-1">Estimasi Volume</label>
+                  <input id="rfq-volume" required type="text" placeholder="Contoh: 1 ton / minggu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label for="rfq-commodity" class="block text-xs font-bold text-kdmp-ink mb-1">Komoditas / Kebutuhan</label>
+                <select id="rfq-commodity" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option>Mangga Gedong Gincu Segar (Grade A / Ekspor)</option>
+                  <option>Mangga Bahan Jus / Frozen Puree (Grosir)</option>
+                  <option>Bibit Okulasi Mangga Bersertifikat (Proyek/Kebun)</option>
+                  <option>Produk Olahan Mangga (Dodol, Selai, Keripik)</option>
+                  <option>Kemitraan Distribusi Sembako / Penyerapan Panen</option>
+                </select>
+              </div>
+              <div>
+                <label for="rfq-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Rincian Spesifikasi &amp; Jadwal Pengiriman</label>
+                <textarea id="rfq-msg" rows="3" required placeholder="Tuliskan syarat grading, kemasan, atau tujuan pengiriman..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 px-5 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">
+                Kirim Permintaan Penawaran (RFQ)
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGallery() {
+      const cats = ['Semua', 'RAT & Kelembagaan', 'Layanan Masyarakat', 'Distribusi Sembako/Saprotan', 'Panen Raya'];
+      const items = state.galleryFilter === 'Semua'
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter((g) => g.cat === state.galleryFilter);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 fade-in">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Dokumentasi WebP 4:3</span>
+            <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Galeri Kegiatan KDMP Kecamatan Jatibarang</h1>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${cats.map((c) => `
+              <button type="button" data-gal-cat="${escapeHtml(c)}" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${state.galleryFilter === c ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
+                ${escapeHtml(c)}
+              </button>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${items.map((g) => `
+              <figure class="bg-white rounded-2xl border border-slate-200 overflow-hidden group">
+                <button type="button" data-open-lightbox="${g.id}" class="block w-full text-left" aria-label="Perbesar foto ${escapeHtml(g.title)}">
+                  <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img src="${g.img}" alt="${escapeHtml(g.title)}" width="800" height="600" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  </div>
+                  <figcaption class="p-4">
+                    <span class="text-[11px] font-bold text-kdmp-primary">${escapeHtml(g.cat)} • ${escapeHtml(g.date)}</span>
+                    <div class="text-sm font-extrabold text-kdmp-ink mt-1">${escapeHtml(g.title)}</div>
+                    <p class="text-xs text-kdmp-muted mt-1 line-clamp-2">${escapeHtml(g.caption)}</p>
+                  </figcaption>
+                </button>
+              </figure>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderArticles() {
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 fade-in">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">CMS Berita Mandiri</span>
+            <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Berita &amp; Pengumuman KDMP</h1>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${state.articles.map((art) => `
+              <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+                <img src="${art.image}" alt="${escapeHtml(art.title)}" width="800" height="600" loading="lazy" class="w-full aspect-[4/3] object-cover" />
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="text-xs font-bold text-kdmp-primary">${escapeHtml(art.category)} • ${escapeHtml(art.date)}</div>
+                    <h2 class="text-base font-extrabold text-kdmp-ink mt-1.5 leading-snug">${escapeHtml(art.title)}</h2>
+                    <p class="text-xs text-kdmp-muted mt-2 leading-relaxed">${escapeHtml(art.summary)}</p>
+                  </div>
+                  <button type="button" data-read-article="${art.id}" class="mt-4 text-xs font-extrabold text-kdmp-primary hover:underline text-left inline-flex items-center gap-1">
+                    Baca Artikel Lengkap <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 fade-in">
+          <div class="max-w-3xl">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Layanan Sekretariat &amp; Keanggotaan</span>
+            <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Kontak &amp; Formulir Minat Gabung Anggota</h1>
+            <p class="text-sm text-kdmp-muted mt-2">
+              Demi keamanan privasi data publik, formulir online ini tidak mengumpulkan NIK atau dokumen keuangan pribadi. Verifikasi berkas dilakukan langsung di sekretariat unit desa.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
+              <h2 class="text-base font-extrabold text-kdmp-ink">Sekretariat KDMP Kecamatan Jatibarang</h2>
+              <div class="space-y-3 text-sm text-kdmp-muted">
+                <p><strong class="text-kdmp-ink block">Alamat:</strong> [Alamat Sekretariat KDMP Kecamatan Jatibarang, Kabupaten Indramayu]</p>
+                <p><strong class="text-kdmp-ink block">Jam Layanan:</strong> Senin–Sabtu, 08.00–16.00 WIB</p>
+                <p><strong class="text-kdmp-ink block">WhatsApp Sekretariat:</strong> [Nomor WA Sekretariat]</p>
+                <p><strong class="text-kdmp-ink block">Email Resmi:</strong> [email-sekretariat@kdmp-jatibarang.id]</p>
+              </div>
+            </div>
+            <form id="contact-form" class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
+              <h2 class="text-lg font-extrabold text-kdmp-ink">Kirim Minat Pendaftaran Anggota / Aspirasi</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-type" class="block text-xs font-bold text-kdmp-ink mb-1">Jenis Pengajuan</label>
+                  <select id="c-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                    <option value="daftar_anggota">Minat Pendaftaran Anggota Baru</option>
+                    <option value="aspirasi_kontak">Aspirasi / Pertanyaan Layanan</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="c-village" class="block text-xs font-bold text-kdmp-ink mb-1">Desa Domisili</label>
+                  <select id="c-village" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                    <option>Desa Krasak</option>
+                    <option>Desa Lobener</option>
+                    <option>Desa Kalimati</option>
+                    <option>Desa Lainnya di Kec. Jatibarang</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama Lengkap</label>
+                  <input id="c-name" required type="text" placeholder="Nama lengkap Anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label for="c-contact" class="block text-xs font-bold text-kdmp-ink mb-1">Kontak WhatsApp</label>
+                  <input id="c-contact" required type="text" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label for="c-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Pesan / Kebutuhan Layanan</label>
+                <textarea id="c-msg" rows="3" required placeholder="Sampaikan layanan KDMP yang diminati atau aspirasi Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 px-5 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">
+                Kirim ke Sekretariat KDMP
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLogin() {
+      if (state.session) {
+        setTimeout(() => navigate('/admin'), 0);
+        return '';
+      }
+      return `
+        <div class="max-w-md mx-auto px-4 py-14 fade-in">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+            <div class="text-center">
+              <span class="w-12 h-12 rounded-2xl bg-red-50 text-kdmp-primary mx-auto flex items-center justify-center mb-3">
+                <i data-lucide="shield-check" class="w-6 h-6" aria-hidden="true"></i>
+              </span>
+              <h1 class="text-2xl font-extrabold text-kdmp-ink">Panel Admin &amp; CMS KDMP</h1>
+              <p class="text-xs text-kdmp-muted mt-1">Simulasi Multi-Role RBAC (Super Admin Kecamatan &amp; Admin Unit Desa) sesuai aturan Supabase RLS.</p>
+            </div>
+            <form id="login-form" class="space-y-4">
+              <div>
+                <label for="login-role" class="block text-xs font-bold text-kdmp-ink mb-1">Pilih Peran Pengurus</label>
+                <select id="login-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+                  <option value="super_admin">Super Admin Kecamatan (Akses Penuh)</option>
+                  <option value="unit_admin:krasak">Admin Unit — KDMP Desa Krasak</option>
+                  <option value="unit_admin:lobener">Admin Unit — KDMP Desa Lobener</option>
+                  <option value="unit_admin:kalimati">Admin Unit — KDMP Desa Kalimati</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-3 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">
+                Masuk Dashboard Admin
+              </button>
+            </form>
+            <p class="text-[11px] text-kdmp-muted text-center">
+              Pada deployment produksi, autentikasi terhubung langsung ke Supabase Auth + RLS (<code>supabase/schema.sql</code>).
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdmin() {
+      if (!state.session) {
+        setTimeout(() => navigate('/login'), 0);
+        return '';
+      }
+      const isSuper = state.session.role === 'super_admin';
+      const scopedCatalog = isSuper ? state.catalog : state.catalog.filter((c) => c.unitSlug === state.session.unitSlug);
+      const scopedOrders = isSuper ? state.orders : state.orders.filter((o) => o.unitSlug === state.session.unitSlug);
+      const scopedQr = isSuper ? state.qrBatches : state.qrBatches.filter((q) => q.unitSlug === state.session.unitSlug);
+
+      const tabs = [
+        { id: 'catalog', label: `Katalog (${scopedCatalog.length})` },
+        { id: 'orders', label: `Pesanan (${scopedOrders.length})` },
+        { id: 'qr', label: `QR Batch (${scopedQr.length})` },
+        ...(isSuper ? [
+          { id: 'inbox', label: `Kotak Masuk & RFQ (${state.inbox.length})` },
+          { id: 'sync', label: 'Google Sheets Sync' }
+        ] : [])
+      ];
+      if (!tabs.some((tb) => tb.id === state.adminTab)) state.adminTab = 'catalog';
+
+      let panelHtml = '';
+      if (state.adminTab === 'catalog') {
+        panelHtml = `
+          <div class="space-y-5">
+            <form id="admin-add-sku" class="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <input id="sku-name" required placeholder="Nama Produk Baru" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white lg:col-span-2" />
+              <select id="sku-cat" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                <option>Bibit Mangga</option><option>Buah Segar</option><option>Olahan Mangga</option><option>Sembako</option><option>Pupuk &amp; Saprotan</option>
+              </select>
+              <input id="sku-price" required type="number" min="1000" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+              <button type="submit" class="px-3 py-2 rounded-lg bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">+ Tambah SKU</button>
+            </form>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-kdmp-muted">
+                    <th class="py-2.5 pr-3">SKU</th><th class="py-2.5 pr-3">Produk</th><th class="py-2.5 pr-3">Unit</th><th class="py-2.5 pr-3">Kategori</th><th class="py-2.5 pr-3 text-right">Harga</th><th class="py-2.5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${scopedCatalog.map((item) => `
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-bold">${escapeHtml(item.sku)}</td>
+                      <td class="py-2.5 pr-3 font-semibold text-kdmp-ink">${escapeHtml(item.name)}</td>
+                      <td class="py-2.5 pr-3">${escapeHtml(getUnit(item.unitSlug).name)}</td>
+                      <td class="py-2.5 pr-3">${escapeHtml(item.category)}</td>
+                      <td class="py-2.5 pr-3 text-right font-bold">${formatRp(item.price)}</td>
+                      <td class="py-2.5 text-right">
+                        <button type="button" data-del-sku="${item.id}" class="text-red-700 hover:underline font-bold">Hapus</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'orders') {
+        const statuses = ['menunggu_konfirmasi', 'menunggu_pembayaran', 'dibayar', 'diproses', 'selesai', 'dibatalkan'];
+        panelHtml = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-kdmp-muted">
+                  <th class="py-2.5 pr-3">Kode</th><th class="py-2.5 pr-3">Unit</th><th class="py-2.5 pr-3">Pemesan &amp; Item</th><th class="py-2.5 pr-3 text-right">Total</th><th class="py-2.5">Status Pesanan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${scopedOrders.map((ord) => `
+                  <tr>
+                    <td class="py-3 pr-3 font-mono font-bold">${escapeHtml(ord.orderCode)}<div class="text-[10px] text-kdmp-muted font-sans">${escapeHtml(ord.createdAt)}</div></td>
+                    <td class="py-3 pr-3 font-semibold">${escapeHtml(getUnit(ord.unitSlug).name)}</td>
+                    <td class="py-3 pr-3"><strong>${escapeHtml(ord.customerName)}</strong><div class="text-kdmp-muted">${escapeHtml(ord.itemsSummary)}</div></td>
+                    <td class="py-3 pr-3 text-right font-bold">${formatRp(ord.total)}</td>
+                    <td class="py-3">
+                      <select data-order-status="${ord.orderCode}" aria-label="Ubah status ${ord.orderCode}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-xs">
+                        ${statuses.map((st) => `<option value="${st}" ${ord.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.adminTab === 'qr') {
+        panelHtml = `
+          <div class="space-y-4">
+            <form id="admin-add-qr" class="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input id="qr-new-code" required placeholder="Kode (mis. BH-IND-2026-099)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white" />
+              <input id="qr-new-name" required placeholder="Nama Produk Batch" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white sm:col-span-2" />
+              <button type="submit" class="px-3 py-2 rounded-lg bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">+ Terbitkan Batch</button>
+            </form>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${scopedQr.map((b) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-white text-xs">
+                  <div class="flex justify-between font-mono font-bold text-kdmp-primary"><span>${escapeHtml(b.code)}</span><span>${escapeHtml(b.date)}</span></div>
+                  <div class="font-bold text-kdmp-ink mt-1">${escapeHtml(b.productName)}</div>
+                  <div class="text-kdmp-muted mt-0.5">${escapeHtml(getUnit(b.unitSlug).name)} • ${escapeHtml(b.grade)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'inbox') {
+        panelHtml = `
+          <div class="space-y-3">
+            ${state.inbox.map((m) => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-white text-xs space-y-1">
+                <div class="flex flex-wrap justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-red-50 text-kdmp-primary font-bold uppercase">${escapeHtml(m.type)}</span>
+                  <span class="text-kdmp-muted">${escapeHtml(m.createdAt)}</span>
+                </div>
+                <div class="font-bold text-kdmp-ink text-sm">${escapeHtml(m.sender)} ${m.org ? `(${escapeHtml(m.org)})` : ''}</div>
+                <div class="text-kdmp-muted">Kontak: ${escapeHtml(m.contact)} • Topik: <strong>${escapeHtml(m.topic)}</strong> ${m.volume ? `• Volume: ${escapeHtml(m.volume)}` : ''}</div>
+                <p class="text-kdmp-ink pt-1">${escapeHtml(m.message)}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.adminTab === 'sync') {
+        panelHtml = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-sync-pull" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">Simulasi Pull dari Supabase</button>
+              <button type="button" id="btn-sync-push" class="px-4 py-2 rounded-xl border border-kdmp-primary text-kdmp-primary text-xs font-bold hover:bg-red-50">Simulasi Push Payments (order_code + stage)</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-kdmp-muted"><th class="py-2 pr-3">Waktu</th><th class="py-2 pr-3">Arah</th><th class="py-2 pr-3">Tabel</th><th class="py-2 pr-3">Baris</th><th class="py-2">Status &amp; Catatan</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.syncLogs.map((l) => `
+                    <tr>
+                      <td class="py-2 pr-3 font-mono">${escapeHtml(l.time)}</td>
+                      <td class="py-2 pr-3 font-bold">${escapeHtml(l.direction)}</td>
+                      <td class="py-2 pr-3">${escapeHtml(l.table)}</td>
+                      <td class="py-2 pr-3">${l.rows}</td>
+                      <td class="py-2 text-emerald-800 font-semibold">${escapeHtml(l.status)} — ${escapeHtml(l.note)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 fade-in">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-kdmp-primary text-[11px] font-extrabold uppercase">${escapeHtml(state.session.role)}</span>
+              <h1 class="text-2xl font-extrabold text-kdmp-ink mt-1">Dashboard Admin — ${escapeHtml(state.session.label)}</h1>
+            </div>
+            <button type="button" id="btn-logout" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100">Keluar</button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${tabs.map((tb) => `
+              <button type="button" data-admin-tab="${tb.id}" class="px-4 py-2 rounded-xl text-xs font-bold border transition ${state.adminTab === tb.id ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
+                ${escapeHtml(tb.label)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
+            ${panelHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. ROUTER & EVENT BINDING
+    // =========================================================================
+    let activeCameraStream = null;
+    function stopCameraStream() {
+      if (activeCameraStream) {
+        activeCameraStream.getTracks().forEach((tr) => tr.stop());
+        activeCameraStream = null;
+      }
+    }
+
+    function navigate(path) {
+      stopCameraStream();
+      const target = path.startsWith('/') ? path : '/' + path;
+      if (window.location.hash !== '#' + target) {
+        window.location.hash = '#' + target;
+      } else {
+        renderApp();
+      }
+    }
+
+    function updateNavHighlights(path) {
+      const base = path.startsWith('/unit/') ? '/unit' : path;
+      document.querySelectorAll('.nav-link').forEach((a) => {
+        const active = a.dataset.nav === base;
+        a.classList.toggle('bg-red-50', active);
+        a.classList.toggle('text-kdmp-primary', active);
+      });
+      document.querySelectorAll('.mnav-link').forEach((a) => {
+        const active = a.dataset.mnav === base;
+        a.classList.toggle('bg-kdmp-primary', active);
+        a.classList.toggle('text-white', active);
+      });
+      // Translate nav labels
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      const langLbl = document.getElementById('lang-label');
+      if (langLbl) langLbl.textContent = state.lang.toUpperCase();
+    }
+
+    function renderApp() {
+      const raw = window.location.hash.replace(/^#/, '') || '/';
+      state.route = raw;
+      const main = document.getElementById('main-content');
+
+      if (raw === '/' || raw === '') {
+        main.innerHTML = renderHome();
+      } else if (raw === '/tentang') {
+        main.innerHTML = renderAbout();
+      } else if (raw === '/layanan') {
+        main.innerHTML = renderServices();
+      } else if (raw === '/katalog') {
+        main.innerHTML = renderCatalog();
+      } else if (raw.startsWith('/unit/')) {
+        main.innerHTML = renderUnitStorefront(raw.split('/')[2] || 'krasak');
+      } else if (raw === '/trace') {
+        main.innerHTML = renderTrace();
+      } else if (raw === '/b2b') {
+        main.innerHTML = renderB2B();
+      } else if (raw === '/galeri') {
+        main.innerHTML = renderGallery();
+      } else if (raw === '/artikel') {
+        main.innerHTML = renderArticles();
+      } else if (raw === '/kontak') {
+        main.innerHTML = renderContact();
+      } else if (raw === '/login') {
+        main.innerHTML = renderLogin();
+      } else if (raw === '/admin') {
+        main.innerHTML = renderAdmin();
+      } else {
+        main.innerHTML = renderHome();
+      }
+
+      updateNavHighlights(raw);
+      updateCartBadge();
+      bindPageEvents();
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function bindPageEvents() {
+      // Add to cart buttons
+      document.querySelectorAll('[data-add-cart]').forEach((btn) => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.addCart));
+      });
+
+      // Read article modal
+      document.querySelectorAll('[data-read-article]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const art = state.articles.find((a) => a.id === btn.dataset.readArticle);
+          if (!art) return;
+          openModal(art.title, `
+            <div class="space-y-4">
+              <img src="${art.image}" alt="${escapeHtml(art.title)}" class="w-full aspect-[4/3] object-cover rounded-xl" />
+              <div class="text-xs font-bold text-kdmp-primary">${escapeHtml(art.category)} • ${escapeHtml(art.date)}</div>
+              <p class="text-sm text-kdmp-ink leading-relaxed">${escapeHtml(art.body)}</p>
+            </div>
+          `);
+        });
+      });
+
+      // Testimonials modal
+      const btnTesti = document.getElementById('btn-open-testimonials');
+      if (btnTesti) {
+        btnTesti.addEventListener('click', () => {
+          openModal('Testimoni Anggota & Mitra KDMP', `
+            <div class="space-y-4">
+              ${TESTIMONIALS.map((item) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div role="img" aria-label="Penilaian ${item.rating} dari 5 bintang" class="text-amber-500 text-sm font-bold mb-1">★★★★★</div>
+                  <p class="text-sm text-kdmp-ink italic mb-2">"${escapeHtml(item.quote)}"</p>
+                  <div class="text-xs font-bold text-kdmp-muted">${escapeHtml(item.role)}</div>
+                </div>
+              `).join('')}
+            </div>
+          `);
+        });
+      }
+
+      // Catalog filters
+      document.querySelectorAll('[data-cat-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.catalogFilter.cat = btn.dataset.catFilter;
+          renderApp();
+        });
+      });
+      const catSearch = document.getElementById('catalog-search');
+      if (catSearch) {
+        catSearch.addEventListener('input', (e) => {
+          state.catalogFilter.query = e.target.value;
+          renderApp();
+          const refreshed = document.getElementById('catalog-search');
+          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(refreshed.value.length, refreshed.value.length); }
+        });
+      }
+      const catUnit = document.getElementById('catalog-unit-select');
+      if (catUnit) {
+        catUnit.addEventListener('change', (e) => {
+          state.catalogFilter.unit = e.target.value;
+          renderApp();
+        });
+      }
+      const resetCat = document.getElementById('btn-reset-catalog');
+      if (resetCat) {
+        resetCat.addEventListener('click', () => {
+          state.catalogFilter = { cat: 'Semua', unit: 'Semua', query: '' };
+          renderApp();
+        });
+      }
+
+      // Trace QR
+      const traceForm = document.getElementById('trace-form');
+      if (traceForm) {
+        traceForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          renderTraceResult(document.getElementById('trace-input').value);
+        });
+      }
+      document.querySelectorAll('[data-sample-qr]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('trace-input');
+          if (inp) inp.value = btn.dataset.sampleQr;
+          renderTraceResult(btn.dataset.sampleQr);
+        });
+      });
+      const btnCam = document.getElementById('btn-scan-camera');
+      if (btnCam) {
+        btnCam.addEventListener('click', async () => {
+          const camBox = document.getElementById('camera-box');
+          const status = document.getElementById('camera-status');
+          camBox.classList.remove('hidden');
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            status.textContent = 'Kamera tidak tersedia pada browser ini. Silakan masukkan kode batch secara manual atau pilih contoh kode di atas.';
+            return;
+          }
+          try {
+            activeCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+            const video = document.getElementById('qr-video');
+            video.srcObject = activeCameraStream;
+            if ('BarcodeDetector' in window) {
+              const detector = new BarcodeDetector({ formats: ['qr_code'] });
+              status.textContent = 'Kamera aktif — arahkan ke QR Code kemasan...';
+              const scanLoop = async () => {
+                if (!activeCameraStream) return;
+                try {
+                  const codes = await detector.detect(video);
+                  if (codes.length > 0) {
+                    const val = codes[0].rawValue;
+                    document.getElementById('trace-input').value = val;
+                    stopCameraStream();
+                    camBox.classList.add('hidden');
+                    renderTraceResult(val);
+                    return;
+                  }
+                } catch (_) { /* continue */ }
+                requestAnimationFrame(scanLoop);
+              };
+              requestAnimationFrame(scanLoop);
+            } else {
+              status.textContent = 'Kamera aktif. Browser tidak mendukung BarcodeDetector otomatis — silakan ketik kode yang terlihat.';
+            }
+          } catch (_) {
+            status.textContent = 'Izin kamera tidak diberikan atau tidak tersedia di pratinjau. Gunakan input manual atau klik contoh kode batch.';
+          }
+        });
+      }
+      const btnStopCam = document.getElementById('btn-stop-camera');
+      if (btnStopCam) {
+        btnStopCam.addEventListener('click', () => {
+          stopCameraStream();
+          document.getElementById('camera-box').classList.add('hidden');
+        });
+      }
+
+      // B2B RFQ form
+      const rfqForm = document.getElementById('rfq-form');
+      if (rfqForm) {
+        rfqForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.inbox.unshift({
+            id: 'rfq-' + Date.now(),
+            type: 'rfq_b2b',
+            sender: document.getElementById('rfq-name').value.trim(),
+            org: document.getElementById('rfq-org').value.trim(),
+            contact: document.getElementById('rfq-contact').value.trim(),
+            topic: document.getElementById('rfq-commodity').value,
+            volume: document.getElementById('rfq-volume').value.trim(),
+            message: document.getElementById('rfq-msg').value.trim(),
+            status: 'baru',
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+          });
+          persistState();
+          rfqForm.reset();
+          showToast('Permintaan penawaran (RFQ) berhasil dikirim ke Pengurus KDMP!', 'success');
+        });
+      }
+
+      // Gallery filters & Lightbox
+      document.querySelectorAll('[data-gal-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.galleryFilter = btn.dataset.galCat;
+          renderApp();
+        });
+      });
+      document.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = GALLERY_ITEMS.find((g) => g.id === btn.dataset.openLightbox);
+          if (!item) return;
+          openModal(item.title, `
+            <div class="space-y-3">
+              <img src="${item.img}" alt="${escapeHtml(item.title)}" class="w-full aspect-[4/3] object-cover rounded-xl" />
+              <div class="text-xs font-bold text-kdmp-primary">${escapeHtml(item.cat)} • ${escapeHtml(item.date)}</div>
+              <p class="text-sm text-kdmp-muted">${escapeHtml(item.caption)}</p>
+            </div>
+          `);
+        });
+      });
+
+      // Contact form
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.inbox.unshift({
+            id: 'cnt-' + Date.now(),
+            type: document.getElementById('c-type').value,
+            sender: document.getElementById('c-name').value.trim(),
+            org: document.getElementById('c-village').value,
+            contact: document.getElementById('c-contact').value.trim(),
+            topic: document.getElementById('c-type').value === 'daftar_anggota' ? 'Pendaftaran Anggota Baru' : 'Aspirasi Warga',
+            volume: '',
+            message: document.getElementById('c-msg').value.trim(),
+            status: 'baru',
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+          });
+          persistState();
+          contactForm.reset();
+          showToast('Formulir Anda telah diterima oleh Sekretariat KDMP Kecamatan Jatibarang!', 'success');
+        });
+      }
+
+      // Login form
+      const loginForm = document.getElementById('login-form');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('login-role').value;
+          if (val === 'super_admin') {
+            state.session = { role: 'super_admin', unitSlug: null, label: 'Pengurus Kecamatan Jatibarang' };
+          } else {
+            const slug = val.split(':')[1];
+            state.session = { role: 'unit_admin', unitSlug: slug, label: getUnit(slug).name };
+          }
+          persistState();
+          showToast(`Masuk sebagai ${state.session.label}`, 'success');
+          navigate('/admin');
+        });
+      }
+
+      // Admin controls
+      const btnLogout = document.getElementById('btn-logout');
+      if (btnLogout) {
+        btnLogout.addEventListener('click', () => {
+          state.session = null;
+          persistState();
+          navigate('/login');
+        });
+      }
+      document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.adminTab = btn.dataset.adminTab;
+          renderApp();
+        });
+      });
+      const addSkuForm = document.getElementById('admin-add-sku');
+      if (addSkuForm) {
+        addSkuForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cat = document.getElementById('sku-cat').value;
+          const imgMap = {
+            'Bibit Mangga': ASSETS.bibit,
+            'Buah Segar': ASSETS.buah,
+            'Olahan Mangga': ASSETS.olahan,
+            'Sembako': ASSETS.sembako,
+            'Pupuk & Saprotan': ASSETS.sembako
+          };
+          const targetUnit = state.session.unitSlug || 'krasak';
+          state.catalog.unshift({
+            id: 'sku-' + Date.now(),
+            sku: 'NEW-' + String(Date.now()).slice(-4),
+            unitSlug: targetUnit,
+            name: document.getElementById('sku-name').value.trim(),
+            category: cat,
+            isMangoIG: cat.includes('Mangga') || cat === 'Buah Segar',
+            price: Number(document.getElementById('sku-price').value) || 25000,
+            unitLabel: 'unit',
+            stock: 50,
+            image: imgMap[cat] || ASSETS.buah,
+            desc: `Produk ditambahkan oleh ${state.session.label}.`
+          });
+          persistState();
+          showToast('SKU baru berhasil ditambahkan ke katalog!', 'success');
+          renderApp();
+        });
+      }
+      document.querySelectorAll('[data-del-sku]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.catalog = state.catalog.filter((c) => c.id !== btn.dataset.delSku);
+          persistState();
+          showToast('SKU dihapus dari katalog.', 'info');
+          renderApp();
+        });
+      });
+      document.querySelectorAll('[data-order-status]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const ord = state.orders.find((o) => o.orderCode === sel.dataset.orderStatus);
+          if (ord) {
+            ord.status = sel.value;
+            persistState();
+            showToast(`Status ${ord.orderCode} diubah menjadi ${ord.status}`, 'success');
+          }
+        });
+      });
+      const addQrForm = document.getElementById('admin-add-qr');
+      if (addQrForm) {
+        addQrForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const code = document.getElementById('qr-new-code').value.trim().toUpperCase();
+          state.qrBatches.unshift({
+            code,
+            unitSlug: state.session.unitSlug || 'krasak',
+            commodity: 'Komoditas KDMP',
+            productName: document.getElementById('qr-new-name').value.trim(),
+            date: new Date().toISOString().slice(0, 10),
+            grade: 'Terverifikasi Admin Unit',
+            ig: 'KDMP Kecamatan Jatibarang',
+            steps: ['Pencatatan batch oleh admin unit', 'Lolos pemeriksaan mutu internal KDMP']
+          });
+          persistState();
+          showToast(`Batch QR ${code} berhasil diterbitkan!`, 'success');
+          renderApp();
+        });
+      }
+      const btnPull = document.getElementById('btn-sync-pull');
+      if (btnPull) {
+        btnPull.addEventListener('click', () => {
+          state.syncLogs.unshift({
+            time: new Date().toISOString().slice(0, 16).replace('T', ' '),
+            direction: 'pull',
+            table: 'units, catalog_items, orders',
+            rows: state.catalog.length + state.orders.length,
+            status: 'success',
+            note: 'Pull selesai (Apps Script sync.gs)'
+          });
+          persistState();
+          showToast('Simulasi Pull Google Sheets berhasil.', 'success');
+          renderApp();
+        });
+      }
+      const btnPush = document.getElementById('btn-sync-push');
+      if (btnPush) {
+        btnPush.addEventListener('click', () => {
+          state.syncLogs.unshift({
+            time: new Date().toISOString().slice(0, 16).replace('T', ' '),
+            direction: 'push',
+            table: 'payments (order_code + stage)',
+            rows: state.orders.length,
+            status: 'success',
+            note: 'Upsert pembayaran selesai'
+          });
+          persistState();
+          showToast('Simulasi Push Payments berhasil.', 'success');
+          renderApp();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7. GLOBAL SHELL LISTENERS & PWA INSTALL UX
+    // =========================================================================
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+    });
+
+    function initShell() {
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        state.lang = state.lang === 'id' ? 'en' : 'id';
+        persistState();
+        renderApp();
+      });
+      document.getElementById('btn-more-lang').addEventListener('click', () => {
+        state.lang = state.lang === 'id' ? 'en' : 'id';
+        persistState();
+        document.getElementById('more-sheet').classList.add('hidden');
+        renderApp();
+      });
+      document.getElementById('btn-mobile-search').addEventListener('click', () => {
+        navigate('/katalog');
+        setTimeout(() => document.getElementById('catalog-search')?.focus(), 60);
+      });
+      document.getElementById('btn-open-cart').addEventListener('click', () => {
+        renderCartDrawer();
+        document.getElementById('cart-drawer').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-cart').addEventListener('click', () => {
+        document.getElementById('cart-drawer').classList.add('hidden');
+      });
+      document.getElementById('cart-drawer').addEventListener('click', (e) => {
+        if (e.target.id === 'cart-drawer') document.getElementById('cart-drawer').classList.add('hidden');
+      });
+
+      const openMore = () => document.getElementById('more-sheet').classList.remove('hidden');
+      const closeMore = () => document.getElementById('more-sheet').classList.add('hidden');
+      document.getElementById('btn-mobile-more').addEventListener('click', openMore);
+      document.getElementById('btn-tablet-more').addEventListener('click', openMore);
+      document.getElementById('btn-close-more').addEventListener('click', closeMore);
+      document.getElementById('more-sheet').addEventListener('click', (e) => {
+        if (e.target.id === 'more-sheet') closeMore();
+      });
+      document.querySelectorAll('.more-link').forEach((l) => l.addEventListener('click', closeMore));
+
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('app-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'app-modal') closeModal();
+      });
+
+      // PWA Install buttons
+      document.getElementById('btn-install-pwa').addEventListener('click', async () => {
+        if (state.deferredInstallPrompt) {
+          state.deferredInstallPrompt.prompt();
+          await state.deferredInstallPrompt.userChoice;
+          state.deferredInstallPrompt = null;
+        } else {
+          openModal('Pasang Aplikasi KDMP di Perangkat Anda', `
+            <div class="space-y-3 text-sm text-kdmp-muted">
+              <p>Pada domain produksi HTTPS (Vercel/hosting), klik <strong>Pasang Aplikasi</strong> di bilah alamat Chrome/Edge atau menu titik tiga browser Android.</p>
+              <p>Paket lengkap (<code>manifest.webmanifest</code>, <code>sw.js</code>, <code>offline.html</code>, dan ikon 192/512/maskable) sudah disertakan dalam arsip ZIP siap deploy.</p>
+            </div>
+          `);
+        }
+      });
+      document.getElementById('btn-ios-guide').addEventListener('click', () => {
+        openModal('Panduan Pasang PWA di iOS Safari', `
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-kdmp-ink">
+            <li>Buka portal KDMP Kecamatan Jatibarang menggunakan browser <strong>Safari</strong> di iPhone atau iPad.</li>
+            <li>Ketuk tombol <strong>Bagikan (Share)</strong> di bagian bawah layar.</li>
+            <li>Gulir ke bawah lalu pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong>.</li>
+            <li>Ketuk <strong>Tambah (Add)</strong> — ikon KDMP Jatibarang akan tampil seperti aplikasi mandiri.</li>
+          </ol>
+        `);
+      });
+      document.getElementById('btn-dismiss-pwa').addEventListener('click', () => {
+        document.getElementById('pwa-install-bar').classList.add('hidden');
+      });
+
+      // Privacy & Terms modals
+      document.getElementById('btn-open-privacy').addEventListener('click', () => {
+        openModal('Kebijakan Privasi KDMP Kecamatan Jatibarang', `
+          <div class="space-y-2.5 text-sm text-kdmp-muted leading-relaxed">
+            <p>Portal publik KDMP Kecamatan Jatibarang menjaga kerahasiaan data pribadi anggota dan warga. Kami tidak pernah menampilkan NIK, nomor HP pribadi anggota, kuesioner internal, maupun dokumen keuangan/SPJ di halaman publik.</p>
+            <p>Data yang dikirim melalui formulir kontak, pendaftaran minat anggota, atau RFQ B2B hanya digunakan oleh pengurus resmi KDMP untuk menindaklanjuti layanan yang diminta.</p>
+          </div>
+        `);
+      });
+      document.getElementById('btn-open-terms').addEventListener('click', () => {
+        openModal('Syarat Layanan KDMP Kecamatan Jatibarang', `
+          <div class="space-y-2.5 text-sm text-kdmp-muted leading-relaxed">
+            <p>Setiap transaksi belanja di katalog mengikuti aturan <strong>1 transaksi = 1 unit desa KDMP</strong> agar pencatatan keuangan, konfirmasi WhatsApp, dan pembayaran QRIS resmi unit tetap tertib.</p>
+            <p>Informasi skema Simpan Pinjam (hingga Rp3 miliar, 6%/tahun) serta penyaluran pupuk bersubsidi HET mengacu pada ketentuan resmi program KDMP dan verifikasi unit pelaksana.</p>
+          </div>
+        `);
+      });
+
+      window.addEventListener('hashchange', renderApp);
+      renderApp();
+    }
+
+    window.addEventListener('DOMContentLoaded', initShell);
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
