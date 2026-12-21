@@ -1,7 +1,7 @@
 {
-  "name": "KDMP Kecamatan Jatibarang — Indramayu",
-  "short_name": "KDMP Jatibarang",
-  "description": "Portal Induk, 6 Layanan Desa & Multi-Storefront Koperasi Desa/Kelurahan Merah Putih Kecamatan Jatibarang, Kabupaten Indramayu.",
+  "name": "KDMP Desa Pawidean — Kec. Jatibarang, Indramayu",
+  "short_name": "KDMP Pawidean",
+  "description": "Portal Resmi Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu. Layanan Simpan Pinjam Himbara 6%/tahun, Usaha Tani, Sembako Murah, UMKM Lokal & Integrasi Simkopdes.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

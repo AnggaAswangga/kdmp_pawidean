@@ -1,23 +1,24 @@
 -- ============================================================================
 -- SKEMA DATABASE MANDIRI SUPABASE / POSTGRESQL
--- Portal KDMP Kecamatan Jatibarang, Kabupaten Indramayu
--- Multi-Tenant RBAC (super_admin & unit_admin) + RLS + Trigger 1 Transaksi = 1 Unit
+-- Portal Resmi KDMP (Koperasi Desa Merah Putih) Desa Pawidean
+-- Kecamatan Jatibarang, Kabupaten Indramayu
+-- Multi-Role RBAC (super_admin & unit_admin) + RLS + Trigger 1 Transaksi = 1 Unit
 -- ============================================================================
 
 create extension if not exists "pgcrypto";
 
--- 1. UNITS (Pengganti koperasi: multi-storefront per desa di Kecamatan Jatibarang)
+-- 1. UNITS (Unit Operasional KDMP Desa Pawidean, Kec. Jatibarang, Kab. Indramayu)
 create table if not exists public.units (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
   name text not null,
   village_name text not null,
-  address text default '[Alamat Sekretariat Unit Desa]',
-  operating_hours text default '[Jam Operasional Unit]',
-  whatsapp_number text default '[Nomor WA Unit]',
-  qris_image_url text default '[QRIS Resmi Unit]',
-  legal_akta text default '[Nomor Akta]',
-  legal_nib text default '[NIB]',
+  address text default 'Sekitar Area Lapangan Bola Desa Pawidean, Kec. Jatibarang, Kab. Indramayu',
+  operating_hours text default 'Senin–Sabtu, 08.00–16.00 WIB',
+  whatsapp_number text default '[Nomor WA KDMP Desa Pawidean]',
+  qris_image_url text default '[QRIS Resmi KDMP Desa Pawidean]',
+  legal_akta text default '[Nomor Akta Pendirian]',
+  legal_nib text default '[NIB Koperasi]',
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -35,7 +36,7 @@ create table if not exists public.profiles (
   )
 );
 
--- 3. SERVICES (6 Layanan Resmi KDMP Kecamatan Jatibarang)
+-- 3. SERVICES (6 Layanan Utama KDMP Desa Pawidean)
 create table if not exists public.services (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
@@ -49,14 +50,14 @@ create table if not exists public.services (
   updated_at timestamptz not null default now()
 );
 
--- 4. CATALOG_ITEMS (Bibit-Olahan Mangga Gedong Gincu + Sembako + Pupuk/Saprotan)
+-- 4. CATALOG_ITEMS (Usaha Tani, Buah Segar, Produk UMKM Lokal, Sembako Murah & Pupuk/Saprotan)
 create table if not exists public.catalog_items (
   id uuid primary key default gen_random_uuid(),
   sku text unique not null,
   unit_id uuid not null references public.units(id) on delete cascade,
   name text not null,
   category text not null check (
-    category in ('Bibit Mangga', 'Buah Segar', 'Olahan Mangga', 'Sembako', 'Pupuk & Saprotan')
+    category in ('Bibit & Usaha Tani', 'Buah & Hasil Panen', 'Produk UMKM Lokal', 'Sembako Murah', 'Pupuk & Saprotan')
   ),
   is_mango_ig boolean not null default false,
   price_idr integer not null check (price_idr >= 0),
@@ -253,19 +254,17 @@ create policy "Unit admin manage own qr" on public.qr_batches
   for all using (public.current_user_role() = 'unit_admin' and unit_id = public.current_user_unit_id());
 
 -- ============================================================================
--- SEED AWAL: 3 UNIT DESA & 6 LAYANAN RESMI KDMP
+-- SEED AWAL: UNIT OPERASIONAL KDMP DESA PAWIDEAN & 6 LAYANAN UTAMA
 -- ============================================================================
-insert into public.units (slug, name, village_name) values
-  ('krasak', 'KDMP Desa Krasak', 'Desa Krasak'),
-  ('lobener', 'KDMP Desa Lobener', 'Desa Lobener'),
-  ('kalimati', 'KDMP Desa Kalimati', 'Desa Kalimati')
+insert into public.units (slug, name, village_name, address, operating_hours) values
+  ('pawidean', 'KDMP Desa Pawidean', 'Desa Pawidean, Kec. Jatibarang', 'Sekitar Area Lapangan Bola Desa Pawidean, Kec. Jatibarang, Kab. Indramayu', 'Senin–Sabtu, 08.00–16.00 WIB')
 on conflict (slug) do nothing;
 
 insert into public.services (slug, sort_order, title, summary, requirements) values
-  ('simpan-pinjam', 1, 'Simpan Pinjam', 'Kredit modal usaha bunga rendah hingga Rp3 miliar (6%/tahun) sesuai skema pembiayaan resmi KDMP.', 'Anggota aktif KDMP Kecamatan Jatibarang; verifikasi kelayakan usaha dan tenor pada unit pelaksana.'),
-  ('sembako-murah', 2, 'Sembako Murah', 'Beras, minyak, gula, dan kebutuhan pokok langsung dari distributor tanpa tengkulak.', 'Terbuka bagi anggota dan warga desa wilayah Kecamatan Jatibarang sesuai kuota distribusi unit.'),
-  ('apotek-desa', 3, 'Apotek Desa', 'Obat-obatan esensial dengan harga bersubsidi dan terjangkau bagi masyarakat.', 'Pelayanan langsung di gerai Apotek Desa KDMP dengan pendampingan tenaga kefarmasian unit.'),
-  ('klinik-kesehatan', 4, 'Klinik Kesehatan', 'Layanan kesehatan dasar terjangkau untuk warga desa di wilayah Kecamatan Jatibarang.', 'Pendaftaran langsung di loket Klinik Desa pada jam operasional layanan.'),
-  ('logistik-panen', 5, 'Logistik Panen', 'Penampungan, distribusi, dan pemasaran hasil pertanian maupun perikanan.', 'Petani/pembudidaya mitra mendaftarkan estimasi hasil panen melalui admin unit desa.'),
-  ('pupuk-saprotan', 6, 'Pupuk & Saprotan', 'Penyediaan pupuk bersubsidi sesuai Harga Eceran Tertinggi (HET) resmi.', 'Sesuai alokasi e-RDKK/ketentuan penyaluran pupuk bersubsidi dan sarana produksi pertanian resmi.')
+  ('simpan-pinjam', 1, 'Simpan Pinjam (Himbara 6%/Tahun)', 'Pembiayaan usaha bunga 6% per tahun melalui dukungan Bank Himbara (BRI, BNI, Mandiri, BSI) yang terintegrasi dengan sistem digital Simkopdes.', 'Anggota aktif KDMP Desa Pawidean; verifikasi kelayakan usaha melalui pengurus dan pencatatan digital Simkopdes.'),
+  ('usaha-tani-panen', 2, 'Usaha Tani & Hasil Panen', 'Pengelolaan, penampungan, sortasi, distribusi, dan pemasaran hasil panen petani Desa Pawidean termasuk komoditas unggulan Indramayu.', 'Petani mitra dan anggota Desa Pawidean mendaftarkan jadwal serta estimasi panen di gerai operasional area Lapangan Bola Desa Pawidean.'),
+  ('sembako-murah', 3, 'Sembako Murah Tanpa Tengkulak', 'Penyediaan beras, minyak goreng, gula, dan kebutuhan pokok berkualitas dengan harga terjangkau langsung dari distributor resmi tanpa tengkulak.', 'Terbuka bagi anggota dan seluruh warga Desa Pawidean di gerai sekitar area Lapangan Bola Desa Pawidean.'),
+  ('umkm-lokal', 4, 'Pengelolaan Produk UMKM Lokal', 'Kurasi, pembinaan mutu, pengemasan, dan pemasaran produk UMKM warga Desa Pawidean termasuk aneka olahan pangan dan kerajinan desa.', 'Pelaku UMKM warga Desa Pawidean mendaftarkan sampel produk dan informasi produksi ke pengurus KDMP Desa Pawidean.'),
+  ('pupuk-saprotan', 5, 'Pupuk & Saprotan (HET)', 'Penyediaan pupuk bersubsidi sesuai Harga Eceran Tertinggi (HET) resmi dan sarana produksi pertanian bagi kelompok tani Desa Pawidean.', 'Mengikuti alokasi resmi penyaluran pupuk bersubsidi (e-RDKK) dan ketentuan kelompok tani Desa Pawidean.'),
+  ('kesehatan-desa', 6, 'Apotek & Layanan Kesehatan Desa', 'Dukungan akses obat esensial bersubsidi dan layanan kesehatan dasar terjangkau sebagai bagian dari program nasional Koperasi Desa Merah Putih.', 'Pelayanan terjadwal di titik layanan KDMP Desa Pawidean sesuai koordinasi pemerintah desa dan tenaga kesehatan.')
 on conflict (slug) do nothing;

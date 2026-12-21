@@ -1,6 +1,7 @@
 /**
  * Google Apps Script — Sinkronisasi Dua Arah Google Sheets <-> Supabase
- * Portal KDMP Kecamatan Jatibarang, Kabupaten Indramayu
+ * Portal Resmi KDMP (Koperasi Desa Merah Putih) Desa Pawidean
+ * Kecamatan Jatibarang, Kabupaten Indramayu
  *
  * Fitur:
  * - Pull data tabel (units, services, catalog_items, orders, payments, qr_batches, inbox_rfq, cms_contents)

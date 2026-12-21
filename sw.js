@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'kdmp-jtb-static-v1.1';
-const DATA_CACHE = 'kdmp-jtb-data-v1.1';
+const STATIC_CACHE = 'kdmp-pawidean-static-v1.2';
+const DATA_CACHE = 'kdmp-pawidean-data-v1.2';
 const OFFLINE_URL = '/offline.html';
 
 const STATIC_ASSETS = [
