@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'kdmp-pawidean-static-v1.2';
-const DATA_CACHE = 'kdmp-pawidean-data-v1.2';
+const STATIC_CACHE = 'kdmp-pawidean-static-v1.3';
+const DATA_CACHE = 'kdmp-pawidean-data-v1.3';
 const OFFLINE_URL = '/offline.html';
 
 const STATIC_ASSETS = [
@@ -7,6 +7,7 @@ const STATIC_ASSETS = [
   '/index.html',
   '/offline.html',
   '/manifest.webmanifest',
+  '/Logo_Koperasi_Desa_Merah_Putih.webp',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
   '/icons/icon-maskable-512x512.png',

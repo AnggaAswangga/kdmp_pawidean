@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#991B1B" />
   <meta name="description" content="Portal Resmi Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu — Simpan Pinjam Bank Himbara 6%/tahun, Usaha Tani, Sembako Murah Tanpa Tengkulak, UMKM Lokal & Integrasi Simkopdes." />
   <title>KDMP Desa Pawidean — Portal Koperasi Desa Merah Putih Kec. Jatibarang, Indramayu</title>
+  <link rel="icon" type="image/webp" href="Logo_Koperasi_Desa_Merah_Putih.webp" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+  <link rel="apple-touch-icon" href="Logo_Koperasi_Desa_Merah_Putih.webp" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -63,13 +64,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <a href="#/" class="flex items-center gap-2.5 min-w-0 group" aria-label="Beranda KDMP Desa Pawidean">
-        <span class="w-10 h-10 rounded-xl bg-kdmp-primary text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-kdmp-secondary transition">
-          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="4" y="4" width="24" height="24" rx="6" fill="#FFFFFF"/>
-            <rect x="7" y="7" width="18" height="9" rx="2.5" fill="#B91C1C"/>
-            <circle cx="16" cy="21" r="3.5" fill="#D97706"/>
-          </svg>
-        </span>
+        <img src="Logo_Koperasi_Desa_Merah_Putih.webp" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" class="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105" />
         <div class="truncate">
           <div class="text-sm sm:text-base font-extrabold tracking-tight text-kdmp-ink leading-tight truncate">KDMP Desa Pawidean</div>
           <div class="text-[11px] font-medium text-kdmp-muted leading-tight truncate">Kec. Jatibarang • Kab. Indramayu</div>
@@ -166,8 +161,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
-          <div class="flex items-center gap-2.5 mb-3">
-            <span class="w-9 h-9 rounded-lg bg-kdmp-primary text-white flex items-center justify-center font-black text-sm">MP</span>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-white rounded-xl p-1.5 shadow-sm shrink-0 flex items-center justify-center">
+              <img src="Logo_Koperasi_Desa_Merah_Putih.webp" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" class="h-9 w-auto object-contain" />
+            </span>
             <div>
               <div class="font-bold text-white leading-tight">KDMP Desa Pawidean</div>
               <div class="text-xs text-slate-400">Kec. Jatibarang, Kab. Indramayu</div>
@@ -300,9 +297,9 @@
     </div>
   </div>
 
-  <!-- UNIVERSAL IN-PAGE MODAL (Unit Switch Confirm, Testimoni, Lightbox, iOS Guide, Legal) -->
+  <!-- UNIVERSAL IN-PAGE MODAL (Unit Switch Confirm, Testimoni, Lightbox, iOS Guide, Legal, On-Demand SK PDF) -->
   <div id="app-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div role="dialog" aria-modal="true" aria-labelledby="app-modal-title" class="bg-white rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+    <div id="app-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="app-modal-title" class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between gap-3 sticky top-0 bg-white z-10">
         <h2 id="app-modal-title" class="text-base sm:text-lg font-extrabold text-kdmp-ink">Informasi</h2>
         <button type="button" id="btn-close-modal" class="p-2 rounded-lg text-kdmp-muted hover:bg-slate-100" aria-label="Tutup jendela dialog">
@@ -416,10 +413,11 @@
       }
     ];
 
-    const UNITS = [
+    const INITIAL_UNITS = [
       {
         slug: 'pawidean',
         name: 'KDMP Desa Pawidean',
+        legalEntityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
         village: 'Desa Pawidean, Kec. Jatibarang, Kab. Indramayu',
         focus: 'Simpan Pinjam (Himbara 6%/Th & Simkopdes), Usaha Tani & Hasil Panen, Sembako Murah Tanpa Tengkulak, serta Pengelolaan Produk UMKM Lokal',
         address: 'Sekitar Area Lapangan Bola Desa Pawidean, Kec. Jatibarang, Kab. Indramayu',
@@ -430,7 +428,14 @@
         managerRole: 'Pengurus Operasional KDMP Desa Pawidean',
         formation: 'Musyawarah Desa Khusus (Musdesus) Mei 2025 — dihadiri Kuwu Desa Pawidean (H. Warsono), Camat Jatibarang (Rory Firmansyah), serta unsur Koramil.',
         digitalSystem: 'Terintegrasi platform digital Simkopdes',
-        financing: 'Dukungan pembiayaan Bank Himbara (BRI, BNI, Mandiri, BSI) bunga 6% per tahun'
+        financing: 'Dukungan pembiayaan Bank Himbara (BRI, BNI, Mandiri, BSI) bunga 6% per tahun',
+        legalSkAhu: 'AHU-0068189.AH.01.29.TAHUN 2025 (24 Juni 2025)',
+        legalAkta: 'Akta No. 18 Tanggal 16 Juni 2025',
+        legalNotary: 'Kusni Triharto, S.H., M.Kn.',
+        legalNib: '[NIB / NPWP Koperasi]',
+        legalSigner: 'a.n. Menteri Hukum RI — Dirjen AHU (Widodo)',
+        legalSkPdfUrl: 'SK%20KOPERASI%20DESA%20MERAH%20PUTIH%20PAWIDEAN.pdf',
+        legalSkPdfFilename: 'SK KOPERASI DESA MERAH PUTIH PAWIDEAN.pdf'
       }
     ];
 
@@ -683,6 +688,7 @@
     const state = {
       lang: safeLoad('kdmp_pawidean_lang', 'id'),
       route: window.location.hash.replace(/^#/, '') || '/',
+      units: safeLoad('kdmp_pawidean_units_v2', INITIAL_UNITS),
       catalog: safeLoad('kdmp_pawidean_catalog', INITIAL_CATALOG),
       qrBatches: safeLoad('kdmp_pawidean_qr', INITIAL_QR_BATCHES),
       articles: safeLoad('kdmp_pawidean_articles', INITIAL_ARTICLES),
@@ -726,6 +732,7 @@
 
     function persistState() {
       safeSave('kdmp_pawidean_lang', state.lang);
+      safeSave('kdmp_pawidean_units_v2', state.units);
       safeSave('kdmp_pawidean_catalog', state.catalog);
       safeSave('kdmp_pawidean_qr', state.qrBatches);
       safeSave('kdmp_pawidean_articles', state.articles);
@@ -752,7 +759,7 @@
     }
 
     function getUnit(slug) {
-      return UNITS.find((u) => u.slug === slug) || UNITS[0];
+      return state.units.find((u) => u.slug === slug) || state.units[0];
     }
 
     function getCartUnitSlug() {
@@ -779,7 +786,12 @@
       }, 3200);
     }
 
-    function openModal(title, htmlContent) {
+    function openModal(title, htmlContent, options = {}) {
+      const dialog = document.getElementById('app-modal-dialog');
+      if (dialog) {
+        dialog.classList.toggle('max-w-4xl', Boolean(options.wide));
+        dialog.classList.toggle('max-w-lg', !options.wide);
+      }
       document.getElementById('app-modal-title').textContent = title;
       document.getElementById('app-modal-body').innerHTML = htmlContent;
       document.getElementById('app-modal').classList.remove('hidden');
@@ -788,6 +800,44 @@
 
     function closeModal() {
       document.getElementById('app-modal').classList.add('hidden');
+      document.getElementById('app-modal-body').innerHTML = '';
+    }
+
+    function openSkModal(unitSlug) {
+      const unit = getUnit(unitSlug || 'pawidean');
+      const pdfUrl = unit.legalSkPdfUrl || 'SK%20KOPERASI%20DESA%20MERAH%20PUTIH%20PAWIDEAN.pdf';
+      const pdfFile = unit.legalSkPdfFilename || 'SK KOPERASI DESA MERAH PUTIH PAWIDEAN.pdf';
+      openModal(`Salinan Resmi SK Kemenkum RI — ${unit.name}`, `
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div><span class="text-emerald-800 block">Nomor SK Kemenkum RI</span><strong class="text-kdmp-ink">${escapeHtml(unit.legalSkAhu)}</strong></div>
+            <div><span class="text-emerald-800 block">Akta Pendirian</span><strong class="text-kdmp-ink">${escapeHtml(unit.legalAkta)}</strong></div>
+            <div><span class="text-emerald-800 block">Notaris Pembuat Akta</span><strong class="text-kdmp-ink">${escapeHtml(unit.legalNotary)}</strong></div>
+            <div><span class="text-emerald-800 block">Pengesahan</span><strong class="text-kdmp-ink">${escapeHtml(unit.legalSigner || 'a.n. Menteri Hukum RI — Dirjen AHU')}</strong></div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-100 overflow-hidden">
+            <iframe
+              src="${pdfUrl}#view=FitH"
+              title="Pratinjau ${escapeHtml(pdfFile)}"
+              loading="lazy"
+              class="w-full h-[58vh] min-h-[360px] bg-white"
+            ></iframe>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <p class="text-[11px] text-kdmp-muted">Dokumen PDF dimuat <em>on-demand</em> saat tombol diklik agar halaman utama tetap ringan. Jika pratinjau tidak tampil di browser seluler, buka langsung di tab baru atau unduh.</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100 inline-flex items-center gap-1.5">
+                <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i> Buka di Tab Baru
+              </a>
+              <a href="${pdfUrl}" download="${escapeHtml(pdfFile)}" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i> Unduh SK (PDF)
+              </a>
+            </div>
+          </div>
+        </div>
+      `, { wide: true });
     }
 
     function renderQrisSvg(unitName, qrisLabel) {
@@ -1128,9 +1178,15 @@
                   </span>
                   <h2 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink mt-2">Profil Singkat Koperasi Desa Merah Putih Pawidean</h2>
                 </div>
-                <a href="#/tentang" class="text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-1 shrink-0">
-                  Baca Profil Lengkap <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
-                </a>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button type="button" data-open-sk-modal="pawidean" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-extrabold text-kdmp-primary inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+                    Lihat SK Kemenkum
+                  </button>
+                  <a href="#/tentang" class="text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-1">
+                    Baca Profil Lengkap <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                  </a>
+                </div>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex gap-3.5">
@@ -1316,18 +1372,25 @@
     }
 
     function renderAbout() {
+      const unit = getUnit('pawidean');
       return `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 fade-in">
           <div class="max-w-3xl">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Profil Lembaga &amp; Ekonomi Desa</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Profil Lembaga &amp; Legalitas Badan Hukum</span>
             <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">Tentang KDMP Desa Pawidean, Kecamatan Jatibarang</h1>
           </div>
 
-          <!-- BAGIAN A: TENTANG KDMP DESA PAWIDEAN -->
+          <!-- BAGIAN A: TENTANG KDMP DESA PAWIDEAN & LEGALITAS RESMI -->
           <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-6">
-            <div class="flex items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-red-100 text-kdmp-primary text-xs font-extrabold">Bagian A</span>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-kdmp-ink">Koperasi Desa Merah Putih (KDMP) Desa Pawidean</h2>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-red-100 text-kdmp-primary text-xs font-extrabold">Bagian A</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-kdmp-ink">Koperasi Desa Merah Putih (KDMP) Desa Pawidean</h2>
+              </div>
+              <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition">
+                <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+                Lihat SK Kemenkum
+              </button>
             </div>
             <p class="text-sm sm:text-base text-kdmp-muted leading-relaxed">
               <strong>KDMP (Koperasi Desa Merah Putih) Desa Pawidean</strong> merupakan bagian dari program koperasi nasional (mengacu pada <strong>Inpres No. 9 Tahun 2025</strong>) yang dibentuk di <strong>Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu</strong> untuk memperkuat ekonomi desa secara mandiri, transparan, dan berpihak kepada warga.
@@ -1335,18 +1398,30 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider mb-3">Pembentukan &amp; Operasional</h3>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider">Legalitas Badan Hukum Resmi</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold">Sah Berbadan Hukum</span>
+                </div>
                 <dl class="space-y-2.5 text-sm">
-                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Forum Pembentukan</dt><dd class="font-bold text-right">Musyawarah Desa Khusus (Musdesus)</dd></div>
-                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Waktu Pembentukan</dt><dd class="font-bold text-right">Mei 2025</dd></div>
-                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Lokasi Operasional</dt><dd class="font-bold text-right">Sekitar Area Lapangan Bola Desa Pawidean</dd></div>
-                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Wilayah Kerja</dt><dd class="font-bold text-right">Desa Pawidean, Kec. Jatibarang, Indramayu</dd></div>
-                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Akta / NIB / NPWP</dt><dd class="font-semibold text-right">[Nomor Akta / NIB / NPWP Koperasi]</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Nama Badan Hukum</dt><dd class="font-bold text-right">${escapeHtml(unit.legalEntityName || 'KOPERASI DESA MERAH PUTIH PAWIDEAN')}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">SK Kemenkum RI</dt><dd class="font-bold text-kdmp-primary text-right font-mono text-xs sm:text-sm">${escapeHtml(unit.legalSkAhu)}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Akta Pendirian</dt><dd class="font-bold text-right">${escapeHtml(unit.legalAkta)}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Notaris</dt><dd class="font-bold text-right">${escapeHtml(unit.legalNotary)}</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Dasar Program</dt><dd class="font-semibold text-right">Inpres RI No. 9 Tahun 2025</dd></div>
+                  <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">NIB / NPWP</dt><dd class="font-semibold text-right">${escapeHtml(unit.legalNib || '[NIB / NPWP Koperasi]')}</dd></div>
                 </dl>
+                <div class="mt-4 pt-3 border-t border-slate-200">
+                  <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="w-full py-2 px-3 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition">
+                    <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+                    Pratinjau Salinan SK Kemenkum RI (PDF)
+                  </button>
+                </div>
               </div>
               <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider mb-3">Unsur Pembentukan &amp; Dukungan Sistem</h3>
+                <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider mb-3">Pembentukan, Lokasi &amp; Sistem</h3>
                 <ul class="space-y-2.5 text-sm">
+                  <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Forum &amp; Waktu</span><span class="font-bold text-right">Musdesus • Mei 2025</span></li>
+                  <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Lokasi Operasional</span><span class="font-bold text-right">Area Lapangan Bola Desa Pawidean</span></li>
                   <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Kuwu Desa Pawidean</span><span class="font-bold text-right">H. Warsono</span></li>
                   <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Camat Jatibarang</span><span class="font-bold text-right">Rory Firmansyah</span></li>
                   <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Unsur Pendampingan</span><span class="font-bold text-right">Unsur Koramil</span></li>
@@ -1510,6 +1585,25 @@
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><dt class="text-kdmp-muted font-medium">WhatsApp Admin</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.waDisplay)}</dd></div>
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><dt class="text-kdmp-muted font-medium">Pengelola Gerai</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.managerRole)}</dd></div>
               </dl>
+
+              <!-- Legalitas Resmi Badan Hukum Unit -->
+              <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-900 uppercase tracking-wider">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700" aria-hidden="true"></i>
+                    Legalitas Badan Hukum Resmi
+                  </span>
+                  <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="px-3.5 py-1.5 rounded-lg bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="file-check-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    Lihat SK Kemenkum
+                  </button>
+                </div>
+                <dl class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div><dt class="text-emerald-800 font-medium">SK Kemenkum RI</dt><dd class="font-mono font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.legalSkAhu)}</dd></div>
+                  <div><dt class="text-emerald-800 font-medium">Akta Pendirian</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.legalAkta)}</dd></div>
+                  <div><dt class="text-emerald-800 font-medium">Notaris</dt><dd class="font-bold text-kdmp-ink mt-0.5">${escapeHtml(unit.legalNotary)}</dd></div>
+                </dl>
+              </div>
             </div>
             <div>
               ${renderQrisSvg(unit.name, unit.qrisLabel)}
@@ -1827,9 +1921,7 @@
         <div class="max-w-md mx-auto px-4 py-14 fade-in">
           <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
             <div class="text-center">
-              <span class="w-12 h-12 rounded-2xl bg-red-50 text-kdmp-primary mx-auto flex items-center justify-center mb-3">
-                <i data-lucide="shield-check" class="w-6 h-6" aria-hidden="true"></i>
-              </span>
+              <img src="Logo_Koperasi_Desa_Merah_Putih.webp" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" class="h-14 w-auto object-contain mx-auto mb-3" />
               <h1 class="text-2xl font-extrabold text-kdmp-ink">Panel Admin KDMP Desa Pawidean</h1>
               <p class="text-xs text-kdmp-muted mt-1">Simulasi Multi-Role RBAC (Pengurus Inti &amp; Admin Operasional Gerai) terhubung skema Supabase RLS &amp; Simkopdes.</p>
             </div>
@@ -1867,6 +1959,7 @@
         { id: 'catalog', label: `Katalog (${scopedCatalog.length})` },
         { id: 'orders', label: `Pesanan (${scopedOrders.length})` },
         { id: 'qr', label: `QR Batch (${scopedQr.length})` },
+        { id: 'legal', label: 'Legalitas Unit' },
         ...(isSuper ? [
           { id: 'inbox', label: `Kotak Masuk & RFQ (${state.inbox.length})` },
           { id: 'sync', label: 'Google Sheets Sync' }
@@ -1956,6 +2049,42 @@
                 </div>
               `).join('')}
             </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'legal') {
+        const targetUnit = getUnit(state.session.unitSlug || 'pawidean');
+        panelHtml = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-extrabold text-kdmp-ink">Data Legalitas Badan Hukum — ${escapeHtml(targetUnit.name)}</h2>
+                <p class="text-xs text-kdmp-muted">Diselaraskan dengan kolom <code>legal_sk_ahu</code>, <code>legal_akta</code>, <code>legal_notary</code>, dan <code>legal_nib</code> pada tabel Supabase <code>units</code>.</p>
+              </div>
+              <button type="button" data-open-sk-modal="${escapeHtml(targetUnit.slug)}" class="px-3.5 py-2 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i> Lihat SK Kemenkum
+              </button>
+            </div>
+            <form id="admin-legal-form" data-unit-slug="${escapeHtml(targetUnit.slug)}" class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <label for="leg-sk" class="block text-xs font-bold text-kdmp-ink mb-1">Nomor SK Kemenkum RI (<code>legal_sk_ahu</code>)</label>
+                <input id="leg-sk" required type="text" value="${escapeHtml(targetUnit.legalSkAhu)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" />
+              </div>
+              <div>
+                <label for="leg-akta" class="block text-xs font-bold text-kdmp-ink mb-1">Nomor &amp; Tanggal Akta (<code>legal_akta</code>)</label>
+                <input id="leg-akta" required type="text" value="${escapeHtml(targetUnit.legalAkta)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs" />
+              </div>
+              <div>
+                <label for="leg-notary" class="block text-xs font-bold text-kdmp-ink mb-1">Notaris Pembuat Akta (<code>legal_notary</code>)</label>
+                <input id="leg-notary" required type="text" value="${escapeHtml(targetUnit.legalNotary)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs" />
+              </div>
+              <div>
+                <label for="leg-nib" class="block text-xs font-bold text-kdmp-ink mb-1">NIB / NPWP (<code>legal_nib</code>)</label>
+                <input id="leg-nib" type="text" value="${escapeHtml(targetUnit.legalNib || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs" />
+              </div>
+              <div class="sm:col-span-2 flex justify-end">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold">Simpan Perubahan Legalitas</button>
+              </div>
+            </form>
           </div>
         `;
       } else if (state.adminTab === 'inbox') {
@@ -2113,6 +2242,11 @@
       // Add to cart buttons
       document.querySelectorAll('[data-add-cart]').forEach((btn) => {
         btn.addEventListener('click', () => addToCart(btn.dataset.addCart));
+      });
+
+      // On-demand SK Kemenkum RI modal preview buttons
+      document.querySelectorAll('[data-open-sk-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openSkModal(btn.dataset.openSkModal));
       });
 
       // Read article modal
@@ -2416,6 +2550,22 @@
           });
           persistState();
           showToast(`Batch QR ${code} berhasil diterbitkan!`, 'success');
+          renderApp();
+        });
+      }
+      const adminLegalForm = document.getElementById('admin-legal-form');
+      if (adminLegalForm) {
+        adminLegalForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const slug = adminLegalForm.dataset.unitSlug || 'pawidean';
+          const unit = state.units.find((u) => u.slug === slug);
+          if (!unit) return;
+          unit.legalSkAhu = document.getElementById('leg-sk').value.trim();
+          unit.legalAkta = document.getElementById('leg-akta').value.trim();
+          unit.legalNotary = document.getElementById('leg-notary').value.trim();
+          unit.legalNib = document.getElementById('leg-nib').value.trim() || '[NIB / NPWP Koperasi]';
+          persistState();
+          showToast(`Data legalitas ${unit.name} berhasil diperbarui!`, 'success');
           renderApp();
         });
       }

@@ -17,12 +17,18 @@ create table if not exists public.units (
   operating_hours text default 'Senin–Sabtu, 08.00–16.00 WIB',
   whatsapp_number text default '[Nomor WA KDMP Desa Pawidean]',
   qris_image_url text default '[QRIS Resmi KDMP Desa Pawidean]',
+  legal_sk_ahu text default '[Nomor SK Kemenkum RI]',
   legal_akta text default '[Nomor Akta Pendirian]',
+  legal_notary text default '[Nama Notaris]',
   legal_nib text default '[NIB Koperasi]',
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Migrasi aman untuk instance Supabase yang sudah terpasang sebelumnya
+alter table public.units add column if not exists legal_sk_ahu text default '[Nomor SK Kemenkum RI]';
+alter table public.units add column if not exists legal_notary text default '[Nama Notaris]';
 
 -- 2. PROFILES (RBAC Multi-Tenant: super_admin kecamatan & unit_admin desa)
 create table if not exists public.profiles (
@@ -244,6 +250,8 @@ create policy "Super admin all cms" on public.cms_contents for all using (public
 create policy "Super admin all sync" on public.sync_logs for all using (public.current_user_role() = 'super_admin');
 
 -- Unit Admin policies (hanya data milik unit_id desanya sendiri)
+create policy "Unit admin update own unit" on public.units
+  for update using (public.current_user_role() = 'unit_admin' and id = public.current_user_unit_id());
 create policy "Unit admin manage own catalog" on public.catalog_items
   for all using (public.current_user_role() = 'unit_admin' and unit_id = public.current_user_unit_id());
 create policy "Unit admin manage own orders" on public.orders
@@ -256,9 +264,24 @@ create policy "Unit admin manage own qr" on public.qr_batches
 -- ============================================================================
 -- SEED AWAL: UNIT OPERASIONAL KDMP DESA PAWIDEAN & 6 LAYANAN UTAMA
 -- ============================================================================
-insert into public.units (slug, name, village_name, address, operating_hours) values
-  ('pawidean', 'KDMP Desa Pawidean', 'Desa Pawidean, Kec. Jatibarang', 'Sekitar Area Lapangan Bola Desa Pawidean, Kec. Jatibarang, Kab. Indramayu', 'Senin–Sabtu, 08.00–16.00 WIB')
-on conflict (slug) do nothing;
+insert into public.units (
+  slug, name, village_name, address, operating_hours,
+  legal_sk_ahu, legal_akta, legal_notary
+) values (
+  'pawidean',
+  'KDMP Desa Pawidean',
+  'Desa Pawidean, Kec. Jatibarang',
+  'Sekitar Area Lapangan Bola Desa Pawidean, Kec. Jatibarang, Kab. Indramayu',
+  'Senin–Sabtu, 08.00–16.00 WIB',
+  'AHU-0068189.AH.01.29.TAHUN 2025 (24 Juni 2025)',
+  'Akta No. 18 Tanggal 16 Juni 2025',
+  'Kusni Triharto, S.H., M.Kn.'
+)
+on conflict (slug) do update set
+  legal_sk_ahu = excluded.legal_sk_ahu,
+  legal_akta = excluded.legal_akta,
+  legal_notary = excluded.legal_notary,
+  updated_at = now();
 
 insert into public.services (slug, sort_order, title, summary, requirements) values
   ('simpan-pinjam', 1, 'Simpan Pinjam (Himbara 6%/Tahun)', 'Pembiayaan usaha bunga 6% per tahun melalui dukungan Bank Himbara (BRI, BNI, Mandiri, BSI) yang terintegrasi dengan sistem digital Simkopdes.', 'Anggota aktif KDMP Desa Pawidean; verifikasi kelayakan usaha melalui pengurus dan pencatatan digital Simkopdes.'),
