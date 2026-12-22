@@ -42,6 +42,7 @@ const KDMP_PAWIDEAN = {
   name: 'Koperasi Desa Merah Putih Pawidean',
   nikKoperasi: '3212130140003',
   nib: '1507250125545',
+  npwp: '1000000003774766',
   skAhu: 'AHU-0068189.AH.01.29.TAHUN 2025',
   about: 'Koperasi Desa yang bergerak di bidang perdagangan, hasil bumi (termasuk Mangga Gedong Gincu Indramayu ID G 000000205), dan simpan pinjam sesuai Inpres No. 9 Tahun 2025.',
   address: {
@@ -50,7 +51,7 @@ const KDMP_PAWIDEAN = {
     kecamatan: 'JATIBARANG',
     desa: 'PAWIDEAN',
     kodePos: '45273',
-    lengkap: 'Blok Desa, Desa Pawidean'
+    lengkap: 'Blok Desa RT. 014 RW. 004, Desa Pawidean'
   },
   coords: '-6.43667,108.29250',
   pengurus: [
@@ -111,18 +112,18 @@ const KDMP_PAWIDEAN = {
     },
     npwp: {
       title: 'Nomor Pokok Wajib Pajak (NPWP)',
-      desc: 'Identitas perpajakan resmi badan hukum koperasi (dilengkapi melalui Panel Admin).',
+      desc: 'Identitas perpajakan resmi badan hukum Koperasi Desa Merah Putih Pawidean (KPP Pratama Indramayu).',
       rows: [
         {
           no: 1,
           entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
-          statusBadge: 'Lengkapi',
-          typeBadge: 'ADMIN ONLY',
-          number: 'Belum diisi (diatur di Panel Admin)',
-          effectiveDate: '-',
+          statusBadge: 'Terkini',
+          typeBadge: 'TERDAFTAR DJP',
+          number: '1000000003774766',
+          effectiveDate: '10 Juli 2025',
           expiryDate: '-',
-          note: 'KPP Pratama Indramayu — Input/edit hanya melalui Panel Admin terlindungi RLS',
-          fileUrl: ''
+          note: 'KPP Pratama Indramayu — Blok Desa RT. 014 RW. 004, Pawidean, Jatibarang',
+          fileUrl: '/dokumen/npwp-kdmp-pawidean.pdf'
         }
       ] as LegalDocRow[]
     },
@@ -242,6 +243,10 @@ export default function ProfilKdmpPawidean() {
                 <div className="flex justify-between gap-2">
                   <dt className="text-[#475569]">NIB:</dt>
                   <dd className="font-mono font-bold text-[#0F172A]">{KDMP_PAWIDEAN.nib}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[#475569]">NPWP:</dt>
+                  <dd className="font-mono font-bold text-[#0F172A]">{KDMP_PAWIDEAN.npwp}</dd>
                 </div>
                 <div className="pt-1">
                   <dt className="text-[#475569]">SK Pembentukan:</dt>
@@ -703,7 +708,7 @@ export default function ProfilKdmpPawidean() {
                 </a>
                 <a
                   href={previewDoc.row.fileUrl}
-                  download="sk-ahu-kdmp-pawidean.pdf"
+                  download={previewDoc.row.fileUrl.split('/').pop() || 'dokumen-kdmp-pawidean.pdf'}
                   className="px-3.5 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" /> Unduh PDF
