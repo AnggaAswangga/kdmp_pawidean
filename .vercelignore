@@ -1,0 +1,9 @@
+# File non-produksi & duplikat folder public/ diabaikan saat deploy statis ke Vercel
+# agar Vercel selalu melayani index.html dari root (.) dan tidak mengekspos skrip internal.
+public/
+src/
+supabase/
+apps-script/
+README.md
+kdmp-jatibarang-pwa.zip
+KDMP Pawidean — Portal Koperasi Desa Merah Putih Pawidean.html
