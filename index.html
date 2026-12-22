@@ -111,9 +111,67 @@
       will-change: auto;
     }
 
+    /* Mobile Liquid Notch Tab Bar (<768px | GPU translateX 60fps | zero feGaussianBlur) */
+    .liquid-nav-shell {
+      padding-bottom: env(safe-area-inset-bottom);
+      filter: drop-shadow(0 -2px 8px rgba(15, 23, 42, 0.07));
+      will-change: transform, opacity;
+    }
+    .liquid-notch-mover {
+      position: absolute;
+      inset: 0;
+      transform: translate3d(calc((var(--active-tab, 0) - 2) * 20%), 0, 0);
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .liquid-notch-ribbon {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: calc(200% + 104px);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: stretch;
+    }
+    .liquid-tab-orb {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      background-color: transparent;
+      transform: translate3d(-50%, 0, 0);
+      transition:
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 260ms ease,
+        color 260ms ease,
+        box-shadow 260ms ease;
+      will-change: transform;
+    }
+    .liquid-tab-label {
+      color: #475569;
+      transition: color 220ms ease;
+    }
+    .mnav-link.is-active .liquid-tab-orb {
+      transform: translate3d(-50%, -22px, 0);
+      background-color: #991B1B;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(153, 27, 27, 0.28);
+    }
+    .mnav-link.is-active .liquid-tab-label {
+      color: #991B1B;
+      font-weight: 700;
+    }
+
     .floating-nav-hidden {
       opacity: 0 !important;
-      transform: translate(-50%, 140%) !important;
+      transform: translateY(150%) !important;
       pointer-events: none !important;
     }
     .floating-wa-hidden {
@@ -141,7 +199,7 @@
       .more-link {
         min-height: 44px;
       }
-      footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+      footer { padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -217,11 +275,11 @@
     </div>
   </header>
 
-  <!-- MAIN APP VIEWPORT (Zero top banner above Hero -> CLS = 0 & instant LCP) -->
-  <main id="main-content" class="min-h-[70vh] pb-24 md:pb-0"></main>
+  <!-- MAIN APP VIEWPORT (Zero top banner above Hero -> CLS = 0 & instant LCP | pb-28 di mobile untuk Liquid Notch) -->
+  <main id="main-content" class="min-h-[70vh] pb-28 md:pb-0"></main>
 
-  <!-- FOOTER (One Margin px-4, Clean URLs, pb-24 + safe-area di mobile) -->
-  <footer class="bg-slate-900 text-slate-200 border-t border-slate-800 mt-12 pb-24 md:pb-0">
+  <!-- FOOTER (One Margin px-4, Clean URLs, pb-28 + safe-area di mobile) -->
+  <footer class="bg-slate-900 text-slate-200 border-t border-slate-800 mt-12 pb-28 md:pb-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
         <div class="space-y-4">
@@ -289,7 +347,7 @@
     id="pwa-install-bar"
     role="region"
     aria-label="Pasang Aplikasi PWA KDMP"
-    class="hidden fixed bottom-24 left-4 right-4 md:bottom-6 md:left-6 md:right-auto md:max-w-md z-30 bg-[#0F172A]/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-xl border border-slate-700/80 transition-all duration-300"
+    class="hidden fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] left-4 right-4 md:bottom-6 md:left-6 md:right-auto md:max-w-md z-30 bg-[#0F172A]/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-xl border border-slate-700/80 transition-all duration-300"
   >
     <div class="flex items-start justify-between gap-4">
       <div class="flex items-start gap-2 min-w-0">
@@ -309,45 +367,74 @@
     </div>
   </aside>
 
-  <!-- FLOATING WHATSAPP / BANTUAN KDMP -->
+  <!-- FLOATING WHATSAPP / BANTUAN KDMP (Dinaikkan di atas Liquid Notch Tab Bar) -->
   <a
     id="floating-wa-btn"
     href="https://wa.me/6280000000001?text=Halo%20Admin%20KDMP%20Desa%20Pawidean%2C%20saya%20butuh%20bantuan%20informasi%20layanan%20koperasi."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Bantuan WhatsApp KDMP Desa Pawidean"
-    class="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-30 min-w-[48px] min-h-[48px] px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-950/30 inline-flex items-center justify-center gap-2 text-xs font-bold transition-all duration-200"
+    class="fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-6 z-30 min-w-[48px] min-h-[48px] px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-950/30 inline-flex items-center justify-center gap-2 text-xs font-bold transition-all duration-200"
   >
     <i data-lucide="message-circle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
     <span class="hidden sm:inline">Bantuan WA</span>
   </a>
 
-  <!-- MOBILE FLOATING PILL BOTTOM NAVIGATION (<768px ONLY) -->
+  <!-- MOBILE LIQUID NOTCH TAB BAR (<768px ONLY | 60fps GPU translateX | Zero feGaussianBlur) -->
   <nav
     id="mobile-floating-nav"
     aria-label="Navigasi Cepat Mobile"
-    class="md:hidden fixed bottom-[calc(16px+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md rounded-full bg-[#0F172A]/95 backdrop-blur-md shadow-xl border border-slate-700/80 p-2 transition-all duration-200"
+    style="--active-tab: 0;"
+    class="liquid-nav-shell md:hidden fixed bottom-0 inset-x-0 z-40 transition-all duration-200"
   >
-    <div class="grid grid-cols-5 items-center gap-2 text-white">
-      <a href="/" data-mnav="/" class="mnav-link min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition">
-        <i data-lucide="home" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-        <span class="leading-none">Beranda</span>
+    <!-- Sliding White Bar + Curved SVG Liquid Notch -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="liquid-notch-mover">
+        <div class="liquid-notch-ribbon">
+          <div class="flex-1 bg-white border-t border-slate-200"></div>
+          <div class="w-[104px] shrink-0 flex flex-col">
+            <svg width="104" height="64" viewBox="0 0 104 64" fill="none" class="block w-[104px] h-16 shrink-0 overflow-visible" shape-rendering="geometricPrecision">
+              <path d="M-0.5 0.5 L0 0.5 C16 0.5 22 32 52 32 C82 32 88 0.5 104 0.5 L104.5 0.5 L104.5 64.5 L-0.5 64.5 Z" fill="#FFFFFF" />
+              <path d="M0 0.5 C16 0.5 22 32 52 32 C82 32 88 0.5 104 0.5" stroke="#E2E8F0" stroke-width="1" fill="none" />
+            </svg>
+            <div class="flex-1 bg-white"></div>
+          </div>
+          <div class="flex-1 bg-white border-t border-slate-200"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Interactive Tab Slots -->
+    <div class="relative z-10 grid grid-cols-5 items-end h-16">
+      <a href="/" data-mnav="/" data-mtab-index="0" class="mnav-link is-active relative h-16 flex flex-col items-center justify-end pb-2 focus-visible:outline-offset-[-2px]">
+        <span class="liquid-tab-orb" aria-hidden="true">
+          <i data-lucide="home" class="w-5 h-5 stroke-[1.85]"></i>
+        </span>
+        <span class="liquid-tab-label text-[10px] font-semibold leading-none tracking-tight">Beranda</span>
       </a>
-      <a href="/layanan" data-mnav="/layanan" class="mnav-link min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition">
-        <i data-lucide="grid-2x2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-        <span class="leading-none">Layanan</span>
+      <a href="/layanan" data-mnav="/layanan" data-mtab-index="1" class="mnav-link relative h-16 flex flex-col items-center justify-end pb-2 focus-visible:outline-offset-[-2px]">
+        <span class="liquid-tab-orb" aria-hidden="true">
+          <i data-lucide="grid-2x2" class="w-5 h-5 stroke-[1.85]"></i>
+        </span>
+        <span class="liquid-tab-label text-[10px] font-semibold leading-none tracking-tight">Layanan</span>
       </a>
-      <a href="/katalog" data-mnav="/katalog" class="mnav-link min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition">
-        <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-        <span class="leading-none">Katalog</span>
+      <a href="/katalog" data-mnav="/katalog" data-mtab-index="2" class="mnav-link relative h-16 flex flex-col items-center justify-end pb-2 focus-visible:outline-offset-[-2px]">
+        <span class="liquid-tab-orb" aria-hidden="true">
+          <i data-lucide="shopping-bag" class="w-5 h-5 stroke-[1.85]"></i>
+        </span>
+        <span class="liquid-tab-label text-[10px] font-semibold leading-none tracking-tight">Katalog</span>
       </a>
-      <a href="/trace" data-mnav="/trace" class="mnav-link mnav-trace min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-bold bg-[#DC2626] text-white shadow-md shadow-red-950/50 hover:bg-[#B91C1C] transition">
-        <i data-lucide="qr-code" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-        <span class="leading-none">Trace QR</span>
+      <a href="/trace" data-mnav="/trace" data-mtab-index="3" class="mnav-link relative h-16 flex flex-col items-center justify-end pb-2 focus-visible:outline-offset-[-2px]">
+        <span class="liquid-tab-orb" aria-hidden="true">
+          <i data-lucide="qr-code" class="w-5 h-5 stroke-[1.85]"></i>
+        </span>
+        <span class="liquid-tab-label text-[10px] font-semibold leading-none tracking-tight">Trace QR</span>
       </a>
-      <button type="button" id="btn-mobile-more" class="min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition" aria-label="Buka menu lainnya">
-        <i data-lucide="menu" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-        <span class="leading-none">Lainnya</span>
+      <button type="button" id="btn-mobile-more" data-mtab-index="4" aria-expanded="false" aria-controls="more-sheet" class="mnav-link relative h-16 flex flex-col items-center justify-end pb-2 focus-visible:outline-offset-[-2px]" aria-label="Buka menu lainnya">
+        <span class="liquid-tab-orb" aria-hidden="true">
+          <i data-lucide="menu" class="w-5 h-5 stroke-[1.85]"></i>
+        </span>
+        <span class="liquid-tab-label text-[10px] font-semibold leading-none tracking-tight">Lainnya</span>
       </button>
     </div>
   </nav>

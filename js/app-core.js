@@ -533,6 +533,8 @@ export function navigate(path) {
   renderApp(false);
 }
 
+const MOBILE_TAB_ROUTES = ['/', '/layanan', '/katalog', '/trace'];
+
 function updateNavHighlights(path) {
   const base = path.startsWith('/unit/') ? '/unit' : path;
   document.querySelectorAll('.nav-link').forEach((a) => {
@@ -540,20 +542,24 @@ function updateNavHighlights(path) {
     a.classList.toggle('bg-red-50', active);
     a.classList.toggle('text-kdmp-primary', active);
   });
-  document.querySelectorAll('.mnav-link').forEach((a) => {
-    const active = a.dataset.mnav === base;
-    const isTrace = a.classList.contains('mnav-trace');
-    if (isTrace) {
-      a.classList.toggle('ring-2', active);
-      a.classList.toggle('ring-white', active);
-      a.classList.toggle('bg-[#DC2626]', true);
-      a.classList.toggle('text-white', true);
-    } else {
-      a.classList.toggle('bg-[#DC2626]', active);
-      a.classList.toggle('text-white', active);
-      a.classList.toggle('text-slate-200', !active);
+
+  // Slide Liquid Notch SVG via GPU transform (--active-tab 0..4)
+  const mobileNav = document.getElementById('mobile-floating-nav');
+  const routeIdx = MOBILE_TAB_ROUTES.indexOf(path);
+  const activeTabIdx = routeIdx >= 0 ? routeIdx : 4;
+  if (mobileNav) {
+    mobileNav.style.setProperty('--active-tab', String(activeTabIdx));
+  }
+  document.querySelectorAll('.mnav-link').forEach((el) => {
+    const idx = Number(el.dataset.mtabIndex);
+    const active = idx === activeTabIdx;
+    el.classList.toggle('is-active', active);
+    if (el.tagName === 'A') {
+      if (active) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
     }
   });
+
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   const langLbl = document.getElementById('lang-label');
   if (langLbl) langLbl.textContent = state.lang.toUpperCase();
@@ -839,8 +845,14 @@ function initShell() {
   document.getElementById('btn-close-cart')?.addEventListener('click', () => document.getElementById('cart-drawer').classList.add('hidden'));
   document.getElementById('cart-drawer')?.addEventListener('click', (e) => { if (e.target.id === 'cart-drawer') e.currentTarget.classList.add('hidden'); });
 
-  const openMore = () => document.getElementById('more-sheet').classList.remove('hidden');
-  const closeMore = () => document.getElementById('more-sheet').classList.add('hidden');
+  const openMore = () => {
+    document.getElementById('more-sheet').classList.remove('hidden');
+    document.getElementById('btn-mobile-more')?.setAttribute('aria-expanded', 'true');
+  };
+  const closeMore = () => {
+    document.getElementById('more-sheet').classList.add('hidden');
+    document.getElementById('btn-mobile-more')?.setAttribute('aria-expanded', 'false');
+  };
   document.getElementById('btn-mobile-more')?.addEventListener('click', openMore);
   document.getElementById('btn-tablet-more')?.addEventListener('click', openMore);
   document.getElementById('btn-close-more')?.addEventListener('click', closeMore);
