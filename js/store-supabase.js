@@ -343,7 +343,9 @@ export const state = {
   session: safeLoad('kdmp_pawidean_session', null),
   pendingRedirect: null,
   catalogFilter: { cat: 'Semua', unit: 'Semua', query: '' },
+  catalogPage: 1,
   galleryFilter: 'Semua',
+  galleryPage: 1,
   unitMainTab: 'profil',
   unitDocTab: 'akta_pendirian',
   adminTab: 'anggota',
@@ -378,6 +380,23 @@ export function getActiveCatalog() {
     .filter((c) => c.isActive !== false)
     .slice()
     .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+}
+
+export const ITEMS_PER_PAGE = 12;
+
+export function paginateList(items, page = 1, pageSize = ITEMS_PER_PAGE) {
+  const totalItems = items.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const currentPage = Math.min(Math.max(1, Number(page) || 1), totalPages);
+  const start = (currentPage - 1) * pageSize;
+  return {
+    items: items.slice(start, start + pageSize),
+    currentPage,
+    totalPages,
+    totalItems,
+    startIndex: totalItems === 0 ? 0 : start + 1,
+    endIndex: Math.min(start + pageSize, totalItems)
+  };
 }
 
 export function getActivePartnerships() {
@@ -582,7 +601,137 @@ export const supabaseApi = {
     } catch (_) { /* ignore */ }
     return { accessToken: data.access_token, user: data.user, profile };
   },
+  applyUnitSnapshot(slug, u, docs, banks, officers, services, partnerships, products, batches, posts) {
+    const unit = getUnit(slug);
+    unit.id = u.id;
+    unit.code = u.code || unit.code;
+    unit.name = u.name || unit.name;
+    if (u.about) unit.about = u.about;
+    if (u.nik) unit.nikKoperasi = u.nik;
+    if (u.nib) unit.legalNib = u.nib;
+    if (u.npwp) unit.legalNpwp = u.npwp;
+    if (u.sk_ahu_number) unit.legalSkAhu = u.sk_ahu_number;
+    if (u.deed_number) unit.deedNumber = u.deed_number;
+    if (u.address) unit.address = u.address;
+    if (u.postal_code && unit.addressDetail) unit.addressDetail.kodePos = u.postal_code;
+    if (u.province && unit.addressDetail) unit.addressDetail.provinsi = u.province;
+    if (u.regency && unit.addressDetail) unit.addressDetail.kabupaten = u.regency;
+    if (u.district && unit.addressDetail) unit.addressDetail.kecamatan = u.district;
+    if (u.village && unit.addressDetail) unit.addressDetail.desa = u.village;
+    if (u.latitude && u.longitude) unit.coords = { lat: Number(u.latitude), lng: Number(u.longitude) };
+    if (u.kemendagri_code) unit.kemendagriCode = u.kemendagri_code;
+
+    if (Array.isArray(docs) && docs.length) {
+      const grouped = { akta_pendirian: [], nib: [], npwp: [], sk_ahu: [] };
+      docs.forEach((d) => {
+        if (!grouped[d.doc_type]) return;
+        grouped[d.doc_type].push({
+          id: d.id, entityName: d.entity_name, number: d.doc_number || '',
+          tag: d.tag || 'TERKINI', effectiveDate: d.effective_date || '', expiryDate: d.expiry_date || '',
+          note: d.issuer_notes || '-', fileName: d.file_name || '', fileUrl: d.file_url || '', isCurrent: Boolean(d.is_current)
+        });
+      });
+      Object.keys(grouped).forEach((k) => { if (grouped[k].length) unit.documents[k] = grouped[k]; });
+    }
+
+    if (Array.isArray(banks) && banks.length) {
+      unit.bankAccounts = banks.map((b) => ({
+        id: b.id, bank: b.bank_name, nomor: b.account_number, atasNama: b.account_holder,
+        cabang: b.branch_notes || '', utama: Boolean(b.is_primary), isActive: Boolean(b.is_active)
+      }));
+    }
+
+    if (Array.isArray(officers) && officers.length) {
+      unit.pengurus = officers.filter((o) => o.officer_group === 'Pengurus').map((o) => ({
+        id: o.id, officerGroup: 'Pengurus', name: o.full_name, role: o.position, sortOrder: o.sort_order
+      }));
+      unit.pengawas = officers.filter((o) => o.officer_group === 'Pengawas').map((o) => ({
+        id: o.id, officerGroup: 'Pengawas', name: o.full_name, role: o.position, sortOrder: o.sort_order
+      }));
+    }
+
+    if (Array.isArray(services) && services.length) {
+      state.services = services.map((sv, idx) => ({
+        id: sv.id, slug: sv.slug, icon: sv.icon || 'grid-2x2',
+        title: sv.title, badge: sv.badge || 'Layanan Resmi',
+        short: sv.description || '', requirements: sv.requirements || 'Terbuka bagi anggota & warga Desa Pawidean.',
+        hours: sv.service_hours || 'Senin–Sabtu, 08.00–16.00 WIB',
+        contactWa: sv.contact_wa || '6280000000001',
+        waText: `Halo Pengurus KDMP Desa Pawidean, saya ingin informasi layanan ${sv.title}.`,
+        sortOrder: Number(sv.sort_order ?? idx + 1),
+        isActive: sv.is_active !== false,
+        syncSource: sv.sync_source || 'admin',
+        updatedAt: sv.updated_at || new Date().toISOString()
+      }));
+    }
+
+    if (Array.isArray(partnerships) && partnerships.length) {
+      state.partnerships = partnerships.map((p, idx) => ({
+        id: p.id, unitSlug: slug, name: p.name, category: p.category || 'B2B',
+        logoUrl: p.logo_url || ASSETS.logo, description: p.description || '',
+        websiteUrl: p.website_url || '', sortOrder: Number(p.sort_order ?? idx + 1),
+        isActive: p.is_active !== false, syncSource: p.sync_source || 'admin',
+        updatedAt: p.updated_at || new Date().toISOString()
+      }));
+    }
+
+    if (Array.isArray(products) && products.length) {
+      state.catalog = products.map((p, idx) => ({
+        id: p.id, sku: p.sku || p.slug, unitSlug: slug, name: p.name,
+        category: CATEGORY_MAP[p.category] || 'Buah & Hasil Panen', dbCategory: p.category,
+        isMangoIG: ['bibit', 'buah', 'olahan'].includes(p.category),
+        price: Number(p.price), unitLabel: p.unit_label, stock: Number(p.stock_qty || 0),
+        sortOrder: Number(p.sort_order ?? idx + 1), isActive: p.is_active !== false,
+        syncSource: p.sync_source || 'admin', updatedAt: p.updated_at || new Date().toISOString(),
+        image: p.image_url || ASSETS.buah, desc: p.description || ''
+      }));
+    }
+
+    if (Array.isArray(batches) && batches.length) {
+      state.qrBatches = batches.map((b) => ({
+        code: b.batch_code, unitSlug: slug, commodity: CATEGORY_MAP[b.category] || b.category,
+        productName: b.quantity_label || b.batch_code, date: b.harvest_or_prod_date,
+        grade: b.status === 'verified' ? 'Terverifikasi Resmi KDMP' : b.status,
+        ig: `IG ${b.ig_certificate_no}`, steps: [b.origin_location || 'Desa Pawidean', b.notes || 'Tercatat di sistem Supabase KDMP']
+      }));
+    }
+
+    if (Array.isArray(posts) && posts.length) {
+      const arts = posts.filter((p) => p.type === 'article');
+      if (arts.length) {
+        state.articles = arts.map((a) => ({
+          id: a.id, slug: a.slug, category: a.location_label || 'Berita KDMP',
+          date: formatIndoDate((a.published_at || a.created_at || '').slice(0, 10)),
+          title: a.title, image: a.cover_image_url || ASSETS.hero,
+          summary: a.excerpt || '', body: a.content || a.excerpt || ''
+        }));
+      }
+    }
+    return unit;
+  },
+  async syncFromEdgeCdn(slug = 'pawidean') {
+    try {
+      const res = await fetch(`/api/public/catalog?slug=${encodeURIComponent(slug)}`);
+      if (!res.ok) return false;
+      const json = await res.json();
+      if (!json || !json.ok || !json.data || !json.data.unit) return false;
+      const d = json.data;
+      this.applyUnitSnapshot(slug, d.unit, d.docs, d.banks, d.officers, d.services, d.partnerships, d.products, d.batches, d.posts);
+      state.supabaseConnected = true;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  },
   async syncUnitFromSupabase(slug = 'pawidean') {
+    const isAdminAuth = Boolean(state.session && state.session.accessToken && ['super_admin', 'unit_admin'].includes(state.session.role));
+
+    // HIGH CONCURRENCY: Pengunjung publik membaca dari Edge CDN (/api/public/catalog) terlebih dahulu
+    if (!isAdminAuth) {
+      const edgeOk = await this.syncFromEdgeCdn(slug);
+      if (edgeOk) return true;
+    }
+
     if (!this.isConfigured()) {
       state.supabaseConnected = false;
       return false;
@@ -591,27 +740,6 @@ export const supabaseApi = {
       const units = await this.request(`units?slug=eq.${encodeURIComponent(slug)}&select=*&limit=1`);
       if (!units || !units.length) return false;
       const u = units[0];
-      const unit = getUnit(slug);
-      unit.id = u.id;
-      unit.code = u.code || unit.code;
-      unit.name = u.name || unit.name;
-      if (u.about) unit.about = u.about;
-      if (u.nik) unit.nikKoperasi = u.nik;
-      if (u.nib) unit.legalNib = u.nib;
-      if (u.npwp) unit.legalNpwp = u.npwp;
-      if (u.sk_ahu_number) unit.legalSkAhu = u.sk_ahu_number;
-      if (u.deed_number) unit.deedNumber = u.deed_number;
-      if (u.address) unit.address = u.address;
-      if (u.postal_code && unit.addressDetail) unit.addressDetail.kodePos = u.postal_code;
-      if (u.province && unit.addressDetail) unit.addressDetail.provinsi = u.province;
-      if (u.regency && unit.addressDetail) unit.addressDetail.kabupaten = u.regency;
-      if (u.district && unit.addressDetail) unit.addressDetail.kecamatan = u.district;
-      if (u.village && unit.addressDetail) unit.addressDetail.desa = u.village;
-      if (u.latitude && u.longitude) unit.coords = { lat: Number(u.latitude), lng: Number(u.longitude) };
-      if (u.kemendagri_code) unit.kemendagriCode = u.kemendagri_code;
-
-      // Parallel fetch public unit relations from kdmp_pawidean_schema.sql
-      const isAdminAuth = Boolean(state.session && state.session.accessToken && ['super_admin', 'unit_admin'].includes(state.session.role));
       const activeFilter = isAdminAuth ? '' : '&is_active=eq.true';
       const [docs, banks, officers, services, partnerships, products, batches, posts] = await Promise.all([
         this.request(`unit_documents?unit_id=eq.${u.id}&order=is_current.desc,created_at.desc`).catch(() => []),
@@ -624,92 +752,7 @@ export const supabaseApi = {
         this.request(`posts?is_published=eq.true&order=published_at.desc`).catch(() => [])
       ]);
 
-      if (Array.isArray(docs) && docs.length) {
-        const grouped = { akta_pendirian: [], nib: [], npwp: [], sk_ahu: [] };
-        docs.forEach((d) => {
-          if (!grouped[d.doc_type]) return;
-          grouped[d.doc_type].push({
-            id: d.id, entityName: d.entity_name, number: d.doc_number || '',
-            tag: d.tag || 'TERKINI', effectiveDate: d.effective_date || '', expiryDate: d.expiry_date || '',
-            note: d.issuer_notes || '-', fileName: d.file_name || '', fileUrl: d.file_url || '', isCurrent: Boolean(d.is_current)
-          });
-        });
-        Object.keys(grouped).forEach((k) => { if (grouped[k].length) unit.documents[k] = grouped[k]; });
-      }
-
-      if (Array.isArray(banks) && banks.length) {
-        unit.bankAccounts = banks.map((b) => ({
-          id: b.id, bank: b.bank_name, nomor: b.account_number, atasNama: b.account_holder,
-          cabang: b.branch_notes || '', utama: Boolean(b.is_primary), isActive: Boolean(b.is_active)
-        }));
-      }
-
-      if (Array.isArray(officers) && officers.length) {
-        unit.pengurus = officers.filter((o) => o.officer_group === 'Pengurus').map((o) => ({
-          id: o.id, officerGroup: 'Pengurus', name: o.full_name, role: o.position, sortOrder: o.sort_order
-        }));
-        unit.pengawas = officers.filter((o) => o.officer_group === 'Pengawas').map((o) => ({
-          id: o.id, officerGroup: 'Pengawas', name: o.full_name, role: o.position, sortOrder: o.sort_order
-        }));
-      }
-
-      if (Array.isArray(services) && services.length) {
-        state.services = services.map((sv, idx) => ({
-          id: sv.id, slug: sv.slug, icon: sv.icon || 'grid-2x2',
-          title: sv.title, badge: sv.badge || 'Layanan Resmi',
-          short: sv.description || '', requirements: sv.requirements || 'Terbuka bagi anggota & warga Desa Pawidean.',
-          hours: sv.service_hours || 'Senin–Sabtu, 08.00–16.00 WIB',
-          contactWa: sv.contact_wa || '6280000000001',
-          waText: `Halo Pengurus KDMP Desa Pawidean, saya ingin informasi layanan ${sv.title}.`,
-          sortOrder: Number(sv.sort_order ?? idx + 1),
-          isActive: sv.is_active !== false,
-          syncSource: sv.sync_source || 'admin',
-          updatedAt: sv.updated_at || new Date().toISOString()
-        }));
-      }
-
-      if (Array.isArray(partnerships) && partnerships.length) {
-        state.partnerships = partnerships.map((p, idx) => ({
-          id: p.id, unitSlug: slug, name: p.name, category: p.category || 'B2B',
-          logoUrl: p.logo_url || ASSETS.logo, description: p.description || '',
-          websiteUrl: p.website_url || '', sortOrder: Number(p.sort_order ?? idx + 1),
-          isActive: p.is_active !== false, syncSource: p.sync_source || 'admin',
-          updatedAt: p.updated_at || new Date().toISOString()
-        }));
-      }
-
-      if (Array.isArray(products) && products.length) {
-        state.catalog = products.map((p, idx) => ({
-          id: p.id, sku: p.sku || p.slug, unitSlug: slug, name: p.name,
-          category: CATEGORY_MAP[p.category] || 'Buah & Hasil Panen', dbCategory: p.category,
-          isMangoIG: ['bibit', 'buah', 'olahan'].includes(p.category),
-          price: Number(p.price), unitLabel: p.unit_label, stock: Number(p.stock_qty || 0),
-          sortOrder: Number(p.sort_order ?? idx + 1), isActive: p.is_active !== false,
-          syncSource: p.sync_source || 'admin', updatedAt: p.updated_at || new Date().toISOString(),
-          image: p.image_url || ASSETS.buah, desc: p.description || ''
-        }));
-      }
-
-      if (Array.isArray(batches) && batches.length) {
-        state.qrBatches = batches.map((b) => ({
-          code: b.batch_code, unitSlug: slug, commodity: CATEGORY_MAP[b.category] || b.category,
-          productName: b.quantity_label || b.batch_code, date: b.harvest_or_prod_date,
-          grade: b.status === 'verified' ? 'Terverifikasi Resmi KDMP' : b.status,
-          ig: `IG ${b.ig_certificate_no}`, steps: [b.origin_location || 'Desa Pawidean', b.notes || 'Tercatat di sistem Supabase KDMP']
-        }));
-      }
-
-      if (Array.isArray(posts) && posts.length) {
-        const arts = posts.filter((p) => p.type === 'article');
-        if (arts.length) {
-          state.articles = arts.map((a) => ({
-            id: a.id, slug: a.slug, category: a.location_label || 'Berita KDMP',
-            date: formatIndoDate((a.published_at || a.created_at || '').slice(0, 10)),
-            title: a.title, image: a.cover_image_url || ASSETS.hero,
-            summary: a.excerpt || '', body: a.content || a.excerpt || ''
-          }));
-        }
-      }
+      const unit = this.applyUnitSnapshot(slug, u, docs, banks, officers, services, partnerships, products, batches, posts);
 
       // STRICT RLS: Fetch members & sync_logs ONLY when authenticated as unit_admin / super_admin
       if (isAdminAuth) {
@@ -963,8 +1006,7 @@ export const supabaseApi = {
       });
   },
   async submitInquiry(unit, payload) {
-    if (!this.isConfigured()) return;
-    await this.request('inquiries', 'POST', [{
+    const row = {
       unit_id: unit && unit.id ? unit.id : null,
       topic: payload.topic || 'pendaftaran_anggota',
       is_export_rfq: Boolean(payload.isExportRfq),
@@ -974,28 +1016,47 @@ export const supabaseApi = {
       product_interest: payload.interest || null,
       estimated_volume: payload.volume || null,
       message: payload.message
-    }], { Prefer: 'return=minimal' });
+    };
+    try {
+      const r = await fetch('/api/public/transaction', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'inquiry', payload: row })
+      });
+      if (r.ok) return;
+    } catch (_) { /* fallback to direct REST */ }
+    if (!this.isConfigured()) return;
+    await this.request('inquiries', 'POST', [row], { Prefer: 'return=minimal' });
   },
   async createOrder(unit, order, items) {
-    if (!this.isConfigured() || !unit.id) return;
-    const created = await this.request('orders', 'POST', [{
-      order_code: order.orderCode, unit_id: unit.id,
+    const orderBody = {
+      order_code: order.orderCode, unit_id: unit && unit.id ? unit.id : null,
       customer_name: order.customerName, customer_phone: order.customerWa,
       destination_city: order.destinationCity || 'Indramayu',
       needs_wood_crate: Boolean(order.needsWoodCrate),
       subtotal_amount: order.subtotal, shipping_fee: order.shippingFee,
       packing_fee: order.packingFee, total_amount: order.total,
       payment_scheme: 'full', order_status: 'pending_payment'
-    }], { Prefer: 'return=representation' });
+    };
+    const itemBodies = items.map((it) => ({
+      product_id: it.productId, product_name_snapshot: it.name,
+      unit_snapshot: it.unitLabel, unit_price_snapshot: it.price, quantity: it.qty
+    }));
+    try {
+      const r = await fetch('/api/public/transaction', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'order', order: orderBody, items: itemBodies })
+      });
+      if (r.ok) return;
+    } catch (_) { /* fallback to direct REST */ }
+    if (!this.isConfigured() || !unit.id) return;
+    const created = await this.request('orders', 'POST', [orderBody], { Prefer: 'return=representation' });
     if (created && created[0] && items.length) {
       const orderId = created[0].id;
-      const validItems = items.filter((it) => /^[0-9a-f-]{36}$/i.test(it.productId));
+      const validItems = itemBodies.filter((it) => /^[0-9a-f-]{36}$/i.test(String(it.product_id || '')));
       if (validItems.length) {
-        await this.request('order_items', 'POST', validItems.map((it) => ({
-          order_id: orderId, product_id: it.productId,
-          product_name_snapshot: it.name, unit_snapshot: it.unitLabel,
-          unit_price_snapshot: it.price, quantity: it.qty
-        })), { Prefer: 'return=minimal' });
+        await this.request('order_items', 'POST', validItems.map((it) => ({ ...it, order_id: orderId })), { Prefer: 'return=minimal' });
       }
       await this.request('payments', 'POST', [{
         order_id: orderId, unit_id: unit.id, stage: 'full',

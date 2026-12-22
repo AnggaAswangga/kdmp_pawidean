@@ -2,8 +2,8 @@
 // LAZY CHUNK: Secondary Pages (#/tentang, #/b2b, #/galeri, #/artikel, #/kontak)
 // ============================================================================
 import {
-  state, persistState, ASSETS, GALLERY_ITEMS, escapeHtml, getUnit,
-  getActivePartnerships, showToast, supabaseApi
+  state, persistState, ASSETS, GALLERY_ITEMS, ITEMS_PER_PAGE, escapeHtml, getUnit,
+  getActivePartnerships, paginateList, showToast, supabaseApi
 } from './store-supabase.js';
 
 export function renderAbout() {
@@ -180,21 +180,26 @@ export function renderB2B() {
 export function renderGallery() {
   const cats = ['Semua', 'Musdesus & Kelembagaan', 'Usaha Tani & Panen', 'UMKM Lokal', 'Sembako & Operasional'];
   const items = state.galleryFilter === 'Semua' ? GALLERY_ITEMS : GALLERY_ITEMS.filter((g) => g.cat === state.galleryFilter);
+  const page = paginateList(items, state.galleryPage, ITEMS_PER_PAGE);
+  state.galleryPage = page.currentPage;
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 fade-in">
-      <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Dokumentasi Kegiatan Desa Pawidean</span>
-        <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Galeri Kegiatan KDMP Desa Pawidean</h1>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Dokumentasi Kegiatan Desa Pawidean</span>
+          <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Galeri Kegiatan KDMP Desa Pawidean</h1>
+        </div>
+        <span class="text-xs text-kdmp-muted">Menampilkan <strong class="text-kdmp-ink">${page.startIndex}–${page.endIndex}</strong> dari <strong class="text-kdmp-ink">${page.totalItems}</strong> foto (${ITEMS_PER_PAGE}/halaman)</span>
       </div>
       <div class="flex flex-wrap gap-2">
         ${cats.map((c) => `
-          <button type="button" data-gal-cat="${escapeHtml(c)}" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${state.galleryFilter === c ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
+          <button type="button" data-gal-cat="${escapeHtml(c)}" class="min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${state.galleryFilter === c ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
             ${escapeHtml(c)}
           </button>
         `).join('')}
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        ${items.map((g) => `
+        ${page.items.map((g) => `
           <figure class="bg-white rounded-2xl border border-slate-200 overflow-hidden group">
             <button type="button" data-open-lightbox="${g.id}" class="block w-full text-left" aria-label="Perbesar foto ${escapeHtml(g.title)}">
               <div class="aspect-[4/3] overflow-hidden bg-slate-100">
@@ -209,6 +214,15 @@ export function renderGallery() {
           </figure>
         `).join('')}
       </div>
+      ${page.totalPages > 1 ? `
+        <nav aria-label="Navigasi Halaman Galeri" class="pt-4 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" data-gal-page="${page.currentPage - 1}" ${page.currentPage <= 1 ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-3.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Sebelumnya</button>
+          ${Array.from({ length: page.totalPages }, (_, i) => i + 1).map((pNum) => `
+            <button type="button" data-gal-page="${pNum}" aria-current="${pNum === page.currentPage ? 'page' : 'false'}" class="min-w-[44px] min-h-[44px] px-3 rounded-xl text-xs font-bold border transition ${pNum === page.currentPage ? 'bg-kdmp-primary text-white border-kdmp-primary shadow-xs' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${pNum}</button>
+          `).join('')}
+          <button type="button" data-gal-page="${page.currentPage + 1}" ${page.currentPage >= page.totalPages ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-3.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Berikutnya</button>
+        </nav>
+      ` : ''}
     </div>
   `;
 }
@@ -322,7 +336,15 @@ export function bindSecondaryEvents(renderApp) {
   document.querySelectorAll('[data-gal-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.galleryFilter = btn.dataset.galCat;
+      state.galleryPage = 1;
       renderApp(true);
+    });
+  });
+
+  document.querySelectorAll('[data-gal-page]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.galleryPage = Math.max(1, parseInt(btn.dataset.galPage, 10) || 1);
+      renderApp(false);
     });
   });
 

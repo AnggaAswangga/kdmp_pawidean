@@ -3,8 +3,8 @@
 // Non-critical routes & modals are lazy-loaded via native dynamic import().
 // ============================================================================
 import {
-  state, persistState, ASSETS, TESTIMONIALS, t, escapeHtml, formatRp,
-  getUnit, getActiveServices, getActiveCatalog, getActivePartnerships,
+  state, persistState, ASSETS, TESTIMONIALS, ITEMS_PER_PAGE, t, escapeHtml, formatRp,
+  getUnit, getActiveServices, getActiveCatalog, getActivePartnerships, paginateList,
   updateCartBadge, closeModal, openModal, supabaseApi
 } from './store-supabase.js';
 
@@ -290,6 +290,9 @@ function renderCatalog() {
     return matchCat && matchQ;
   });
 
+  const page = paginateList(filtered, state.catalogPage, ITEMS_PER_PAGE);
+  state.catalogPage = page.currentPage;
+
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
@@ -299,18 +302,33 @@ function renderCatalog() {
         </div>
         <input id="catalog-search" type="search" value="${escapeHtml(state.catalogFilter.query)}" placeholder="Cari hasil panen, produk UMKM, sembako..." aria-label="Cari produk katalog" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-kdmp-primary" />
       </div>
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6" role="tablist" aria-label="Filter kategori produk">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4" role="tablist" aria-label="Filter kategori produk">
         ${categories.map((cat) => {
           const active = state.catalogFilter.cat === cat;
-          return `<button type="button" role="tab" aria-selected="${active}" data-cat-filter="${escapeHtml(cat)}" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold border transition ${active ? 'bg-kdmp-primary text-white border-kdmp-primary shadow-xs' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${escapeHtml(cat)} (${counts[cat]})</button>`;
+          return `<button type="button" role="tab" aria-selected="${active}" data-cat-filter="${escapeHtml(cat)}" class="shrink-0 min-h-[40px] px-3.5 py-2 rounded-full text-xs font-bold border transition ${active ? 'bg-kdmp-primary text-white border-kdmp-primary shadow-xs' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${escapeHtml(cat)} (${counts[cat]})</button>`;
         }).join('')}
       </div>
-      ${filtered.length === 0 ? `
+      <div class="flex items-center justify-between text-xs text-kdmp-muted mb-5">
+        <span>Menampilkan <strong class="text-kdmp-ink">${page.startIndex}–${page.endIndex}</strong> dari <strong class="text-kdmp-ink">${page.totalItems}</strong> produk (${ITEMS_PER_PAGE} item/halaman)</span>
+        <span>Halaman ${page.currentPage} / ${page.totalPages}</span>
+      </div>
+      ${page.items.length === 0 ? `
         <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
           <p class="font-bold text-kdmp-ink mb-1">Produk tidak ditemukan</p>
           <button type="button" id="btn-reset-catalog" class="mt-2 px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold">Reset Filter</button>
         </div>
-      ` : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">${filtered.map((item) => renderProductCard(item)).join('')}</div>`}
+      ` : `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">${page.items.map((item) => renderProductCard(item)).join('')}</div>
+        ${page.totalPages > 1 ? `
+          <nav aria-label="Navigasi Halaman Katalog" class="mt-8 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" data-cat-page="${page.currentPage - 1}" ${page.currentPage <= 1 ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-3.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Sebelumnya</button>
+            ${Array.from({ length: page.totalPages }, (_, i) => i + 1).map((pNum) => `
+              <button type="button" data-cat-page="${pNum}" aria-current="${pNum === page.currentPage ? 'page' : 'false'}" class="min-w-[44px] min-h-[44px] px-3 rounded-xl text-xs font-bold border transition ${pNum === page.currentPage ? 'bg-kdmp-primary text-white border-kdmp-primary shadow-xs' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${pNum}</button>
+            `).join('')}
+            <button type="button" data-cat-page="${page.currentPage + 1}" ${page.currentPage >= page.totalPages ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-3.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Berikutnya</button>
+          </nav>
+        ` : ''}
+      `}
     </div>
   `;
 }
@@ -335,8 +353,17 @@ function updateNavHighlights(path) {
   });
   document.querySelectorAll('.mnav-link').forEach((a) => {
     const active = a.dataset.mnav === base;
-    a.classList.toggle('bg-kdmp-primary', active);
-    a.classList.toggle('text-white', active);
+    const isTrace = a.classList.contains('mnav-trace');
+    if (isTrace) {
+      a.classList.toggle('ring-2', active);
+      a.classList.toggle('ring-white', active);
+      a.classList.toggle('bg-[#DC2626]', true);
+      a.classList.toggle('text-white', true);
+    } else {
+      a.classList.toggle('bg-[#DC2626]', active);
+      a.classList.toggle('text-white', active);
+      a.classList.toggle('text-slate-200', !active);
+    }
   });
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   const langLbl = document.getElementById('lang-label');
@@ -451,16 +478,24 @@ function bindCommonEvents() {
   });
 
   document.querySelectorAll('[data-cat-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => { state.catalogFilter.cat = btn.dataset.catFilter; renderApp(true); });
+    btn.addEventListener('click', () => { state.catalogFilter.cat = btn.dataset.catFilter; state.catalogPage = 1; renderApp(true); });
+  });
+  document.querySelectorAll('[data-cat-page]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.catalogPage = Math.max(1, parseInt(btn.dataset.catPage, 10) || 1);
+      renderApp(false);
+    });
   });
   document.getElementById('catalog-search')?.addEventListener('input', (e) => {
     state.catalogFilter.query = e.target.value;
+    state.catalogPage = 1;
     renderApp(true);
     const ref = document.getElementById('catalog-search');
     if (ref) { ref.focus(); ref.setSelectionRange(ref.value.length, ref.value.length); }
   });
   document.getElementById('btn-reset-catalog')?.addEventListener('click', () => {
     state.catalogFilter = { cat: 'Semua', unit: 'Semua', query: '' };
+    state.catalogPage = 1;
     renderApp(true);
   });
 }
@@ -473,7 +508,78 @@ window.addEventListener('beforeinstallprompt', (e) => {
   state.deferredInstallPrompt = e;
 });
 
+let isKeyboardOrInputFocused = false;
+let baselineViewportHeight = window.innerHeight || 0;
+
+function syncFloatingNavVisibility() {
+  const nav = document.getElementById('mobile-floating-nav');
+  const waBtn = document.getElementById('floating-wa-btn');
+  if (!nav) return;
+
+  const hasOpenOverlay = ['more-sheet', 'cart-drawer', 'app-modal'].some((id) => {
+    const el = document.getElementById(id);
+    return el && !el.classList.contains('hidden');
+  });
+
+  const shouldHideNav = hasOpenOverlay || isKeyboardOrInputFocused;
+  nav.classList.toggle('floating-nav-hidden', shouldHideNav);
+  nav.setAttribute('aria-hidden', shouldHideNav ? 'true' : 'false');
+
+  if (waBtn) {
+    waBtn.classList.toggle('floating-wa-hidden', hasOpenOverlay || isKeyboardOrInputFocused);
+  }
+}
+
+function initFloatingNavObservers() {
+  // 1) Sembunyi otomatis saat modal atau drawer dibuka/ditutup
+  ['more-sheet', 'cart-drawer', 'app-modal'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el || typeof MutationObserver === 'undefined') return;
+    new MutationObserver(syncFloatingNavVisibility).observe(el, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  });
+
+  // 2) Sembunyi otomatis saat input form fokus (keyboard HP terbuka)
+  const isTextInput = (el) => {
+    if (!el) return false;
+    const tag = (el.tagName || '').toLowerCase();
+    if (tag === 'textarea' || tag === 'select' || el.isContentEditable) return true;
+    if (tag === 'input') {
+      const t = (el.type || 'text').toLowerCase();
+      return !['checkbox', 'radio', 'button', 'submit', 'reset', 'file', 'range', 'color'].includes(t);
+    }
+    return false;
+  };
+
+  document.addEventListener('focusin', (e) => {
+    if (isTextInput(e.target)) {
+      isKeyboardOrInputFocused = true;
+      syncFloatingNavVisibility();
+    }
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => {
+      isKeyboardOrInputFocused = isTextInput(document.activeElement);
+      syncFloatingNavVisibility();
+    }, 80);
+  });
+
+  // 3) Deteksi tambahan via VisualViewport API saat soft-keyboard mobile terbuka
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      const vh = window.visualViewport.height;
+      if (vh > baselineViewportHeight) baselineViewportHeight = vh;
+      const keyboardLikelyOpen = baselineViewportHeight - vh > 140;
+      isKeyboardOrInputFocused = keyboardLikelyOpen || isTextInput(document.activeElement);
+      syncFloatingNavVisibility();
+    });
+  }
+}
+
 function initShell() {
+  initFloatingNavObservers();
   document.getElementById('btn-lang-toggle')?.addEventListener('click', () => {
     state.lang = state.lang === 'id' ? 'en' : 'id';
     persistState();
@@ -531,9 +637,7 @@ function initShell() {
 
   window.addEventListener('hashchange', () => renderApp(false));
   renderApp(false);
-  if (supabaseApi.isConfigured()) {
-    supabaseApi.syncUnitFromSupabase('pawidean').then((ok) => { if (ok) renderApp(true); });
-  }
+  supabaseApi.syncUnitFromSupabase('pawidean').then((ok) => { if (ok) renderApp(true); });
 }
 
 if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', initShell);

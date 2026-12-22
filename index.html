@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#991B1B" />
   <meta name="description" content="Portal Resmi Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu — Simpan Pinjam Bank Himbara 6%/tahun, Usaha Tani, Sembako Murah Tanpa Tengkulak, UMKM Lokal &amp; Integrasi Simkopdes." />
   <title>KDMP Desa Pawidean — Portal Koperasi Desa Merah Putih Kec. Jatibarang, Indramayu</title>
@@ -52,9 +52,18 @@
       from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .floating-nav-hidden {
+      opacity: 0 !important;
+      transform: translate(-50%, 140%) !important;
+      pointer-events: none !important;
+    }
+    .floating-wa-hidden {
+      opacity: 0 !important;
+      transform: translateY(140%) !important;
+      pointer-events: none !important;
+    }
     @media (max-width: 767px) {
-      main { padding-bottom: 5.75rem; }
-      footer { padding-bottom: 6.5rem; }
+      footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -63,14 +72,14 @@
     Lewati ke konten utama
   </a>
 
-  <!-- TOP NAVIGATION -->
+  <!-- TOP NAVIGATION (3 Breakpoint: Mobile 56px Slim | Tablet Compact | Desktop Full + CTA) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="#/" class="flex items-center gap-2.5 min-w-0 group" aria-label="Beranda KDMP Desa Pawidean">
-        <img src="Logo_Koperasi_Desa_Merah_Putih.webp" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" decoding="async" class="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105" />
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#/" class="flex items-center gap-2 sm:gap-2.5 min-w-0 group" aria-label="Beranda KDMP Desa Pawidean">
+        <img src="Logo_Koperasi_Desa_Merah_Putih.webp" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" decoding="async" class="h-9 md:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105" />
         <div class="truncate">
           <div class="text-sm sm:text-base font-extrabold tracking-tight text-kdmp-ink leading-tight truncate">KDMP Desa Pawidean</div>
-          <div class="text-[11px] font-medium text-kdmp-muted leading-tight truncate">Kec. Jatibarang • Kab. Indramayu</div>
+          <div class="text-[10.5px] sm:text-[11px] font-medium text-kdmp-muted leading-tight truncate">Kec. Jatibarang • Kab. Indramayu</div>
         </div>
       </a>
 
@@ -98,19 +107,19 @@
         <a href="#/kontak" data-nav="/kontak" class="nav-link whitespace-nowrap px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_contact">Kontak</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="btn-lang-toggle" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100 transition" aria-label="Ganti bahasa tampilan Indonesia atau Inggris">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="btn-lang-toggle" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100 transition" aria-label="Ganti bahasa tampilan Indonesia atau Inggris">
           <i data-lucide="globe" class="w-3.5 h-3.5 text-kdmp-primary" aria-hidden="true"></i>
           <span id="lang-label">ID</span>
         </button>
 
-        <button type="button" id="btn-mobile-search" class="md:hidden p-2 rounded-lg text-kdmp-ink hover:bg-slate-100" aria-label="Cari produk katalog">
+        <button type="button" id="btn-mobile-search" class="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-kdmp-ink hover:bg-slate-100 transition" aria-label="Cari produk katalog">
           <i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i>
         </button>
 
-        <button type="button" id="btn-open-cart" class="relative p-2 rounded-lg border border-slate-200 text-kdmp-ink hover:border-kdmp-primary hover:text-kdmp-primary transition" aria-label="Buka keranjang belanja">
+        <button type="button" id="btn-open-cart" class="relative min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 text-kdmp-ink hover:border-kdmp-primary hover:text-kdmp-primary transition" aria-label="Buka keranjang belanja">
           <i data-lucide="shopping-cart" class="w-5 h-5" aria-hidden="true"></i>
-          <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-kdmp-accent text-white text-[11px] font-bold flex items-center justify-center">0</span>
+          <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-kdmp-accent text-white text-[11px] font-bold flex items-center justify-center">0</span>
         </button>
 
         <a href="#/anggota" data-nav="/anggota" class="hidden md:inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-red-50 border border-red-200 text-xs font-bold text-kdmp-primary hover:bg-red-100 transition" aria-label="Halaman Manajemen Anggota (Khusus Pengurus)">
@@ -145,11 +154,11 @@
     </div>
   </div>
 
-  <!-- MAIN APP VIEWPORT -->
-  <main id="main-content" class="min-h-[70vh]"></main>
+  <!-- MAIN APP VIEWPORT (pb-24 di mobile agar bebas dari Floating Pill Nav) -->
+  <main id="main-content" class="min-h-[70vh] pb-24 md:pb-0"></main>
 
-  <!-- FOOTER -->
-  <footer class="bg-slate-900 text-slate-200 border-t border-slate-800 mt-14">
+  <!-- FOOTER (pb-24 di mobile + safe-area-inset-bottom) -->
+  <footer class="bg-slate-900 text-slate-200 border-t border-slate-800 mt-14 pb-24 md:pb-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
@@ -212,14 +221,46 @@
     </div>
   </footer>
 
-  <!-- MOBILE FLOATING PILL BOTTOM NAVIGATION (<768px ONLY) -->
-  <nav aria-label="Navigasi Cepat Mobile" class="md:hidden fixed bottom-3 inset-x-3 z-40">
-    <div class="bg-slate-900/95 backdrop-blur-md text-white rounded-full shadow-2xl border border-slate-700/80 px-2 py-1.5 grid grid-cols-5 items-center">
-      <a href="#/" data-mnav="/" class="mnav-link flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white"><i data-lucide="home" class="w-4 h-4 mb-0.5" aria-hidden="true"></i><span>Beranda</span></a>
-      <a href="#/layanan" data-mnav="/layanan" class="mnav-link flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white"><i data-lucide="grid-2x2" class="w-4 h-4 mb-0.5" aria-hidden="true"></i><span>Layanan</span></a>
-      <a href="#/katalog" data-mnav="/katalog" class="mnav-link flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white"><i data-lucide="shopping-bag" class="w-4 h-4 mb-0.5" aria-hidden="true"></i><span>Katalog</span></a>
-      <a href="#/trace" data-mnav="/trace" class="mnav-link flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white"><i data-lucide="qr-code" class="w-4 h-4 mb-0.5" aria-hidden="true"></i><span>Trace QR</span></a>
-      <button type="button" id="btn-mobile-more" class="flex flex-col items-center justify-center py-1 rounded-full text-[11px] font-semibold text-slate-200 hover:text-white" aria-label="Buka menu lainnya"><i data-lucide="menu" class="w-4 h-4 mb-0.5" aria-hidden="true"></i><span>Lainnya</span></button>
+  <!-- FLOATING WHATSAPP / BANTUAN KDMP (bottom-20 di mobile agar di atas Floating Pill Nav) -->
+  <a
+    id="floating-wa-btn"
+    href="https://wa.me/6280000000001?text=Halo%20Admin%20KDMP%20Desa%20Pawidean%2C%20saya%20butuh%20bantuan%20informasi%20layanan%20koperasi."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Bantuan WhatsApp KDMP Desa Pawidean"
+    class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-30 min-w-[48px] min-h-[48px] px-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-950/30 inline-flex items-center justify-center gap-2 text-xs font-bold transition-all duration-200"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+    <span class="hidden sm:inline">Bantuan WA</span>
+  </a>
+
+  <!-- MOBILE FLOATING PILL BOTTOM NAVIGATION (<768px ONLY, 5 Slot Ideal, Target Sentuh >= 44x44px) -->
+  <nav
+    id="mobile-floating-nav"
+    aria-label="Navigasi Cepat Mobile"
+    class="md:hidden fixed bottom-[calc(12px+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md rounded-full bg-[#0F172A]/95 backdrop-blur-md shadow-xl border border-slate-700/80 px-1.5 py-1.5 transition-all duration-200"
+  >
+    <div class="grid grid-cols-5 items-center gap-1 text-white">
+      <a href="#/" data-mnav="/" class="mnav-link min-w-[44px] min-h-[44px] flex flex-col items-center justify-center px-1 py-1 rounded-full text-[10.5px] font-semibold text-slate-200 hover:text-white transition">
+        <i data-lucide="home" class="w-4 h-4 mb-0.5 shrink-0" aria-hidden="true"></i>
+        <span class="leading-none">Beranda</span>
+      </a>
+      <a href="#/layanan" data-mnav="/layanan" class="mnav-link min-w-[44px] min-h-[44px] flex flex-col items-center justify-center px-1 py-1 rounded-full text-[10.5px] font-semibold text-slate-200 hover:text-white transition">
+        <i data-lucide="grid-2x2" class="w-4 h-4 mb-0.5 shrink-0" aria-hidden="true"></i>
+        <span class="leading-none">Layanan</span>
+      </a>
+      <a href="#/katalog" data-mnav="/katalog" class="mnav-link min-w-[44px] min-h-[44px] flex flex-col items-center justify-center px-1 py-1 rounded-full text-[10.5px] font-semibold text-slate-200 hover:text-white transition">
+        <i data-lucide="shopping-bag" class="w-4 h-4 mb-0.5 shrink-0" aria-hidden="true"></i>
+        <span class="leading-none">Katalog</span>
+      </a>
+      <a href="#/trace" data-mnav="/trace" class="mnav-link mnav-trace min-w-[44px] min-h-[44px] flex flex-col items-center justify-center px-1 py-1 rounded-full text-[10.5px] font-bold bg-[#DC2626] text-white shadow-md shadow-red-950/50 hover:bg-[#B91C1C] transition">
+        <i data-lucide="qr-code" class="w-4 h-4 mb-0.5 shrink-0" aria-hidden="true"></i>
+        <span class="leading-none">Trace QR</span>
+      </a>
+      <button type="button" id="btn-mobile-more" class="min-w-[44px] min-h-[44px] flex flex-col items-center justify-center px-1 py-1 rounded-full text-[10.5px] font-semibold text-slate-200 hover:text-white transition" aria-label="Buka menu lainnya">
+        <i data-lucide="menu" class="w-4 h-4 mb-0.5 shrink-0" aria-hidden="true"></i>
+        <span class="leading-none">Lainnya</span>
+      </button>
     </div>
   </nav>
 

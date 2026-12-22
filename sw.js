@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'kdmp-pawidean-static-v1.5';
-const DATA_CACHE = 'kdmp-pawidean-data-v1.5';
+const STATIC_CACHE = 'kdmp-pawidean-static-v1.6';
+const DATA_CACHE = 'kdmp-pawidean-data-v1.6';
 const OFFLINE_URL = '/offline.html';
 
 // Precache only critical shell & core images (lazy chunks & PDFs are loaded on-demand)
@@ -44,6 +44,8 @@ self.addEventListener('activate', (event) => {
 function isSensitiveRequest(url, request) {
   if (request.headers.get('Authorization')) return true;
   return (
+    url.pathname.startsWith('/api/sync/') ||
+    url.pathname.startsWith('/api/public/transaction') ||
     url.pathname.includes('/auth/v1/') ||
     url.pathname.includes('/rest/v1/members') ||
     url.pathname.includes('/rest/v1/users') ||
