@@ -115,20 +115,21 @@ export function renderB2B() {
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             ${partners.map((p) => `
-              <article class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-red-300 transition flex flex-col justify-between gap-4">
-                <div>
-                  <div class="flex items-start gap-4 mb-4">
-                    <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="52" height="52" loading="lazy" decoding="async" class="w-13 h-13 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0" />
-                    <div class="min-w-0">
-                      <span class="px-2 py-0.5 rounded-full bg-red-50 text-kdmp-primary text-[10px] font-extrabold">${escapeHtml(p.category)}</span>
-                      <h3 class="text-sm font-extrabold text-kdmp-ink mt-1 leading-snug">${escapeHtml(p.name)}</h3>
-                    </div>
+              <article class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-slate-300 hover:shadow-sm transition flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+                    <span>${escapeHtml(p.category)}</span>
                   </div>
-                  <p class="text-xs text-kdmp-muted leading-relaxed">${escapeHtml(p.description)}</p>
+                  <div class="flex items-center gap-4">
+                    <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="48" height="48" loading="lazy" decoding="async" class="w-12 h-12 rounded-xl object-cover border border-slate-200 bg-white shrink-0" />
+                    <h3 class="text-sm font-extrabold text-kdmp-ink leading-snug">${escapeHtml(p.name)}</h3>
+                  </div>
+                  <p class="text-xs text-kdmp-muted leading-relaxed pt-2">${escapeHtml(p.description)}</p>
                 </div>
                 ${p.websiteUrl ? `
-                  <a href="${escapeHtml(p.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-kdmp-primary hover:underline inline-flex items-center gap-1 pt-2 border-t border-slate-100">
-                    Kunjungi Tautan Mitra <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <a href="${escapeHtml(p.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#991B1B] hover:underline inline-flex items-center gap-2 pt-2 border-t border-slate-200/80">
+                    Kunjungi Tautan Mitra <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
                   </a>
                 ` : ''}
               </article>
@@ -153,23 +154,23 @@ export function renderB2B() {
         <form id="rfq-form" class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
           <h2 class="text-lg font-extrabold text-kdmp-ink">Formulir Request for Quotation (RFQ)</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label for="rfq-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama PIC</label><input id="rfq-name" required type="text" placeholder="Nama lengkap penanggung jawab" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
-            <div><label for="rfq-org" class="block text-xs font-bold text-kdmp-ink mb-1">Perusahaan / Instansi</label><input id="rfq-org" required type="text" placeholder="Nama perusahaan / distributor" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="rfq-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama PIC</label><input id="rfq-name" required type="text" placeholder="Nama lengkap penanggung jawab" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="rfq-org" class="block text-xs font-bold text-kdmp-ink mb-1">Perusahaan / Instansi</label><input id="rfq-org" required type="text" placeholder="Nama perusahaan / distributor" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label for="rfq-contact" class="block text-xs font-bold text-kdmp-ink mb-1">WhatsApp / Email Bisnis</label><input id="rfq-contact" required type="text" placeholder="Nomor WA atau email resmi" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
-            <div><label for="rfq-volume" class="block text-xs font-bold text-kdmp-ink mb-1">Estimasi Volume</label><input id="rfq-volume" required type="text" placeholder="Contoh: 1 ton / minggu" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="rfq-contact" class="block text-xs font-bold text-kdmp-ink mb-1">WhatsApp / Email Bisnis</label><input id="rfq-contact" required type="text" placeholder="Nomor WA atau email resmi" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="rfq-volume" class="block text-xs font-bold text-kdmp-ink mb-1">Estimasi Volume</label><input id="rfq-volume" required type="text" placeholder="Contoh: 1 ton / minggu" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
           </div>
           <div>
             <label for="rfq-commodity" class="block text-xs font-bold text-kdmp-ink mb-1">Komoditas / Kebutuhan</label>
-            <select id="rfq-commodity" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <select id="rfq-commodity" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white">
               <option value="kemitraan_ekspor">Mangga Gedong Gincu Segar (Grade A / Ekspor)</option>
               <option value="olahan_horeca">Mangga Bahan Jus / Frozen Puree / Olahan UMKM</option>
               <option value="bibit_unggul">Bibit Okulasi Mangga Bersertifikat</option>
               <option value="sembako_saprotan">Kemitraan Distribusi Sembako / Penyerapan Panen</option>
             </select>
           </div>
-          <div><label for="rfq-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Rincian Spesifikasi &amp; Jadwal</label><textarea id="rfq-msg" rows="3" required placeholder="Tuliskan syarat grading, kemasan, atau tujuan pengiriman..." class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <div><label for="rfq-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Rincian Spesifikasi &amp; Jadwal</label><textarea id="rfq-msg" rows="3" required placeholder="Tuliskan syarat grading, kemasan, atau tujuan pengiriman..." class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
           <button type="submit" class="w-full py-2 px-6 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Kirim Permintaan Penawaran (RFQ)</button>
         </form>
       </div>
@@ -193,7 +194,7 @@ export function renderGallery() {
       </div>
       <div class="flex flex-wrap gap-2">
         ${cats.map((c) => `
-          <button type="button" data-gal-cat="${escapeHtml(c)}" class="min-h-[40px] px-4.5 py-2 rounded-full text-xs font-bold border transition ${state.galleryFilter === c ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
+          <button type="button" data-gal-cat="${escapeHtml(c)}" class="min-h-[40px] px-4 py-2 rounded-full text-xs font-bold border transition ${state.galleryFilter === c ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
             ${escapeHtml(c)}
           </button>
         `).join('')}
@@ -216,11 +217,11 @@ export function renderGallery() {
       </div>
       ${page.totalPages > 1 ? `
         <nav aria-label="Navigasi Halaman Galeri" class="pt-4 flex flex-wrap items-center justify-center gap-2">
-          <button type="button" data-gal-page="${page.currentPage - 1}" ${page.currentPage <= 1 ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-4.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Sebelumnya</button>
+          <button type="button" data-gal-page="${page.currentPage - 1}" ${page.currentPage <= 1 ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-4 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Sebelumnya</button>
           ${Array.from({ length: page.totalPages }, (_, i) => i + 1).map((pNum) => `
             <button type="button" data-gal-page="${pNum}" aria-current="${pNum === page.currentPage ? 'page' : 'false'}" class="min-w-[44px] min-h-[44px] px-4 rounded-xl text-xs font-bold border transition ${pNum === page.currentPage ? 'bg-kdmp-primary text-white border-kdmp-primary shadow-xs' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${pNum}</button>
           `).join('')}
-          <button type="button" data-gal-page="${page.currentPage + 1}" ${page.currentPage >= page.totalPages ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-4.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Berikutnya</button>
+          <button type="button" data-gal-page="${page.currentPage + 1}" ${page.currentPage >= page.totalPages ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-4 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Berikutnya</button>
         </nav>
       ` : ''}
     </div>
@@ -280,7 +281,7 @@ export function renderContact() {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="c-type" class="block text-xs font-bold text-kdmp-ink mb-1">Jenis Pengajuan</label>
-              <select id="c-type" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <select id="c-type" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white">
                 <option value="pendaftaran_anggota">Minat Pendaftaran Anggota Baru</option>
                 <option value="simpan_pinjam">Konsultasi Simpan Pinjam (Himbara 6%/Th)</option>
                 <option value="sembako_saprotan">Pendaftaran Produk UMKM / Hasil Tani</option>
@@ -289,7 +290,7 @@ export function renderContact() {
             </div>
             <div>
               <label for="c-village" class="block text-xs font-bold text-kdmp-ink mb-1">Asal Domisili</label>
-              <select id="c-village" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <select id="c-village" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white">
                 <option>Warga Desa Pawidean (Kec. Jatibarang)</option>
                 <option>Pelaku UMKM Desa Pawidean</option>
                 <option>Kelompok Tani Desa Pawidean</option>
@@ -298,10 +299,10 @@ export function renderContact() {
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label for="c-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama Lengkap</label><input id="c-name" required type="text" placeholder="Nama lengkap Anda" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
-            <div><label for="c-contact" class="block text-xs font-bold text-kdmp-ink mb-1">Kontak WhatsApp</label><input id="c-contact" required type="text" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="c-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama Lengkap</label><input id="c-name" required type="text" placeholder="Nama lengkap Anda" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="c-contact" class="block text-xs font-bold text-kdmp-ink mb-1">Kontak WhatsApp</label><input id="c-contact" required type="text" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
           </div>
-          <div><label for="c-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Pesan / Kebutuhan Layanan</label><textarea id="c-msg" rows="3" required placeholder="Sampaikan layanan KDMP Desa Pawidean yang diminati..." class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <div><label for="c-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Pesan / Kebutuhan Layanan</label><textarea id="c-msg" rows="3" required placeholder="Sampaikan layanan KDMP Desa Pawidean yang diminati..." class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
           <button type="submit" class="w-full py-2 px-6 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Kirim ke Pengurus KDMP Desa Pawidean</button>
         </form>
       </div>

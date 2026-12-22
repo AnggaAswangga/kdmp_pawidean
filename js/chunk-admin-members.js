@@ -72,7 +72,7 @@ function openProductModal(unit, existing, renderApp) {
     { db: 'apotek', label: 'Apotek Desa' }
   ];
   openModal(existing ? 'Ubah Produk Katalog' : 'Tambah Produk Katalog Baru', `
-    <form id="modal-product-form" class="space-y-4.5 text-xs">
+    <form id="modal-product-form" class="space-y-4 text-xs">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label for="m-prod-sku" class="block font-bold text-kdmp-ink mb-1">Kode SKU <span class="text-red-600">*</span></label><input id="m-prod-sku" required type="text" placeholder="BH-PWD-01" value="${escapeHtml(existing ? existing.sku : 'PWD-' + String(Date.now()).slice(-4))}" class="w-full px-4 py-2 rounded-lg border border-slate-300 font-mono uppercase" /></div>
         <div><label for="m-prod-cat" class="block font-bold text-kdmp-ink mb-1">Kategori <span class="text-red-600">*</span></label>
@@ -142,7 +142,7 @@ function openProductModal(unit, existing, renderApp) {
 function openServiceModal(unit, existing, renderApp) {
   const icons = ['landmark', 'shopping-basket', 'pill', 'stethoscope', 'truck', 'sprout', 'store', 'shield-check', 'briefcase', 'heart-handshake'];
   openModal(existing ? 'Ubah Layanan KDMP' : 'Tambah Layanan KDMP', `
-    <form id="modal-service-form" class="space-y-4.5 text-xs">
+    <form id="modal-service-form" class="space-y-4 text-xs">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label for="m-svc-title" class="block font-bold text-kdmp-ink mb-1">Judul Layanan <span class="text-red-600">*</span></label><input id="m-svc-title" required type="text" value="${escapeHtml(existing ? existing.title : '')}" class="w-full px-4 py-2 rounded-lg border border-slate-300" /></div>
         <div><label for="m-svc-icon" class="block font-bold text-kdmp-ink mb-1">Ikon (Lucide)</label>
@@ -208,7 +208,7 @@ function openServiceModal(unit, existing, renderApp) {
 function openPartnershipModal(unit, existing, renderApp) {
   const cats = ['B2B', 'Ekspor', 'Pemasok', 'Komunitas'];
   openModal(existing ? 'Ubah Data Mitra' : 'Tambah Mitra / Kemitraan Baru', `
-    <form id="modal-partner-form" class="space-y-4.5 text-xs">
+    <form id="modal-partner-form" class="space-y-4 text-xs">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label for="m-prt-name" class="block font-bold text-kdmp-ink mb-1">Nama Mitra / Lembaga <span class="text-red-600">*</span></label><input id="m-prt-name" required type="text" value="${escapeHtml(existing ? existing.name : '')}" class="w-full px-4 py-2 rounded-lg border border-slate-300" /></div>
         <div><label for="m-prt-cat" class="block font-bold text-kdmp-ink mb-1">Kategori Kemitraan</label>
@@ -275,7 +275,7 @@ export function openDocModal(unitSlug, docTypeId, idx, renderApp) {
   const item = isEdit ? list[idx] : null;
 
   openModal(`${isEdit ? 'Ubah' : 'Tambah Perubahan'} ${cat.label}`, `
-    <form id="modal-doc-form" class="space-y-4.5 text-xs">
+    <form id="modal-doc-form" class="space-y-4 text-xs">
       <div>
         <label for="m-doc-nama" class="block font-bold text-kdmp-ink mb-1">Nama Tertera pada Dokumen</label>
         <input id="m-doc-nama" required type="text" value="${escapeHtml(item ? item.entityName : unit.legalEntityName)}" class="w-full px-4 py-2 rounded-lg border border-slate-300" />
@@ -360,7 +360,7 @@ export function openBankModal(unitSlug, idx, renderApp) {
   const isEdit = idx >= 0 && idx < list.length;
   const acc = isEdit ? list[idx] : null;
   openModal(isEdit ? 'Ubah Rekening Bank' : 'Tambah Rekening Bank', `
-    <form id="modal-bank-form" class="space-y-4.5 text-xs">
+    <form id="modal-bank-form" class="space-y-4 text-xs">
       <div><label for="m-bank-name" class="block font-bold text-kdmp-ink mb-1">Nama Bank</label><input id="m-bank-name" required type="text" placeholder="Bank Mandiri" value="${escapeHtml(acc ? acc.bank : '')}" class="w-full px-4 py-2 rounded-lg border border-slate-300" /></div>
       <div><label for="m-bank-num" class="block font-bold text-kdmp-ink mb-1">Nomor Rekening</label><input id="m-bank-num" required type="text" placeholder="1340031434763" value="${escapeHtml(acc ? acc.nomor : '')}" class="w-full px-4 py-2 rounded-lg border border-slate-300 font-mono" /></div>
       <div><label for="m-bank-holder" class="block font-bold text-kdmp-ink mb-1">Atas Nama</label><input id="m-bank-holder" required type="text" value="${escapeHtml(acc ? acc.atasNama : unit.legalEntityName)}" class="w-full px-4 py-2 rounded-lg border border-slate-300 uppercase" /></div>
@@ -419,7 +419,7 @@ function openAnggotaModal(unitSlug, memberId, renderApp) {
   const todayIso = new Date().toISOString().slice(0, 10);
 
   openModal(existing ? 'Edit Data Anggota' : 'Tambah Anggota Baru', `
-    <form id="modal-anggota-form" class="space-y-4.5 text-xs">
+    <form id="modal-anggota-form" class="space-y-4 text-xs">
       <div><label for="m-mem-nama" class="block font-bold text-kdmp-ink mb-1">Nama Lengkap <span class="text-red-600">*</span></label><input id="m-mem-nama" required type="text" placeholder="Masukkan nama lengkap anggota" value="${escapeHtml(existing ? existing.nama : '')}" class="w-full px-4 py-2 rounded-lg border border-slate-300" /></div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label for="m-mem-tgl" class="block font-bold text-kdmp-ink mb-1">Tanggal Terdaftar <span class="text-red-600">*</span></label><input id="m-mem-tgl" required type="date" value="${escapeHtml(existing ? existing.tanggalTerdaftar : todayIso)}" class="w-full px-4 py-2 rounded-lg border border-slate-300" /></div>
@@ -527,7 +527,7 @@ function openCustomizeAnggotaModal(unitSlug, renderApp) {
         <p class="text-[11px] text-kdmp-muted">Contoh: No. Anggota, RT/RW, Komoditas Utama, Simpanan Pokok.</p>
         <div class="flex gap-2">
           <input id="new-cf-input" type="text" placeholder="Nama field identitas baru..." class="flex-1 px-4 py-2 rounded-lg border border-slate-300 text-xs" />
-          <button type="button" id="btn-add-cf" class="px-4.5 py-2 rounded-lg bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold shrink-0">Tambah</button>
+          <button type="button" id="btn-add-cf" class="px-4 py-2 rounded-lg bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold shrink-0">Tambah</button>
         </div>
         <div class="space-y-2 pt-1">
           ${customFields.length === 0 ? '<p class="text-[11px] text-slate-400 italic">Belum ada field kustom tambahan.</p>' : customFields.map((cf) => `
@@ -669,16 +669,16 @@ function renderAnggotaWorkspace(unit) {
       <table class="w-full text-left text-xs border-collapse">
         <thead class="bg-[#991B1B] text-white">
           <tr>
-            <th class="py-2 px-4.5 font-bold w-10">No</th>
-            ${cols.nama !== false ? '<th class="py-2 px-4.5 font-bold">Nama</th>' : ''}
-            ${cols.tanggalTerdaftar !== false ? '<th class="py-2 px-4.5 font-bold whitespace-nowrap">Tanggal Terdaftar</th>' : ''}
-            ${cols.jenisKelamin !== false ? '<th class="py-2 px-4.5 font-bold whitespace-nowrap">Jenis Kelamin</th>' : ''}
-            ${cols.noHp !== false ? '<th class="py-2 px-4.5 font-bold whitespace-nowrap">No. HP</th>' : ''}
-            ${cols.peran ? '<th class="py-2 px-4.5 font-bold">Peran</th>' : ''}
-            ${cols.alamat ? '<th class="py-2 px-4.5 font-bold">Alamat / Blok</th>' : ''}
-            ${cols.status ? '<th class="py-2 px-4.5 font-bold">Status</th>' : ''}
-            ${customFields.filter((cf) => cols['cf_' + cf.id] !== false).map((cf) => `<th class="py-2 px-4.5 font-bold whitespace-nowrap">${escapeHtml(cf.label)}</th>`).join('')}
-            <th class="py-2 px-4.5 font-bold text-right">Aksi</th>
+            <th class="py-2 px-4 font-bold w-10">No</th>
+            ${cols.nama !== false ? '<th class="py-2 px-4 font-bold">Nama</th>' : ''}
+            ${cols.tanggalTerdaftar !== false ? '<th class="py-2 px-4 font-bold whitespace-nowrap">Tanggal Terdaftar</th>' : ''}
+            ${cols.jenisKelamin !== false ? '<th class="py-2 px-4 font-bold whitespace-nowrap">Jenis Kelamin</th>' : ''}
+            ${cols.noHp !== false ? '<th class="py-2 px-4 font-bold whitespace-nowrap">No. HP</th>' : ''}
+            ${cols.peran ? '<th class="py-2 px-4 font-bold">Peran</th>' : ''}
+            ${cols.alamat ? '<th class="py-2 px-4 font-bold">Alamat / Blok</th>' : ''}
+            ${cols.status ? '<th class="py-2 px-4 font-bold">Status</th>' : ''}
+            ${customFields.filter((cf) => cols['cf_' + cf.id] !== false).map((cf) => `<th class="py-2 px-4 font-bold whitespace-nowrap">${escapeHtml(cf.label)}</th>`).join('')}
+            <th class="py-2 px-4 font-bold text-right">Aksi</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-200 bg-white">
@@ -688,16 +688,16 @@ function renderAnggotaWorkspace(unit) {
             const hasRealHp = a.noHp && a.noHp.toLowerCase() !== 'belum diisi';
             return `
               <tr class="hover:bg-slate-50">
-                <td class="py-2 px-4.5 text-slate-500 font-semibold">${idx + 1}</td>
-                ${cols.nama !== false ? `<td class="py-2 px-4.5 font-extrabold text-[#0F172A]">${escapeHtml(a.nama)}</td>` : ''}
-                ${cols.tanggalTerdaftar !== false ? `<td class="py-2 px-4.5 text-[#475569] whitespace-nowrap">${escapeHtml(formatIndoDate(a.tanggalTerdaftar))}</td>` : ''}
-                ${cols.jenisKelamin !== false ? `<td class="py-2 px-4.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${isFemale ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-sky-50 text-sky-700 border-sky-200'}">${escapeHtml(a.jenisKelamin)}</span></td>` : ''}
-                ${cols.noHp !== false ? `<td class="py-2 px-4.5 whitespace-nowrap font-mono ${hasRealHp ? 'text-[#0F172A]' : 'text-slate-400 italic font-sans'}"><div class="flex items-center gap-2"><span>${escapeHtml(hpDisp)}</span>${hasRealHp ? `<button type="button" data-copy-member-hp="${escapeHtml(a.noHp)}" title="Salin No HP" class="text-slate-400 hover:text-[#991B1B]"><i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i></button>` : ''}</div></td>` : ''}
-                ${cols.peran ? `<td class="py-2 px-4.5 text-[#475569]">${escapeHtml(a.peran || '-')}</td>` : ''}
-                ${cols.alamat ? `<td class="py-2 px-4.5 text-[#475569]">${escapeHtml(a.alamat || '-')}</td>` : ''}
-                ${cols.status ? `<td class="py-2 px-4.5 whitespace-nowrap"><span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full border ${a.status === 'Aktif' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}">${escapeHtml(a.status)}</span></td>` : ''}
-                ${customFields.filter((cf) => cols['cf_' + cf.id] !== false).map((cf) => `<td class="py-2 px-4.5 text-[#475569]">${escapeHtml((a.custom && a.custom[cf.id]) || '-')}</td>`).join('')}
-                <td class="py-2 px-4.5 text-right whitespace-nowrap">
+                <td class="py-2 px-4 text-slate-500 font-semibold">${idx + 1}</td>
+                ${cols.nama !== false ? `<td class="py-2 px-4 font-extrabold text-[#0F172A]">${escapeHtml(a.nama)}</td>` : ''}
+                ${cols.tanggalTerdaftar !== false ? `<td class="py-2 px-4 text-[#475569] whitespace-nowrap">${escapeHtml(formatIndoDate(a.tanggalTerdaftar))}</td>` : ''}
+                ${cols.jenisKelamin !== false ? `<td class="py-2 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${isFemale ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-sky-50 text-sky-700 border-sky-200'}">${escapeHtml(a.jenisKelamin)}</span></td>` : ''}
+                ${cols.noHp !== false ? `<td class="py-2 px-4 whitespace-nowrap font-mono ${hasRealHp ? 'text-[#0F172A]' : 'text-slate-400 italic font-sans'}"><div class="flex items-center gap-2"><span>${escapeHtml(hpDisp)}</span>${hasRealHp ? `<button type="button" data-copy-member-hp="${escapeHtml(a.noHp)}" title="Salin No HP" class="text-slate-400 hover:text-[#991B1B]"><i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i></button>` : ''}</div></td>` : ''}
+                ${cols.peran ? `<td class="py-2 px-4 text-[#475569]">${escapeHtml(a.peran || '-')}</td>` : ''}
+                ${cols.alamat ? `<td class="py-2 px-4 text-[#475569]">${escapeHtml(a.alamat || '-')}</td>` : ''}
+                ${cols.status ? `<td class="py-2 px-4 whitespace-nowrap"><span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full border ${a.status === 'Aktif' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}">${escapeHtml(a.status)}</span></td>` : ''}
+                ${customFields.filter((cf) => cols['cf_' + cf.id] !== false).map((cf) => `<td class="py-2 px-4 text-[#475569]">${escapeHtml((a.custom && a.custom[cf.id]) || '-')}</td>`).join('')}
+                <td class="py-2 px-4 text-right whitespace-nowrap">
                   <button type="button" data-edit-member="${escapeHtml(a.id)}" class="text-[#991B1B] hover:underline font-bold mr-4">Edit</button>
                   <button type="button" data-del-member="${escapeHtml(a.id)}" class="text-rose-700 hover:underline font-bold">Hapus</button>
                 </td>
@@ -735,7 +735,7 @@ function renderAnggotaWorkspace(unit) {
         <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"><div class="text-xs font-semibold text-[#475569]">Anggota Aktif</div><div class="text-2xl font-extrabold text-emerald-700 mt-0.5">${aktif}</div></div>
       </div>
 
-      <div class="p-4.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-wrap items-center gap-2">
+      <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-wrap items-center gap-2">
         <input id="mem-search" type="search" value="${escapeHtml(f.query)}" placeholder="Cari nama, No. HP, peran, alamat, field kustom..." aria-label="Cari anggota" class="flex-1 min-w-[200px] px-4 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]/30" />
         <select id="mem-gender" aria-label="Filter jenis kelamin" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
           <option value="ALL" ${f.gender === 'ALL' ? 'selected' : ''}>Semua Gender</option>
@@ -806,10 +806,10 @@ export function renderLogin(navigate) {
           <p class="text-xs text-kdmp-muted mt-1">Akses aman RBAC (<code>super_admin</code> / <code>unit_admin</code>) sesuai skema <code>kdmp_pawidean_schema.sql</code>.</p>
         </div>
         ${hasSb ? `
-          <form id="supabase-login-form" class="space-y-4.5">
+          <form id="supabase-login-form" class="space-y-4">
             <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-900 text-center">Supabase Auth Aktif — Masuk dengan akun pengurus</div>
-            <div><label for="sb-email" class="block text-xs font-bold text-kdmp-ink mb-1">Email Pengurus</label><input id="sb-email" type="email" required placeholder="pengurus@kdmp-pawidean.id" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
-            <div><label for="sb-pass" class="block text-xs font-bold text-kdmp-ink mb-1">Kata Sandi</label><input id="sb-pass" type="password" required placeholder="••••••••" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="sb-email" class="block text-xs font-bold text-kdmp-ink mb-1">Email Pengurus</label><input id="sb-email" type="email" required placeholder="pengurus@kdmp-pawidean.id" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="sb-pass" class="block text-xs font-bold text-kdmp-ink mb-1">Kata Sandi</label><input id="sb-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
             <button type="submit" class="w-full py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Masuk via Supabase Auth</button>
           </form>
           <div class="relative text-center my-2"><span class="px-2 bg-white text-[11px] text-slate-400">atau mode simulasi lokal</span></div>
@@ -817,7 +817,7 @@ export function renderLogin(navigate) {
         <form id="login-form" class="space-y-4">
           <div>
             <label for="login-role" class="block text-xs font-bold text-kdmp-ink mb-1">Pilih Peran Pengurus</label>
-            <select id="login-role" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+            <select id="login-role" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
               <option value="super_admin">Super Admin — Pengurus Inti KDMP Desa Pawidean</option>
               <option value="unit_admin:pawidean">Unit Admin — KDMP Desa Pawidean</option>
             </select>
@@ -868,13 +868,13 @@ export function renderAdmin(navigate) {
             <h2 class="text-sm font-extrabold text-kdmp-ink">Manajemen 4 Dokumen Resmi — ${escapeHtml(targetUnit.name)}</h2>
             <p class="text-xs text-kdmp-muted">Tersinkron ke tabel Supabase <code>unit_documents</code> (ENUM: <code>akta_pendirian</code>, <code>nib</code>, <code>npwp</code>, <code>sk_ahu</code>).</p>
           </div>
-          <button type="button" data-add-doc="${activeDocKey}" class="px-4.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Perubahan</button>
+          <button type="button" data-add-doc="${activeDocKey}" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Perubahan</button>
         </div>
         <div class="flex flex-wrap gap-2">
           ${DOC_CATEGORIES.map((dc) => {
             const act = dc.id === activeDocKey;
             const cnt = ((targetUnit.documents && targetUnit.documents[dc.id]) || []).length;
-            return `<button type="button" data-admin-doctab="${dc.id}" class="px-4.5 py-2 rounded-full text-xs font-bold border transition ${act ? 'bg-red-50 border-kdmp-primary text-kdmp-primary' : 'bg-white border-slate-200 text-kdmp-muted'}">${escapeHtml(dc.label)} (${cnt})</button>`;
+            return `<button type="button" data-admin-doctab="${dc.id}" class="px-4 py-2 rounded-full text-xs font-bold border transition ${act ? 'bg-red-50 border-kdmp-primary text-kdmp-primary' : 'bg-white border-slate-200 text-kdmp-muted'}">${escapeHtml(dc.label)} (${cnt})</button>`;
           }).join('')}
         </div>
         <div class="overflow-x-auto rounded-xl border border-slate-200">
@@ -905,7 +905,7 @@ export function renderAdmin(navigate) {
       <div class="space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div><h2 class="text-sm font-extrabold text-kdmp-ink">Rekening Bank Resmi — ${escapeHtml(targetUnit.name)}</h2><p class="text-xs text-kdmp-muted">Tersinkron ke tabel Supabase <code>unit_bank_accounts</code>.</p></div>
-          <button type="button" data-add-bank="${escapeHtml(targetUnit.slug)}" class="px-4.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Rekening Bank</button>
+          <button type="button" data-add-bank="${escapeHtml(targetUnit.slug)}" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Rekening Bank</button>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           ${bankList.map((b, bIdx) => `
@@ -929,7 +929,7 @@ export function renderAdmin(navigate) {
       <div class="space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div><h2 class="text-sm font-extrabold text-kdmp-ink">Ubah Profil &amp; Legalitas Unit — ${escapeHtml(targetUnit.name)}</h2><p class="text-xs text-kdmp-muted">Kolom tabel Supabase <code>units</code>: <code>nik</code>, <code>nib</code>, <code>npwp</code>, <code>sk_ahu_number</code>, <code>deed_number</code>, <code>postal_code</code>.</p></div>
-          <button type="button" data-open-sk-modal="${escapeHtml(targetUnit.slug)}" class="px-4.5 py-2 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center gap-2"><i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i> Lihat SK Kemenkum</button>
+          <button type="button" data-open-sk-modal="${escapeHtml(targetUnit.slug)}" class="px-4 py-2 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center gap-2"><i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i> Lihat SK Kemenkum</button>
         </div>
         <form id="admin-legal-form" data-unit-slug="${escapeHtml(targetUnit.slug)}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
           <div><label for="leg-nik" class="block text-xs font-bold text-kdmp-ink mb-1">NIK Koperasi (<code>nik</code>)</label><input id="leg-nik" required type="text" value="${escapeHtml(targetUnit.nikKoperasi)}" class="w-full px-4 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>

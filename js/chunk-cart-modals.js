@@ -133,7 +133,7 @@ export function openStrukturZoomModal(src) {
       <img src="${src}" alt="Struktur Pengawas dan Pengurus Koperasi Desa Merah Putih Pawidean" width="883" height="900" decoding="async" class="w-full h-auto rounded-xl border border-slate-200 bg-white" />
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-kdmp-muted">
         <span>Bagan resmi Struktur Pengawas &amp; Pengurus Koperasi Desa Merah Putih Pawidean.</span>
-        <a href="${src}" target="_blank" rel="noopener noreferrer" class="px-4.5 py-2 rounded-lg bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold inline-flex items-center gap-2">
+        <a href="${src}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold inline-flex items-center gap-2">
           <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i> Buka Gambar Penuh
         </a>
       </div>
@@ -154,7 +154,7 @@ export function addToCart(itemId) {
     const newUnit = getUnit(product.unitSlug);
     openModal('Aturan 1 Transaksi = 1 Unit KDMP', `
       <div class="space-y-4">
-        <div class="p-4.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm leading-relaxed">
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm leading-relaxed">
           Keranjang Anda saat ini berisi produk dari <strong>${escapeHtml(curUnit.name)}</strong>. Satu transaksi hanya boleh memuat produk dari <strong>1 unit desa</strong>.
         </div>
         <div class="flex flex-col sm:flex-row gap-2 justify-end pt-2">
@@ -257,7 +257,7 @@ export function renderCartDrawer(navigateFn) {
     </div>
     ${rowsHtml}
     <!-- Kalkulator Ongkir On-Demand -->
-    <div class="p-4.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
       <div class="font-extrabold text-kdmp-ink flex items-center gap-2">
         <i data-lucide="truck" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i>
         Kalkulator Estimasi Ongkir
@@ -350,7 +350,7 @@ async function handleCheckout(unit, subtotal, shippingFee, packingFee, grandTota
 
   openModal(`Pesanan ${orderCode} Tercatat`, `
     <div class="space-y-4">
-      <div class="p-4.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm">
+      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm">
         Pesanan Anda untuk <strong>${escapeHtml(unit.name)}</strong> telah dicatat dengan status <strong>pending_payment</strong>.
       </div>
       <textarea id="wa-msg-preview" rows="7" readonly class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-kdmp-ink">${escapeHtml(waMessage)}</textarea>

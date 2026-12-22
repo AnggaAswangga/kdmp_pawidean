@@ -193,7 +193,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
                   <h2 class="text-base font-extrabold text-[#0F172A]">Bagan Struktur Pengawas &amp; Pengurus</h2>
                   <p class="text-xs text-[#475569]">Bagan resmi struktur organisasi ${escapeHtml(unit.name)}.</p>
                 </div>
-                <button type="button" data-zoom-struktur="${ASSETS.struktur}" class="px-4.5 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] inline-flex items-center gap-2 transition">
+                <button type="button" data-zoom-struktur="${ASSETS.struktur}" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] inline-flex items-center gap-2 transition">
                   <i data-lucide="zoom-in" class="w-3.5 h-3.5" aria-hidden="true"></i> Perbesar Bagan
                 </button>
               </div>
@@ -220,11 +220,11 @@ export function renderUnitStorefront(slug, renderProductCard) {
           </div>
           <div class="flex gap-2">
             ${isAdmin ? `
-              <button type="button" data-add-doc="${activeDocKey}" class="px-4.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs transition">
+              <button type="button" data-add-doc="${activeDocKey}" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs transition">
                 <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Perubahan
               </button>
             ` : `
-              <a href="#/login" class="px-4.5 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold inline-flex items-center gap-2 transition">
+              <a href="#/login" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold inline-flex items-center gap-2 transition">
                 <i data-lucide="shield-check" class="w-4 h-4 text-[#991B1B]" aria-hidden="true"></i> Login Pengurus untuk Ubah
               </a>
             `}
@@ -238,7 +238,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
             const isEmpty = !latest || !latest.number;
             const active = dc.id === activeDocKey;
             return `
-              <button type="button" data-unit-doctab="${dc.id}" class="text-left p-4.5 rounded-xl border transition space-y-2 ${active ? 'bg-red-50/60 border-[#991B1B] ring-1 ring-[#991B1B]/20' : 'bg-[#F8FAFC] border-slate-200 hover:border-red-200'}">
+              <button type="button" data-unit-doctab="${dc.id}" class="text-left p-4 rounded-xl border transition space-y-2 ${active ? 'bg-red-50/60 border-[#991B1B] ring-1 ring-[#991B1B]/20' : 'bg-[#F8FAFC] border-slate-200 hover:border-red-200'}">
                 <div class="flex items-center justify-between gap-2">
                   <span class="w-8 h-8 rounded-lg bg-red-100 text-[#991B1B] flex items-center justify-center shrink-0"><i data-lucide="${dc.icon}" class="w-4 h-4" aria-hidden="true"></i></span>
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isEmpty ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${isEmpty ? 'Belum Diisi' : 'Tersedia'}</span>
@@ -255,7 +255,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
             const isActive = activeDocKey === sub.id;
             const cnt = ((unit.documents && unit.documents[sub.id]) || []).length;
             return `
-              <button type="button" data-unit-doctab="${sub.id}" class="inline-flex items-center gap-2 px-4.5 py-2 rounded-full text-xs font-bold border transition ${isActive ? 'bg-red-50 border-[#991B1B] text-[#991B1B]' : 'bg-white border-slate-200 text-[#475569] hover:border-slate-300'}">
+              <button type="button" data-unit-doctab="${sub.id}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition ${isActive ? 'bg-red-50 border-[#991B1B] text-[#991B1B]' : 'bg-white border-slate-200 text-[#475569] hover:border-slate-300'}">
                 <span class="w-2 h-2 rounded-full ${isActive ? 'bg-[#991B1B]' : 'bg-emerald-500'}"></span>
                 ${escapeHtml(sub.label)}
                 <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[#0F172A] text-[10px]">${cnt}</span>
@@ -338,7 +338,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
                 <p class="text-[#475569]">${escapeHtml(row.note || '-')}</p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   ${row.fileUrl ? `<button type="button" data-open-doc-pdf="${escapeHtml(row.fileUrl)}" data-doc-title="${escapeHtml(activeDocMeta.label)}" data-doc-number="${escapeHtml(row.number)}" data-doc-date="${escapeHtml(formatIndoDate(row.effectiveDate))}" data-doc-note="${escapeHtml(row.note)}" class="flex-1 py-2 px-4 rounded-lg bg-[#991B1B] hover:bg-[#B91C1C] text-white font-bold flex items-center justify-center gap-2"><i data-lucide="file-text" class="w-3.5 h-3.5" aria-hidden="true"></i> Lihat File</button>` : ''}
-                  ${isAdmin ? `<button type="button" data-edit-doc="${activeDocKey}:${rIdx}" class="px-4.5 py-2 rounded-lg border border-[#991B1B] text-[#991B1B] font-bold">Ubah</button>` : ''}
+                  ${isAdmin ? `<button type="button" data-edit-doc="${activeDocKey}:${rIdx}" class="px-4 py-2 rounded-lg border border-[#991B1B] text-[#991B1B] font-bold">Ubah</button>` : ''}
                 </div>
               </div>
             `).join('')}
@@ -355,11 +355,11 @@ export function renderUnitStorefront(slug, renderProductCard) {
             <p class="text-xs sm:text-sm text-[#475569] mt-1">Rekening resmi ${escapeHtml(unit.name)} — tersinkron ke tabel Supabase <code>unit_bank_accounts</code>.</p>
           </div>
           ${isAdmin ? `
-            <button type="button" data-add-bank="${escapeHtml(unit.slug)}" class="px-4.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs transition">
+            <button type="button" data-add-bank="${escapeHtml(unit.slug)}" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs transition">
               <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Rekening Bank
             </button>
           ` : `
-            <a href="#/login" class="px-4.5 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold inline-flex items-center gap-2 transition">
+            <a href="#/login" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold inline-flex items-center gap-2 transition">
               <i data-lucide="shield-check" class="w-4 h-4 text-[#991B1B]" aria-hidden="true"></i> Kelola di Panel Admin
             </a>
           `}
@@ -405,17 +405,22 @@ export function renderUnitStorefront(slug, renderProductCard) {
         <div class="bg-white rounded-2xl border border-slate-200 p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           <div class="lg:col-span-2 space-y-4">
             <div class="flex items-start gap-4">
-              <span class="w-11 h-11 rounded-xl bg-red-50 text-[#991B1B] flex items-center justify-center shrink-0"><i data-lucide="store" class="w-6 h-6" aria-hidden="true"></i></span>
-              <div>
+              <i data-lucide="store" class="w-6 h-6 text-[#991B1B] stroke-[1.75] shrink-0 mt-1" aria-hidden="true"></i>
+              <div class="space-y-2">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Gerai Resmi KDMP</div>
                 <h2 class="text-xl font-extrabold text-[#0F172A]">6 Layanan Resmi &amp; Gerai KDMP Pawidean</h2>
-                <p class="text-xs sm:text-sm text-[#475569] mt-0.5">Lokasi operasional: ${escapeHtml(unit.address)} • ${escapeHtml(unit.hours)}</p>
+                <p class="text-xs sm:text-sm text-[#475569]">Lokasi operasional: ${escapeHtml(unit.address)} • ${escapeHtml(unit.hours)}</p>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              ${state.services.map((svc, i) => `
-                <div class="p-4.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                  <div class="text-xs font-extrabold text-[#991B1B]">${i + 1}. ${escapeHtml(svc.title)}</div>
-                  <p class="text-xs text-[#475569] mt-1 leading-relaxed">${escapeHtml(svc.short)}</p>
+              ${state.services.filter((s) => s.isActive !== false).map((svc, i) => `
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="${svc.icon || 'grid-2x2'}" class="w-4 h-4 text-[#991B1B] stroke-[1.75] shrink-0" aria-hidden="true"></i>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${escapeHtml(svc.badge || `Layanan #${i + 1}`)}</span>
+                  </div>
+                  <div class="text-sm font-extrabold text-[#0F172A]">${i + 1}. ${escapeHtml(svc.title)}</div>
+                  <p class="text-xs text-[#475569] leading-relaxed">${escapeHtml(svc.short)}</p>
                 </div>
               `).join('')}
             </div>
@@ -432,10 +437,11 @@ export function renderUnitStorefront(slug, renderProductCard) {
     tabBodyHtml = `
       <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
         <div class="flex items-start gap-4">
-          <span class="w-12 h-12 rounded-xl bg-amber-50 text-[#D97706] flex items-center justify-center shrink-0"><i data-lucide="sprout" class="w-6 h-6" aria-hidden="true"></i></span>
-          <div>
+          <i data-lucide="sprout" class="w-6 h-6 text-[#991B1B] stroke-[1.75] shrink-0 mt-1" aria-hidden="true"></i>
+          <div class="space-y-2">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Potensi &amp; KBLI Desa</div>
             <h2 class="text-xl font-extrabold text-[#0F172A]">Potensi Desa Pawidean &amp; Bidang Usaha (KBLI)</h2>
-            <p class="text-sm text-[#475569] mt-1 leading-relaxed">
+            <p class="text-sm text-[#475569] leading-relaxed">
               Perdagangan kebutuhan pokok tanpa tengkulak, usaha tani &amp; penyerapan hasil bumi termasuk Mangga Gedong Gincu Indramayu (IG ID G 000000205), produk UMKM lokal, dan simpan pinjam terintegrasi Simkopdes dengan pembiayaan Bank Himbara bunga 6% per tahun.
             </p>
           </div>

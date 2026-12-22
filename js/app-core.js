@@ -14,24 +14,24 @@ let activeUnitModule = null;
 export function renderProductCard(item) {
   const unit = getUnit(item.unitSlug);
   return `
-    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-slate-300 hover:shadow-sm transition flex flex-col">
       <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
         <img src="${item.image}" alt="${escapeHtml(item.name)}" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover" />
-        <div class="absolute top-2 left-2 flex flex-wrap gap-2">
-          <span class="px-2 py-1 rounded-full bg-slate-900/85 text-white text-[11px] font-bold">${escapeHtml(item.category)}</span>
-          ${item.isMangoIG ? '<span class="px-2 py-1 rounded-full bg-amber-600 text-white text-[11px] font-bold">IG Mangga</span>' : ''}
-        </div>
       </div>
       <div class="p-4 flex-1 flex flex-col justify-between gap-4">
         <div class="space-y-2">
-          <a href="#/unit/${unit.slug}" class="text-[11px] font-bold text-kdmp-primary hover:underline block">${escapeHtml(unit.name)}</a>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span>${escapeHtml(item.category)}</span>
+            ${item.isMangoIG ? '<span class="text-[#991B1B]">• IG Mangga</span>' : ''}
+          </div>
           <h3 class="text-sm font-extrabold text-kdmp-ink leading-snug">${escapeHtml(item.name)}</h3>
+          <a href="#/unit/${unit.slug}" class="text-[11px] font-medium text-slate-500 hover:text-[#991B1B] transition block">${escapeHtml(unit.name)}</a>
           <p class="text-xs text-kdmp-muted line-clamp-2">${escapeHtml(item.desc)}</p>
         </div>
-        <div class="pt-4 border-t border-slate-100 space-y-2">
+        <div class="pt-4 border-t border-slate-200/80 space-y-2">
           <div class="flex items-baseline justify-between gap-2">
             <span class="text-base font-extrabold text-kdmp-primary">${formatRp(item.price)}</span>
-            <span class="text-[11px] font-semibold text-kdmp-muted">/ ${escapeHtml(item.unitLabel)} • Stok ${item.stock}</span>
+            <span class="text-[11px] font-semibold text-slate-500">/ ${escapeHtml(item.unitLabel)} • Stok ${item.stock}</span>
           </div>
           <button type="button" data-add-cart="${item.id}" class="w-full min-h-[44px] py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition">
             <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i>
@@ -105,21 +105,21 @@ function renderHome() {
             </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-4">
-              <span class="w-10 h-10 rounded-xl bg-red-100 text-kdmp-primary flex items-center justify-center shrink-0"><i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i></span>
-              <div class="space-y-2"><h3 class="text-sm font-extrabold text-kdmp-ink">Pembentukan (Musdesus Mei 2025)</h3><p class="text-xs sm:text-sm text-kdmp-muted leading-relaxed">Dibentuk melalui <strong>Musyawarah Desa Khusus (Musdesus) pada Mei 2025</strong> yang dihadiri oleh Kuwu Desa Pawidean (<strong>H. Warsono</strong>), Camat Jatibarang (<strong>Rory Firmansyah</strong>), serta unsur <strong>Koramil</strong>.</p></div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-4">
+              <i data-lucide="users" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div class="space-y-2"><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Musdesus Mei 2025</div><h3 class="text-sm font-extrabold text-kdmp-ink">Pembentukan Koperasi</h3><p class="text-xs sm:text-sm text-kdmp-muted leading-relaxed">Dibentuk melalui <strong>Musyawarah Desa Khusus (Musdesus) pada Mei 2025</strong> yang dihadiri oleh Kuwu Desa Pawidean (<strong>H. Warsono</strong>), Camat Jatibarang (<strong>Rory Firmansyah</strong>), serta unsur <strong>Koramil</strong>.</p></div>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-4">
-              <span class="w-10 h-10 rounded-xl bg-red-100 text-kdmp-primary flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-5 h-5" aria-hidden="true"></i></span>
-              <div class="space-y-2"><h3 class="text-sm font-extrabold text-kdmp-ink">Lokasi Operasional &amp; Soft Opening</h3><p class="text-xs sm:text-sm text-kdmp-muted leading-relaxed">Berlokasi di <strong>Blok Desa RT. 014 RW. 004 (sekitar area Lapangan Bola Desa Pawidean)</strong>, Kecamatan Jatibarang, Kabupaten Indramayu 45273.</p></div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-4">
+              <i data-lucide="map-pin" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div class="space-y-2"><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Area Lapangan Bola</div><h3 class="text-sm font-extrabold text-kdmp-ink">Lokasi Operasional &amp; Soft Opening</h3><p class="text-xs sm:text-sm text-kdmp-muted leading-relaxed">Berlokasi di <strong>Blok Desa RT. 014 RW. 004 (sekitar area Lapangan Bola Desa Pawidean)</strong>, Kecamatan Jatibarang, Kabupaten Indramayu 45273.</p></div>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-4">
-              <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0"><i data-lucide="briefcase" class="w-5 h-5" aria-hidden="true"></i></span>
-              <div class="space-y-2"><h3 class="text-sm font-extrabold text-kdmp-ink">Bidang Usaha &amp; Layanan</h3><p class="text-xs sm:text-sm text-kdmp-muted leading-relaxed">Bergerak di sektor <strong>simpan pinjam</strong>, <strong>usaha tani (pengelolaan hasil panen)</strong>, <strong>penyediaan kebutuhan pokok murah tanpa tengkulak</strong>, serta <strong>pengelolaan produk UMKM lokal</strong>.</p></div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-4">
+              <i data-lucide="briefcase" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div class="space-y-2"><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">4 Sektor Utama</div><h3 class="text-sm font-extrabold text-kdmp-ink">Bidang Usaha &amp; Layanan</h3><p class="text-xs sm:text-sm text-kdmp-muted leading-relaxed">Bergerak di sektor <strong>simpan pinjam</strong>, <strong>usaha tani (pengelolaan hasil panen)</strong>, <strong>penyediaan kebutuhan pokok murah tanpa tengkulak</strong>, serta <strong>pengelolaan produk UMKM lokal</strong>.</p></div>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-4">
-              <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0"><i data-lucide="landmark" class="w-5 h-5" aria-hidden="true"></i></span>
-              <div class="space-y-2"><h3 class="text-sm font-extrabold text-kdmp-ink">Akses Pembiayaan &amp; Sistem Digital</h3><p class="text-xs sm:text-sm text-kdmp-muted leading-relaxed">Terintegrasi <strong>Simkopdes</strong> dengan pembiayaan <strong>Bank Himbara (BRI, BNI, Mandiri, BSI)</strong> bunga <strong>6% per tahun</strong> serta Rekening Resmi Bank Mandiri <code>1340031434763</code>.</p></div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-4">
+              <i data-lucide="landmark" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+              <div class="space-y-2"><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Simkopdes &amp; Himbara 6%/Th</div><h3 class="text-sm font-extrabold text-kdmp-ink">Akses Pembiayaan &amp; Sistem Digital</h3><p class="text-xs sm:text-sm text-kdmp-muted leading-relaxed">Terintegrasi <strong>Simkopdes</strong> dengan pembiayaan <strong>Bank Himbara (BRI, BNI, Mandiri, BSI)</strong> bunga <strong>6% per tahun</strong> serta Rekening Resmi Bank Mandiri <code>1340031434763</code>.</p></div>
             </div>
           </div>
         </div>
@@ -136,18 +136,18 @@ function renderHome() {
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           ${activeServices.map((svc, idx) => `
-            <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 hover:border-red-300 hover:shadow-md transition flex flex-col justify-between gap-4">
+            <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 hover:border-slate-300 hover:shadow-sm transition flex flex-col justify-between gap-4">
               <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2 pb-2">
-                  <span class="w-12 h-12 rounded-xl bg-red-50 text-kdmp-primary flex items-center justify-center shrink-0"><i data-lucide="${svc.icon}" class="w-5 h-5" aria-hidden="true"></i></span>
-                  <span class="px-2 py-1 rounded-full bg-slate-100 text-kdmp-ink text-[11px] font-bold">${escapeHtml(svc.badge)}</span>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="${svc.icon}" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0" aria-hidden="true"></i>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${escapeHtml(svc.badge)}</span>
                 </div>
-                <h3 class="text-lg font-extrabold text-kdmp-ink">${idx + 1}. ${escapeHtml(svc.title)}</h3>
+                <h3 class="text-base sm:text-lg font-extrabold text-kdmp-ink">${idx + 1}. ${escapeHtml(svc.title)}</h3>
                 <p class="text-sm text-kdmp-muted leading-relaxed">${escapeHtml(svc.short)}</p>
               </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                <span class="text-kdmp-muted font-medium">${escapeHtml(svc.hours)}</span>
-                <a href="#/layanan" class="font-bold text-kdmp-primary hover:underline py-2 px-2">Detail</a>
+              <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+                <span class="text-slate-500 font-medium">${escapeHtml(svc.hours)}</span>
+                <a href="#/layanan" class="font-bold text-[#991B1B] hover:underline py-2 px-2">Detail</a>
               </div>
             </article>
           `).join('')}
@@ -180,15 +180,18 @@ function renderHome() {
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             ${activePartners.slice(0, 4).map((p) => `
-              <article class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-red-300 transition flex flex-col justify-between gap-4">
-                <div class="flex items-start gap-4">
-                  <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="48" height="48" loading="lazy" decoding="async" class="w-12 h-12 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0" />
-                  <div class="min-w-0 space-y-2">
-                    <span class="px-2 py-1 rounded-full bg-red-50 text-kdmp-primary text-[10px] font-extrabold">${escapeHtml(p.category)}</span>
+              <article class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-slate-300 hover:shadow-sm transition flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+                    <span>${escapeHtml(p.category)}</span>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="44" height="44" loading="lazy" decoding="async" class="w-11 h-11 rounded-xl object-cover border border-slate-200 bg-white shrink-0" />
                     <h3 class="text-sm font-extrabold text-kdmp-ink leading-snug">${escapeHtml(p.name)}</h3>
                   </div>
                 </div>
-                <p class="text-xs text-kdmp-muted line-clamp-2">${escapeHtml(p.description)}</p>
+                <p class="text-xs text-kdmp-muted line-clamp-2 leading-relaxed">${escapeHtml(p.description)}</p>
               </article>
             `).join('')}
           </div>
@@ -252,14 +255,14 @@ function renderServices() {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         ${activeServices.map((svc, idx) => `
-          <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-xs flex flex-col justify-between gap-4">
+          <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 hover:border-slate-300 hover:shadow-sm transition flex flex-col justify-between gap-4">
             <div class="space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-4">
-                  <span class="w-12 h-12 rounded-xl bg-red-50 text-kdmp-primary flex items-center justify-center shrink-0"><i data-lucide="${svc.icon}" class="w-6 h-6" aria-hidden="true"></i></span>
-                  <div><span class="text-xs font-bold text-kdmp-primary">Layanan #${idx + 1}</span><h2 class="text-lg font-extrabold text-kdmp-ink">${escapeHtml(svc.title)}</h2></div>
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="${svc.icon}" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0" aria-hidden="true"></i>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Layanan #${idx + 1} • ${escapeHtml(svc.badge)}</span>
                 </div>
-                <span class="px-2 py-1 rounded-full bg-red-50 text-kdmp-primary text-xs font-bold">${escapeHtml(svc.badge)}</span>
+                <h2 class="text-lg font-extrabold text-kdmp-ink">${escapeHtml(svc.title)}</h2>
               </div>
               <p class="text-sm text-kdmp-ink leading-relaxed">${escapeHtml(svc.short)}</p>
               <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">

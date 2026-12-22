@@ -397,7 +397,7 @@ export default function ProfilKdmpPawidean() {
                   <button
                     type="button"
                     onClick={() => setShowStrukturZoom(true)}
-                    className="px-4.5 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] transition"
+                    className="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] transition"
                   >
                     Perbesar Bagan
                   </button>
@@ -452,7 +452,7 @@ export default function ProfilKdmpPawidean() {
                   key={sub.id}
                   type="button"
                   onClick={() => setActiveDocTab(sub.id)}
-                  className={`inline-flex items-center gap-2 px-4.5 py-2 rounded-full text-xs font-bold border transition ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition ${
                     active
                       ? 'bg-red-50 border-[#991B1B] text-[#991B1B]'
                       : 'bg-white border-slate-200 text-[#475569] hover:border-slate-300'
@@ -776,14 +776,14 @@ export default function ProfilKdmpPawidean() {
                   href={previewDoc.row.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0F172A] hover:bg-slate-100 inline-flex items-center gap-2"
+                  className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0F172A] hover:bg-slate-100 inline-flex items-center gap-2"
                 >
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" /> Buka di Tab Baru
                 </a>
                 <a
                   href={previewDoc.row.fileUrl}
                   download={previewDoc.row.fileUrl.split('/').pop() || 'dokumen-kdmp-pawidean.pdf'}
-                  className="px-4.5 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"
+                  className="px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" /> Unduh PDF
                 </a>
