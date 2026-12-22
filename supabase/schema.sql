@@ -13,22 +13,29 @@ create table if not exists public.units (
   slug text unique not null,
   name text not null,
   village_name text not null,
-  address text default 'Sekitar Area Lapangan Bola Desa Pawidean, Kec. Jatibarang, Kab. Indramayu',
+  address text default 'Blok Desa, Pawidean, Kec. Jatibarang, Kab. Indramayu, Jawa Barat',
+  postal_code text default '45273',
   operating_hours text default 'Senin–Sabtu, 08.00–16.00 WIB',
   whatsapp_number text default '[Nomor WA KDMP Desa Pawidean]',
   qris_image_url text default '[QRIS Resmi KDMP Desa Pawidean]',
+  nik_koperasi text,
   legal_sk_ahu text default '[Nomor SK Kemenkum RI]',
   legal_akta text default '[Nomor Akta Pendirian]',
   legal_notary text default '[Nama Notaris]',
   legal_nib text default '[NIB Koperasi]',
+  management_json jsonb default '{}'::jsonb,
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
 -- Migrasi aman untuk instance Supabase yang sudah terpasang sebelumnya
-alter table public.units add column if not exists legal_sk_ahu text default '[Nomor SK Kemenkum RI]';
-alter table public.units add column if not exists legal_notary text default '[Nama Notaris]';
+alter table public.units
+  add column if not exists nik_koperasi text,
+  add column if not exists legal_sk_ahu text default '[Nomor SK Kemenkum RI]',
+  add column if not exists legal_notary text default '[Nama Notaris]',
+  add column if not exists postal_code text,
+  add column if not exists management_json jsonb default '{}'::jsonb;
 
 -- 2. PROFILES (RBAC Multi-Tenant: super_admin kecamatan & unit_admin desa)
 create table if not exists public.profiles (
@@ -265,22 +272,43 @@ create policy "Unit admin manage own qr" on public.qr_batches
 -- SEED AWAL: UNIT OPERASIONAL KDMP DESA PAWIDEAN & 6 LAYANAN UTAMA
 -- ============================================================================
 insert into public.units (
-  slug, name, village_name, address, operating_hours,
-  legal_sk_ahu, legal_akta, legal_notary
+  slug, name, village_name, address, postal_code, operating_hours,
+  nik_koperasi, legal_nib, legal_sk_ahu, legal_akta, legal_notary, management_json
 ) values (
   'pawidean',
-  'KDMP Desa Pawidean',
-  'Desa Pawidean, Kec. Jatibarang',
-  'Sekitar Area Lapangan Bola Desa Pawidean, Kec. Jatibarang, Kab. Indramayu',
+  'Koperasi Desa Merah Putih Pawidean',
+  'Desa Pawidean',
+  'Blok Desa, Pawidean, Kec. Jatibarang, Kab. Indramayu, Jawa Barat',
+  '45273',
   'Senin–Sabtu, 08.00–16.00 WIB',
-  'AHU-0068189.AH.01.29.TAHUN 2025 (24 Juni 2025)',
+  '3212130140003',
+  '1907250125545',
+  'AHU-0068189.AH.01.29.TAHUN 2025',
   'Akta No. 18 Tanggal 16 Juni 2025',
-  'Kusni Triharto, S.H., M.Kn.'
+  'Kusni Triharto, S.H., M.Kn.',
+  '{
+    "pengurus": [
+      {"name": "Yahya S.Tp", "role": "Ketua"},
+      {"name": "Torih", "role": "Wakil Ketua Bidang Usaha"},
+      {"name": "Ulwiyah", "role": "Wakil Ketua Bidang Anggota"},
+      {"name": "Lutfi Anwar", "role": "Sekretaris"},
+      {"name": "Nurismo M.Pd", "role": "Bendahara"}
+    ],
+    "pengawas": [
+      {"name": "Warsono", "role": "Ketua"},
+      {"name": "Agus Apriliatno", "role": "Anggota"},
+      {"name": "Wartono", "role": "Anggota"}
+    ]
+  }'::jsonb
 )
 on conflict (slug) do update set
+  nik_koperasi = excluded.nik_koperasi,
+  legal_nib = excluded.legal_nib,
   legal_sk_ahu = excluded.legal_sk_ahu,
   legal_akta = excluded.legal_akta,
   legal_notary = excluded.legal_notary,
+  postal_code = excluded.postal_code,
+  management_json = excluded.management_json,
   updated_at = now();
 
 insert into public.services (slug, sort_order, title, summary, requirements) values
