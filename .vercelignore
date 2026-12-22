@@ -4,7 +4,9 @@ public/
 src/
 supabase/
 apps-script/
+scripts/
 README.md
 kdmp-jatibarang-pwa.zip
 *.sql
+.env*
 KDMP Pawidean — Portal Koperasi Desa Merah Putih Pawidean.html

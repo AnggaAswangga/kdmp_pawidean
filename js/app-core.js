@@ -4,7 +4,8 @@
 // ============================================================================
 import {
   state, persistState, ASSETS, TESTIMONIALS, t, escapeHtml, formatRp,
-  getUnit, updateCartBadge, closeModal, openModal, supabaseApi
+  getUnit, getActiveServices, getActiveCatalog, getActivePartnerships,
+  updateCartBadge, closeModal, openModal, supabaseApi
 } from './store-supabase.js';
 
 let activeTraceModule = null;
@@ -43,7 +44,10 @@ export function renderProductCard(item) {
 }
 
 function renderHome() {
-  const previewCatalog = state.catalog.slice(0, 4);
+  const activeCatalog = getActiveCatalog();
+  const activeServices = getActiveServices();
+  const activePartners = getActivePartnerships();
+  const previewCatalog = activeCatalog.slice(0, 4);
   return `
     <div class="fade-in">
       <!-- HERO (LCP Priority) -->
@@ -79,7 +83,7 @@ function renderHome() {
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">Mei 2025</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted mt-0.5">Pembentukan via Musdesus</div></div>
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">6% / Th</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted mt-0.5">Pembiayaan Bank Himbara</div></div>
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"><div class="text-xl sm:text-2xl font-extrabold text-amber-700 leading-snug">Simkopdes</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted mt-0.5">Platform Digital Terintegrasi</div></div>
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">${state.catalog.length} SKU</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted mt-0.5">Tani, UMKM &amp; Sembako</div></div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">${activeCatalog.length} SKU</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted mt-0.5">Tani, UMKM &amp; Sembako</div></div>
         </div>
       </section>
 
@@ -131,7 +135,7 @@ function renderHome() {
           <a href="#/layanan" class="text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-1">Lihat Detail &amp; Persyaratan <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          ${state.services.map((svc, idx) => `
+          ${activeServices.map((svc, idx) => `
             <article class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-red-300 hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
@@ -157,12 +161,39 @@ function renderHome() {
             <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Gerai Area Lapangan Bola Desa Pawidean</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink mt-1">Katalog Usaha Tani, UMKM Lokal &amp; Sembako Murah</h2>
           </div>
-          <a href="#/katalog" class="text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-1">Buka Semua ${state.catalog.length} Produk <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+          <a href="#/katalog" class="text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-1">Buka Semua ${activeCatalog.length} Produk <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           ${previewCatalog.map((item) => renderProductCard(item)).join('')}
         </div>
       </section>
+
+      <!-- DAFTAR KEMITRAAN AKTIF (CMS Real-Time) -->
+      ${activePartners.length ? `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Jejaring &amp; Ekosistem Resmi</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink mt-1">Mitra Strategis KDMP Desa Pawidean</h2>
+            </div>
+            <a href="#/b2b" class="text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-1">Lihat Kemitraan &amp; RFQ B2B <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i></a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${activePartners.slice(0, 4).map((p) => `
+              <article class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-red-300 transition flex flex-col justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="48" height="48" loading="lazy" decoding="async" class="w-12 h-12 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0" />
+                  <div class="min-w-0">
+                    <span class="px-2 py-0.5 rounded-full bg-red-50 text-kdmp-primary text-[10px] font-extrabold">${escapeHtml(p.category)}</span>
+                    <h3 class="text-sm font-extrabold text-kdmp-ink mt-1 leading-snug">${escapeHtml(p.name)}</h3>
+                  </div>
+                </div>
+                <p class="text-xs text-kdmp-muted line-clamp-2">${escapeHtml(p.description)}</p>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      ` : ''}
 
       <!-- BERITA + TESTIMONI + MITRA -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -209,17 +240,18 @@ function renderHome() {
 }
 
 function renderServices() {
+  const activeServices = getActiveServices();
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
       <div class="max-w-3xl mb-8">
         <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Bidang Usaha &amp; Pembiayaan Resmi KDMP Desa Pawidean</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">6 Layanan Resmi KDMP Desa Pawidean</h1>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">Layanan Resmi KDMP Desa Pawidean</h1>
         <p class="text-sm sm:text-base text-kdmp-muted mt-2">
           Operasional berpusat di Blok Desa RT. 014 RW. 004 (area Lapangan Bola Desa Pawidean), terintegrasi platform digital <strong>Simkopdes</strong> dan dukungan pembiayaan <strong>Bank Himbara (BRI, BNI, Mandiri, BSI)</strong> bunga <strong>6% per tahun</strong>.
         </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        ${state.services.map((svc, idx) => `
+        ${activeServices.map((svc, idx) => `
           <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -237,7 +269,7 @@ function renderServices() {
             </div>
             <div class="mt-5 flex flex-wrap gap-2">
               <a href="#/kontak" class="flex-1 py-2.5 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold text-center transition">Ajukan / Daftar Layanan</a>
-              <a href="https://wa.me/6280000000001?text=${encodeURIComponent(svc.waText)}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl border border-emerald-600 text-emerald-800 hover:bg-emerald-50 text-xs font-bold inline-flex items-center gap-1.5 transition"><i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i> Tanya WA</a>
+              <a href="https://wa.me/${escapeHtml(svc.contactWa || '6280000000001')}?text=${encodeURIComponent(svc.waText || `Halo KDMP Pawidean, info ${svc.title}`)}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl border border-emerald-600 text-emerald-800 hover:bg-emerald-50 text-xs font-bold inline-flex items-center gap-1.5 transition"><i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i> Tanya WA</a>
             </div>
           </article>
         `).join('')}
@@ -247,11 +279,12 @@ function renderServices() {
 }
 
 function renderCatalog() {
-  const categories = ['Semua', 'Bibit & Usaha Tani', 'Buah & Hasil Panen', 'Produk UMKM Lokal', 'Sembako Murah', 'Pupuk & Saprotan'];
+  const activeCatalog = getActiveCatalog();
+  const categories = ['Semua', 'Bibit & Usaha Tani', 'Buah & Hasil Panen', 'Produk UMKM Lokal', 'Sembako Murah', 'Pupuk & Saprotan', 'Apotek Desa'];
   const counts = {};
-  categories.forEach((cat) => { counts[cat] = cat === 'Semua' ? state.catalog.length : state.catalog.filter((i) => i.category === cat).length; });
+  categories.forEach((cat) => { counts[cat] = cat === 'Semua' ? activeCatalog.length : activeCatalog.filter((i) => i.category === cat).length; });
   const q = state.catalogFilter.query.trim().toLowerCase();
-  const filtered = state.catalog.filter((item) => {
+  const filtered = activeCatalog.filter((item) => {
     const matchCat = state.catalogFilter.cat === 'Semua' || item.category === state.catalogFilter.cat;
     const matchQ = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.sku.toLowerCase().includes(q);
     return matchCat && matchQ;

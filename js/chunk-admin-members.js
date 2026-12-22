@@ -1,14 +1,267 @@
 // ============================================================================
-// LAZY CHUNK: Protected Members (#/anggota), Login (#/login) & Admin (#/admin)
-// Connected to Supabase tables: members, unit_documents, unit_bank_accounts,
-// unit_officers, units, products, orders, traceability_batches, inquiries
+// LAZY CHUNK: Protected Members (#/anggota), Login (#/login) & Admin CMS (#/admin)
+// Full CRUD + sort_order + is_active + Supabase Realtime + 2-Way Google Sheets Sync
 // ============================================================================
 import {
-  state, persistState, safeSave, ASSETS, DOC_CATEGORIES, INITIAL_UNITS,
+  state, persistState, safeSave, ASSETS, DOC_CATEGORIES, INITIAL_UNITS, CATEGORY_TO_DB,
   escapeHtml, formatRp, formatIndoDate, formatPhoneDisplay, getUnit,
   showToast, copyText, openModal, closeModal, supabaseApi
 } from './store-supabase.js';
 import { openConfirmDeleteModal } from './chunk-cart-modals.js';
+
+let realtimeClient = null;
+let realtimeChannel = null;
+let realtimeDebounce = null;
+
+async function ensureAdminRealtime(renderApp) {
+  if (!state.session || !supabaseApi.isConfigured() || realtimeChannel) return;
+  state.realtimeStatus = 'connecting';
+  try {
+    const mod = await import('https://esm.sh/@supabase/supabase-js@2');
+    realtimeClient = mod.createClient(state.supabaseConfig.url, state.supabaseConfig.anonKey, {
+      realtime: { params: { eventsPerSecond: 5 } }
+    });
+    if (state.session.accessToken) {
+      realtimeClient.realtime.setAuth(state.session.accessToken);
+    }
+    const tables = ['products', 'unit_services', 'partnerships', 'members', 'orders', 'sync_logs'];
+    let ch = realtimeClient.channel('kdmp-admin-cms-realtime');
+    tables.forEach((tbl) => {
+      ch = ch.on('postgres_changes', { event: '*', schema: 'public', table: tbl }, (payload) => {
+        clearTimeout(realtimeDebounce);
+        realtimeDebounce = setTimeout(async () => {
+          await supabaseApi.syncUnitFromSupabase('pawidean');
+          showToast(`Realtime: pembaruan pada tabel ${payload.table} (${payload.eventType})`, 'info');
+          renderApp(true);
+        }, 280);
+      });
+    });
+    realtimeChannel = ch.subscribe((status) => {
+      if (status === 'SUBSCRIBED') {
+        state.realtimeStatus = 'connected';
+        const badge = document.getElementById('realtime-status-badge');
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Realtime Aktif (2-Arah)';
+        }
+      } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+        state.realtimeStatus = 'offline';
+      }
+    });
+  } catch (_) {
+    state.realtimeStatus = 'offline';
+  }
+}
+
+function stopAdminRealtime() {
+  if (realtimeClient && realtimeChannel) {
+    try { realtimeClient.removeChannel(realtimeChannel); } catch (_) { /* ignore */ }
+  }
+  realtimeChannel = null;
+  realtimeClient = null;
+  state.realtimeStatus = 'offline';
+}
+
+function openProductModal(unit, existing, renderApp) {
+  const cats = [
+    { db: 'bibit', label: 'Bibit & Usaha Tani' },
+    { db: 'buah', label: 'Buah & Hasil Panen' },
+    { db: 'olahan', label: 'Produk UMKM Lokal' },
+    { db: 'sembako', label: 'Sembako Murah' },
+    { db: 'pupuk_saprotan', label: 'Pupuk & Saprotan' },
+    { db: 'apotek', label: 'Apotek Desa' }
+  ];
+  openModal(existing ? 'Ubah Produk Katalog' : 'Tambah Produk Katalog Baru', `
+    <form id="modal-product-form" class="space-y-3.5 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label for="m-prod-sku" class="block font-bold text-kdmp-ink mb-1">Kode SKU <span class="text-red-600">*</span></label><input id="m-prod-sku" required type="text" placeholder="BH-PWD-01" value="${escapeHtml(existing ? existing.sku : 'PWD-' + String(Date.now()).slice(-4))}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono uppercase" /></div>
+        <div><label for="m-prod-cat" class="block font-bold text-kdmp-ink mb-1">Kategori <span class="text-red-600">*</span></label>
+          <select id="m-prod-cat" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            ${cats.map((c) => `<option value="${c.label}" ${existing && (existing.category === c.label || existing.dbCategory === c.db) ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div><label for="m-prod-name" class="block font-bold text-kdmp-ink mb-1">Nama Produk <span class="text-red-600">*</span></label><input id="m-prod-name" required type="text" value="${escapeHtml(existing ? existing.name : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div><label for="m-prod-price" class="block font-bold text-kdmp-ink mb-1">Harga (Rp) <span class="text-red-600">*</span></label><input id="m-prod-price" required type="number" min="0" value="${existing ? existing.price : 25000}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+        <div><label for="m-prod-unit" class="block font-bold text-kdmp-ink mb-1">Satuan <span class="text-red-600">*</span></label><input id="m-prod-unit" required type="text" placeholder="kg / box / paket" value="${escapeHtml(existing ? existing.unitLabel : 'paket')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+        <div><label for="m-prod-stock" class="block font-bold text-kdmp-ink mb-1">Stok</label><input id="m-prod-stock" required type="number" min="0" value="${existing ? existing.stock : 50}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2"><label for="m-prod-img" class="block font-bold text-kdmp-ink mb-1">Foto WebP URL</label><input id="m-prod-img" type="text" value="${escapeHtml(existing ? existing.image : ASSETS.buah)}" placeholder="assets/buah.webp atau https://..." class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+        <div><label for="m-prod-order" class="block font-bold text-kdmp-ink mb-1">Urutan (<code>sort_order</code>)</label><input id="m-prod-order" type="number" value="${existing ? (existing.sortOrder || 0) : state.catalog.length + 1}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+      </div>
+      <div><label for="m-prod-desc" class="block font-bold text-kdmp-ink mb-1">Deskripsi Produk</label><textarea id="m-prod-desc" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300">${escapeHtml(existing ? existing.desc : '')}</textarea></div>
+      <label class="inline-flex items-center gap-2 cursor-pointer">
+        <input id="m-prod-active" type="checkbox" ${!existing || existing.isActive !== false ? 'checked' : ''} class="rounded text-kdmp-primary" />
+        <span class="font-bold text-kdmp-ink">Tampilkan di Website Publik (<code>is_active</code>)</span>
+      </label>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="m-prod-cancel" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-kdmp-ink hover:bg-slate-100">Batal</button>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold">Simpan &amp; Sync Sheets</button>
+      </div>
+    </form>
+  `);
+  document.getElementById('m-prod-cancel').addEventListener('click', closeModal);
+  document.getElementById('modal-product-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const catLabel = document.getElementById('m-prod-cat').value;
+    const dbCat = CATEGORY_TO_DB[catLabel] || 'buah';
+    const item = {
+      id: existing ? existing.id : (crypto.randomUUID ? crypto.randomUUID() : 'sku-' + Date.now()),
+      sku: document.getElementById('m-prod-sku').value.trim().toUpperCase(),
+      unitSlug: unit.slug,
+      name: document.getElementById('m-prod-name').value.trim(),
+      category: catLabel,
+      dbCategory: dbCat,
+      isMangoIG: ['bibit', 'buah', 'olahan'].includes(dbCat),
+      price: Number(document.getElementById('m-prod-price').value) || 0,
+      unitLabel: document.getElementById('m-prod-unit').value.trim() || 'paket',
+      stock: Number(document.getElementById('m-prod-stock').value) || 0,
+      image: document.getElementById('m-prod-img').value.trim() || ASSETS.buah,
+      desc: document.getElementById('m-prod-desc').value.trim(),
+      sortOrder: Number(document.getElementById('m-prod-order').value) || 0,
+      isActive: document.getElementById('m-prod-active').checked,
+      syncSource: 'admin'
+    };
+    if (existing) {
+      const idx = state.catalog.findIndex((c) => String(c.id) === String(existing.id));
+      if (idx >= 0) state.catalog[idx] = item;
+    } else {
+      state.catalog.push(item);
+    }
+    state.catalog.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    persistState();
+    await supabaseApi.saveProduct(unit, item, !existing).catch((err) => showToast('Supabase: ' + err.message, 'error'));
+    closeModal();
+    showToast(existing ? 'Produk diperbarui & disinkronkan!' : 'Produk baru ditambahkan & disinkronkan!', 'success');
+    renderApp(true);
+  });
+}
+
+function openServiceModal(unit, existing, renderApp) {
+  const icons = ['landmark', 'shopping-basket', 'pill', 'stethoscope', 'truck', 'sprout', 'store', 'shield-check', 'briefcase', 'heart-handshake'];
+  openModal(existing ? 'Ubah Layanan KDMP' : 'Tambah Layanan KDMP', `
+    <form id="modal-service-form" class="space-y-3.5 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label for="m-svc-title" class="block font-bold text-kdmp-ink mb-1">Judul Layanan <span class="text-red-600">*</span></label><input id="m-svc-title" required type="text" value="${escapeHtml(existing ? existing.title : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+        <div><label for="m-svc-icon" class="block font-bold text-kdmp-ink mb-1">Ikon (Lucide)</label>
+          <select id="m-svc-icon" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            ${icons.map((ic) => `<option value="${ic}" ${existing && existing.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label for="m-svc-badge" class="block font-bold text-kdmp-ink mb-1">Label Badge</label><input id="m-svc-badge" type="text" placeholder="Contoh: BRI • BNI • Mandiri • BSI" value="${escapeHtml(existing ? existing.badge : 'Layanan Resmi')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+        <div><label for="m-svc-order" class="block font-bold text-kdmp-ink mb-1">Urutan (<code>sort_order</code>)</label><input id="m-svc-order" type="number" value="${existing ? (existing.sortOrder || 0) : state.services.length + 1}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+      </div>
+      <div><label for="m-svc-desc" class="block font-bold text-kdmp-ink mb-1">Deskripsi Layanan <span class="text-red-600">*</span></label><textarea id="m-svc-desc" required rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300">${escapeHtml(existing ? existing.short : '')}</textarea></div>
+      <div><label for="m-svc-req" class="block font-bold text-kdmp-ink mb-1">Persyaratan</label><textarea id="m-svc-req" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300">${escapeHtml(existing ? existing.requirements : '')}</textarea></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label for="m-svc-hours" class="block font-bold text-kdmp-ink mb-1">Jam Operasional</label><input id="m-svc-hours" type="text" value="${escapeHtml(existing ? existing.hours : 'Senin–Sabtu, 08.00–16.00 WIB')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+        <div><label for="m-svc-wa" class="block font-bold text-kdmp-ink mb-1">Kontak WhatsApp (628...)</label><input id="m-svc-wa" type="text" value="${escapeHtml(existing ? (existing.contactWa || '6280000000001') : '6280000000001')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+      </div>
+      <label class="inline-flex items-center gap-2 cursor-pointer">
+        <input id="m-svc-active" type="checkbox" ${!existing || existing.isActive !== false ? 'checked' : ''} class="rounded text-kdmp-primary" />
+        <span class="font-bold text-kdmp-ink">Tampilkan di Website Publik (<code>is_active</code>)</span>
+      </label>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="m-svc-cancel" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-kdmp-ink hover:bg-slate-100">Batal</button>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold">Simpan &amp; Sync Sheets</button>
+      </div>
+    </form>
+  `);
+  document.getElementById('m-svc-cancel').addEventListener('click', closeModal);
+  document.getElementById('modal-service-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = document.getElementById('m-svc-title').value.trim();
+    const svc = {
+      id: existing ? existing.id : (crypto.randomUUID ? crypto.randomUUID() : 'svc-' + Date.now()),
+      slug: existing ? existing.slug : title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      title,
+      icon: document.getElementById('m-svc-icon').value,
+      badge: document.getElementById('m-svc-badge').value.trim() || 'Layanan Resmi',
+      short: document.getElementById('m-svc-desc').value.trim(),
+      requirements: document.getElementById('m-svc-req').value.trim() || 'Terbuka bagi anggota dan warga Desa Pawidean.',
+      hours: document.getElementById('m-svc-hours').value.trim() || 'Senin–Sabtu, 08.00–16.00 WIB',
+      contactWa: document.getElementById('m-svc-wa').value.trim() || '6280000000001',
+      waText: `Halo Pengurus KDMP Desa Pawidean, mohon informasi layanan ${title}.`,
+      sortOrder: Number(document.getElementById('m-svc-order').value) || 0,
+      isActive: document.getElementById('m-svc-active').checked,
+      syncSource: 'admin'
+    };
+    if (existing) {
+      const idx = state.services.findIndex((s) => String(s.id) === String(existing.id));
+      if (idx >= 0) state.services[idx] = svc;
+    } else {
+      state.services.push(svc);
+    }
+    state.services.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    persistState();
+    await supabaseApi.saveService(unit, svc, !existing).catch((err) => showToast('Supabase: ' + err.message, 'error'));
+    closeModal();
+    showToast(existing ? 'Layanan diperbarui & disinkronkan!' : 'Layanan baru ditambahkan & disinkronkan!', 'success');
+    renderApp(true);
+  });
+}
+
+function openPartnershipModal(unit, existing, renderApp) {
+  const cats = ['B2B', 'Ekspor', 'Pemasok', 'Komunitas'];
+  openModal(existing ? 'Ubah Data Mitra' : 'Tambah Mitra / Kemitraan Baru', `
+    <form id="modal-partner-form" class="space-y-3.5 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label for="m-prt-name" class="block font-bold text-kdmp-ink mb-1">Nama Mitra / Lembaga <span class="text-red-600">*</span></label><input id="m-prt-name" required type="text" value="${escapeHtml(existing ? existing.name : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+        <div><label for="m-prt-cat" class="block font-bold text-kdmp-ink mb-1">Kategori Kemitraan</label>
+          <select id="m-prt-cat" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            ${cats.map((c) => `<option value="${c}" ${existing && existing.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2"><label for="m-prt-logo" class="block font-bold text-kdmp-ink mb-1">Logo URL (WebP / PNG)</label><input id="m-prt-logo" type="text" value="${escapeHtml(existing ? existing.logoUrl : ASSETS.logo)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+        <div><label for="m-prt-order" class="block font-bold text-kdmp-ink mb-1">Urutan (<code>sort_order</code>)</label><input id="m-prt-order" type="number" value="${existing ? (existing.sortOrder || 0) : state.partnerships.length + 1}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+      </div>
+      <div><label for="m-prt-url" class="block font-bold text-kdmp-ink mb-1">Tautan Website (opsional)</label><input id="m-prt-url" type="url" placeholder="https://..." value="${escapeHtml(existing ? (existing.websiteUrl || '') : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+      <div><label for="m-prt-desc" class="block font-bold text-kdmp-ink mb-1">Deskripsi Singkat <span class="text-red-600">*</span></label><textarea id="m-prt-desc" required rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300">${escapeHtml(existing ? existing.description : '')}</textarea></div>
+      <label class="inline-flex items-center gap-2 cursor-pointer">
+        <input id="m-prt-active" type="checkbox" ${!existing || existing.isActive !== false ? 'checked' : ''} class="rounded text-kdmp-primary" />
+        <span class="font-bold text-kdmp-ink">Tampilkan di Website Publik (<code>is_active</code>)</span>
+      </label>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="m-prt-cancel" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-kdmp-ink hover:bg-slate-100">Batal</button>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold">Simpan &amp; Sync Sheets</button>
+      </div>
+    </form>
+  `);
+  document.getElementById('m-prt-cancel').addEventListener('click', closeModal);
+  document.getElementById('modal-partner-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const partner = {
+      id: existing ? existing.id : (crypto.randomUUID ? crypto.randomUUID() : 'prt-' + Date.now()),
+      unitSlug: unit.slug,
+      name: document.getElementById('m-prt-name').value.trim(),
+      category: document.getElementById('m-prt-cat').value,
+      logoUrl: document.getElementById('m-prt-logo').value.trim() || ASSETS.logo,
+      websiteUrl: document.getElementById('m-prt-url').value.trim(),
+      description: document.getElementById('m-prt-desc').value.trim(),
+      sortOrder: Number(document.getElementById('m-prt-order').value) || 0,
+      isActive: document.getElementById('m-prt-active').checked,
+      syncSource: 'admin'
+    };
+    if (existing) {
+      const idx = state.partnerships.findIndex((p) => String(p.id) === String(existing.id));
+      if (idx >= 0) state.partnerships[idx] = partner;
+    } else {
+      state.partnerships.push(partner);
+    }
+    state.partnerships.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    persistState();
+    await supabaseApi.savePartnership(unit, partner, !existing).catch((err) => showToast('Supabase: ' + err.message, 'error'));
+    closeModal();
+    showToast(existing ? 'Data mitra diperbarui & disinkronkan!' : 'Mitra baru ditambahkan & disinkronkan!', 'success');
+    renderApp(true);
+  });
+}
 
 export function openDocModal(unitSlug, docTypeId, idx, renderApp) {
   if (!state.session) {
@@ -588,16 +841,18 @@ export function renderAdmin(navigate) {
   const scopedQr = isSuper ? state.qrBatches : state.qrBatches.filter((q) => q.unitSlug === state.session.unitSlug);
 
   const tabs = [
+    { id: 'catalog', label: `Katalog Produk (${scopedCatalog.length})` },
+    { id: 'services', label: `Layanan KDMP (${state.services.length})` },
+    { id: 'partnerships', label: `Kemitraan (${state.partnerships.length})` },
     { id: 'anggota', label: `Anggota (${(targetUnit.members || []).length})` },
     { id: 'dokumen', label: 'Dokumen (4)' },
-    { id: 'bank', label: `Rekening Bank (${(targetUnit.bankAccounts || []).length})` },
+    { id: 'bank', label: `Rekening (${(targetUnit.bankAccounts || []).length})` },
     { id: 'legal', label: 'Profil & Legalitas' },
-    { id: 'catalog', label: `Produk (${scopedCatalog.length})` },
     { id: 'orders', label: `Pesanan (${scopedOrders.length})` },
-    { id: 'qr', label: `Traceability (${scopedQr.length})` },
-    ...(isSuper ? [{ id: 'inbox', label: `Inquiries (${state.inbox.length})` }, { id: 'sync', label: 'Supabase & Sync' }] : [])
+    { id: 'qr', label: `QR Batch (${scopedQr.length})` },
+    ...(isSuper ? [{ id: 'inbox', label: `Inquiries (${state.inbox.length})` }, { id: 'sync', label: 'Sync 2-Arah & Logs' }] : [{ id: 'sync', label: 'Sync 2-Arah & Logs' }])
   ];
-  if (!tabs.some((tb) => tb.id === state.adminTab)) state.adminTab = 'anggota';
+  if (!tabs.some((tb) => tb.id === state.adminTab)) state.adminTab = 'catalog';
 
   let panelHtml = '';
   if (state.adminTab === 'anggota') {
@@ -688,19 +943,178 @@ export function renderAdmin(navigate) {
       </div>
     `;
   } else if (state.adminTab === 'catalog') {
+    const orderedCatalog = scopedCatalog.slice().sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
     panelHtml = `
-      <div class="space-y-5">
-        <form id="admin-add-sku" class="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <input id="sku-name" required placeholder="Nama Produk Baru" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white lg:col-span-2" />
-          <select id="sku-cat" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white"><option>Bibit &amp; Usaha Tani</option><option>Buah &amp; Hasil Panen</option><option>Produk UMKM Lokal</option><option>Sembako Murah</option><option>Pupuk &amp; Saprotan</option></select>
-          <input id="sku-price" required type="number" min="1000" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
-          <button type="submit" class="px-3 py-2 rounded-lg bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">+ Tambah SKU</button>
-        </form>
-        <div class="overflow-x-auto">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-kdmp-ink">CMS Katalog Produk (<code>products</code> ↔ Tab <code>catalog_items</code>)</h2>
+            <p class="text-xs text-kdmp-muted">Perubahan langsung tampil di halaman publik, direplikasi ke Supabase, dan di-push asinkron ke Google Sheets.</p>
+          </div>
+          <button type="button" id="btn-cms-add-product" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
+            <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Produk
+          </button>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-left text-xs border-collapse">
-            <thead><tr class="border-b border-slate-200 text-kdmp-muted"><th class="py-2.5 pr-3">SKU</th><th class="py-2.5 pr-3">Produk</th><th class="py-2.5 pr-3">Kategori</th><th class="py-2.5 pr-3 text-right">Harga</th><th class="py-2.5 text-right">Aksi</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">
-              ${scopedCatalog.map((item) => `<tr><td class="py-2.5 pr-3 font-mono font-bold">${escapeHtml(item.sku)}</td><td class="py-2.5 pr-3 font-semibold text-kdmp-ink">${escapeHtml(item.name)}</td><td class="py-2.5 pr-3">${escapeHtml(item.category)}</td><td class="py-2.5 pr-3 text-right font-bold">${formatRp(item.price)}</td><td class="py-2.5 text-right"><button type="button" data-del-sku="${item.id}" class="text-red-700 hover:underline font-bold">Hapus</button></td></tr>`).join('')}
+            <thead class="bg-[#991B1B] text-white">
+              <tr>
+                <th class="py-2.5 px-3">Urutan</th>
+                <th class="py-2.5 px-3">Produk &amp; SKU</th>
+                <th class="py-2.5 px-3">Kategori</th>
+                <th class="py-2.5 px-3 text-right">Harga / Satuan</th>
+                <th class="py-2.5 px-3 text-center">Stok</th>
+                <th class="py-2.5 px-3 text-center">Tampil</th>
+                <th class="py-2.5 px-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              ${orderedCatalog.map((item, idx) => `
+                <tr class="${item.isActive === false ? 'bg-slate-50 opacity-70' : 'hover:bg-slate-50'}">
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <span class="font-mono font-bold text-slate-600 w-5">${item.sortOrder || idx + 1}</span>
+                      <button type="button" data-move-prod="${escapeHtml(item.id)}:-1" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Naik">↑</button>
+                      <button type="button" data-move-prod="${escapeHtml(item.id)}:1" ${idx === orderedCatalog.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Turun">↓</button>
+                    </div>
+                  </td>
+                  <td class="py-2.5 px-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="${escapeHtml(item.image || ASSETS.buah)}" alt="${escapeHtml(item.name)}" width="40" height="30" loading="lazy" decoding="async" class="w-10 h-8 rounded object-cover border border-slate-200 shrink-0" />
+                      <div>
+                        <div class="font-bold text-kdmp-ink">${escapeHtml(item.name)}</div>
+                        <div class="font-mono text-[10.5px] text-kdmp-muted">${escapeHtml(item.sku)} • src: ${escapeHtml(item.syncSource || 'admin')}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-2.5 px-3">${escapeHtml(item.category)}</td>
+                  <td class="py-2.5 px-3 text-right font-bold whitespace-nowrap">${formatRp(item.price)} <span class="font-normal text-kdmp-muted">/ ${escapeHtml(item.unitLabel)}</span></td>
+                  <td class="py-2.5 px-3 text-center font-mono font-bold">${item.stock}</td>
+                  <td class="py-2.5 px-3 text-center">
+                    <button type="button" data-toggle-prod="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-full text-[10.5px] font-bold border ${item.isActive !== false ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-300'}">${item.isActive !== false ? 'Aktif' : 'Disembunyikan'}</button>
+                  </td>
+                  <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-2">
+                    <button type="button" data-edit-prod="${escapeHtml(item.id)}" class="text-kdmp-primary hover:underline font-bold">Edit</button>
+                    <button type="button" data-del-sku="${escapeHtml(item.id)}" class="text-rose-700 hover:underline font-bold">Hapus</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } else if (state.adminTab === 'services') {
+    const orderedSvc = state.services.slice().sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    panelHtml = `
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-kdmp-ink">CMS Layanan KDMP (<code>unit_services</code> ↔ Tab <code>services</code>)</h2>
+            <p class="text-xs text-kdmp-muted">Kelola judul, ikon, deskripsi, persyaratan, jam operasional, kontak WA, urutan tampil, dan status aktif.</p>
+          </div>
+          <button type="button" id="btn-cms-add-service" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
+            <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Layanan
+          </button>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-[#991B1B] text-white">
+              <tr>
+                <th class="py-2.5 px-3">Urutan</th>
+                <th class="py-2.5 px-3">Layanan &amp; Ikon</th>
+                <th class="py-2.5 px-3">Jam Operasional &amp; WA</th>
+                <th class="py-2.5 px-3 text-center">Tampil</th>
+                <th class="py-2.5 px-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              ${orderedSvc.map((svc, idx) => `
+                <tr class="${svc.isActive === false ? 'bg-slate-50 opacity-70' : 'hover:bg-slate-50'}">
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <span class="font-mono font-bold text-slate-600 w-5">${svc.sortOrder || idx + 1}</span>
+                      <button type="button" data-move-svc="${escapeHtml(svc.id)}:-1" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Naik">↑</button>
+                      <button type="button" data-move-svc="${escapeHtml(svc.id)}:1" ${idx === orderedSvc.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Turun">↓</button>
+                    </div>
+                  </td>
+                  <td class="py-2.5 px-3">
+                    <div class="font-extrabold text-kdmp-ink">${escapeHtml(svc.title)} <span class="ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-mono">${escapeHtml(svc.icon || 'grid-2x2')}</span></div>
+                    <div class="text-kdmp-muted line-clamp-1 max-w-md mt-0.5">${escapeHtml(svc.short)}</div>
+                  </td>
+                  <td class="py-2.5 px-3">
+                    <div class="font-semibold text-kdmp-ink">${escapeHtml(svc.hours || '-')}</div>
+                    <div class="font-mono text-[10.5px] text-kdmp-muted">WA: ${escapeHtml(svc.contactWa || '-')}</div>
+                  </td>
+                  <td class="py-2.5 px-3 text-center">
+                    <button type="button" data-toggle-svc="${escapeHtml(svc.id)}" class="px-2.5 py-1 rounded-full text-[10.5px] font-bold border ${svc.isActive !== false ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-300'}">${svc.isActive !== false ? 'Aktif' : 'Disembunyikan'}</button>
+                  </td>
+                  <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-2">
+                    <button type="button" data-edit-svc="${escapeHtml(svc.id)}" class="text-kdmp-primary hover:underline font-bold">Edit</button>
+                    <button type="button" data-del-svc="${escapeHtml(svc.id)}" class="text-rose-700 hover:underline font-bold">Hapus</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } else if (state.adminTab === 'partnerships') {
+    const orderedPrt = state.partnerships.slice().sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    panelHtml = `
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold text-kdmp-ink">CMS Daftar Kemitraan (<code>partnerships</code> ↔ Tab <code>partnerships</code>)</h2>
+            <p class="text-xs text-kdmp-muted">Kelola mitra B2B, Ekspor, Pemasok, dan Komunitas — langsung tampil di Beranda &amp; halaman B2B.</p>
+          </div>
+          <button type="button" id="btn-cms-add-partner" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
+            <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Mitra
+          </button>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-[#991B1B] text-white">
+              <tr>
+                <th class="py-2.5 px-3">Urutan</th>
+                <th class="py-2.5 px-3">Mitra / Lembaga</th>
+                <th class="py-2.5 px-3">Kategori</th>
+                <th class="py-2.5 px-3">Website</th>
+                <th class="py-2.5 px-3 text-center">Tampil</th>
+                <th class="py-2.5 px-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              ${orderedPrt.map((p, idx) => `
+                <tr class="${p.isActive === false ? 'bg-slate-50 opacity-70' : 'hover:bg-slate-50'}">
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <span class="font-mono font-bold text-slate-600 w-5">${p.sortOrder || idx + 1}</span>
+                      <button type="button" data-move-prt="${escapeHtml(p.id)}:-1" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Naik">↑</button>
+                      <button type="button" data-move-prt="${escapeHtml(p.id)}:1" ${idx === orderedPrt.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded border border-slate-200 hover:bg-slate-100 disabled:opacity-30" title="Turun">↓</button>
+                    </div>
+                  </td>
+                  <td class="py-2.5 px-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="36" height="36" loading="lazy" decoding="async" class="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0" />
+                      <div>
+                        <div class="font-extrabold text-kdmp-ink">${escapeHtml(p.name)}</div>
+                        <div class="text-kdmp-muted line-clamp-1 max-w-md">${escapeHtml(p.description)}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-red-50 text-kdmp-primary font-bold text-[10.5px]">${escapeHtml(p.category)}</span></td>
+                  <td class="py-2.5 px-3">${p.websiteUrl ? `<a href="${escapeHtml(p.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="text-kdmp-primary hover:underline truncate max-w-[160px] inline-block">${escapeHtml(p.websiteUrl)}</a>` : '<span class="text-slate-400">-</span>'}</td>
+                  <td class="py-2.5 px-3 text-center">
+                    <button type="button" data-toggle-prt="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded-full text-[10.5px] font-bold border ${p.isActive !== false ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-300'}">${p.isActive !== false ? 'Aktif' : 'Disembunyikan'}</button>
+                  </td>
+                  <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-2">
+                    <button type="button" data-edit-prt="${escapeHtml(p.id)}" class="text-kdmp-primary hover:underline font-bold">Edit</button>
+                    <button type="button" data-del-prt="${escapeHtml(p.id)}" class="text-rose-700 hover:underline font-bold">Hapus</button>
+                  </td>
+                </tr>
+              `).join('')}
             </tbody>
           </table>
         </div>
@@ -746,19 +1160,53 @@ export function renderAdmin(navigate) {
         <form id="admin-supabase-form" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-extrabold text-kdmp-ink">Koneksi Database Supabase (<code>kdmp_pawidean_schema.sql</code>)</h2>
-              <p class="text-xs text-kdmp-muted">Menghubungkan 13 tabel inti (<code>units</code>, <code>unit_documents</code>, <code>unit_bank_accounts</code>, <code>unit_officers</code>, <code>unit_services</code>, <code>members</code>, <code>products</code>, <code>orders</code>, <code>order_items</code>, <code>payments</code>, <code>traceability_batches</code>, <code>inquiries</code>, <code>posts</code>).</p>
+              <h2 class="text-sm font-extrabold text-kdmp-ink">Koneksi Supabase Realtime &amp; Sinkronisasi 2-Arah Google Sheets</h2>
+              <p class="text-xs text-kdmp-muted">Primary DB: PostgreSQL Supabase • Mirror 2-arah: <code>catalog_items</code>, <code>services</code>, <code>partnerships</code>, <code>members</code>, <code>orders</code>, <code>sync_logs</code> via <code>/api/sync/sheets-webhook</code> &amp; <code>/api/sync/push</code>.</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${state.supabaseConnected ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${state.supabaseConnected ? 'Terhubung Live' : 'Belum Terhubung'}</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${state.supabaseConnected ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${state.supabaseConnected ? 'Supabase Live Terhubung' : 'Mode Preview Lokal'}</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div><label for="sb-cfg-url" class="block text-xs font-bold text-kdmp-ink mb-1">Supabase Project URL</label><input id="sb-cfg-url" type="url" placeholder="https://xxxx.supabase.co" value="${escapeHtml(state.supabaseConfig.url || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
             <div><label for="sb-cfg-key" class="block text-xs font-bold text-kdmp-ink mb-1">Supabase Anon Key</label><input id="sb-cfg-key" type="password" placeholder="eyJhbGciOi..." value="${escapeHtml(state.supabaseConfig.anonKey || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="submit" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold">Simpan &amp; Sinkronkan Supabase</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold">Simpan &amp; Aktifkan Realtime</button>
+            <button type="button" id="btn-push-all-sheets" class="px-4 py-2 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i> Push Katalog, Layanan &amp; Kemitraan ke Sheets
+            </button>
           </div>
         </form>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-kdmp-ink">Riwayat Sinkronisasi (<code>sync_logs</code>)</h3>
+            <span class="text-[11px] text-kdmp-muted">Anti Infinite-Loop: <code>sync_source</code> &amp; <code>updated_at</code></span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-800 text-white">
+                <tr><th class="py-2.5 px-3">Waktu</th><th class="py-2.5 px-3">Arah</th><th class="py-2.5 px-3">Tab Sheet</th><th class="py-2.5 px-3">Aksi</th><th class="py-2.5 px-3">Status</th><th class="py-2.5 px-3">Catatan</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                ${(state.syncLogs || []).slice(0, 25).map((l) => {
+                  const badgeCls = l.status === 'success' ? 'bg-emerald-100 text-emerald-800'
+                    : l.status === 'failed' ? 'bg-rose-100 text-rose-800'
+                    : 'bg-amber-100 text-amber-900';
+                  return `
+                    <tr>
+                      <td class="py-2 px-3 font-mono whitespace-nowrap text-[11px]">${escapeHtml(l.time || '-')}</td>
+                      <td class="py-2 px-3 font-mono text-[11px]">${escapeHtml(l.direction || '-')}</td>
+                      <td class="py-2 px-3 font-bold">${escapeHtml(l.table || '-')}</td>
+                      <td class="py-2 px-3 font-mono">${escapeHtml(l.action || 'upsert')}</td>
+                      <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold ${badgeCls}">${escapeHtml(l.status || 'info')}</span></td>
+                      <td class="py-2 px-3 text-kdmp-muted">${escapeHtml(l.note || '-')}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -767,8 +1215,14 @@ export function renderAdmin(navigate) {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 fade-in">
       <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-kdmp-primary text-[11px] font-extrabold uppercase">${escapeHtml(state.session.role)}</span>
-          <h1 class="text-2xl font-extrabold text-kdmp-ink mt-1">Dashboard Admin — ${escapeHtml(state.session.label)}</h1>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-kdmp-primary text-[11px] font-extrabold uppercase">${escapeHtml(state.session.role)}</span>
+            <span id="realtime-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${state.realtimeStatus === 'connected' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+              <span class="w-2 h-2 rounded-full ${state.realtimeStatus === 'connected' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}"></span>
+              ${state.realtimeStatus === 'connected' ? 'Realtime Aktif (2-Arah)' : 'Realtime Standby'}
+            </span>
+          </div>
+          <h1 class="text-2xl font-extrabold text-kdmp-ink mt-1">Dashboard Admin CMS — ${escapeHtml(state.session.label)}</h1>
         </div>
         <button type="button" id="btn-logout" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100">Keluar</button>
       </div>
@@ -820,10 +1274,16 @@ export function bindAdminAndMemberEvents(renderApp, navigate) {
   });
 
   document.getElementById('btn-logout')?.addEventListener('click', () => {
+    stopAdminRealtime();
     state.session = null;
     persistState();
     navigate('/login');
   });
+
+  // Aktifkan Supabase Realtime di Dashboard Admin jika terhubung
+  if (state.session && state.route === '/admin' && supabaseApi.isConfigured()) {
+    ensureAdminRealtime(renderApp);
+  }
 
   document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
     btn.addEventListener('click', () => { state.adminTab = btn.dataset.adminTab; renderApp(true); });
@@ -913,32 +1373,193 @@ export function bindAdminAndMemberEvents(renderApp, navigate) {
     renderApp(true);
   });
 
-  document.getElementById('admin-add-sku')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const cat = document.getElementById('sku-cat').value;
-    const imgMap = { 'Bibit & Usaha Tani': ASSETS.bibit, 'Buah & Hasil Panen': ASSETS.buah, 'Produk UMKM Lokal': ASSETS.olahan, 'Sembako Murah': ASSETS.sembako, 'Pupuk & Saprotan': ASSETS.sembako };
-    state.catalog.unshift({
-      id: 'sku-' + Date.now(), sku: 'PWD-' + String(Date.now()).slice(-4), unitSlug: 'pawidean',
-      name: document.getElementById('sku-name').value.trim(), category: cat,
-      isMangoIG: cat === 'Bibit & Usaha Tani' || cat === 'Buah & Hasil Panen',
-      price: Number(document.getElementById('sku-price').value) || 25000, unitLabel: 'unit', stock: 50,
-      image: imgMap[cat] || ASSETS.buah, desc: `Produk ditambahkan oleh ${state.session.label}.`
-    });
-    persistState();
-    showToast('SKU baru ditambahkan!', 'success');
-    renderApp(true);
-  });
-  document.querySelectorAll('[data-del-sku]').forEach((btn) => {
+  // CMS Katalog Produk (CRUD + sort_order + is_active + push Sheets)
+  document.getElementById('btn-cms-add-product')?.addEventListener('click', () => openProductModal(activeUnit, null, renderApp));
+  document.querySelectorAll('[data-edit-prod]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.catalog = state.catalog.filter((c) => c.id !== btn.dataset.delSku);
+      const found = state.catalog.find((c) => String(c.id) === String(btn.dataset.editProd));
+      if (found) openProductModal(activeUnit, found, renderApp);
+    });
+  });
+  document.querySelectorAll('[data-toggle-prod]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const found = state.catalog.find((c) => String(c.id) === String(btn.dataset.toggleProd));
+      if (!found) return;
+      found.isActive = found.isActive === false;
       persistState();
+      await supabaseApi.saveProduct(activeUnit, found, false).catch(() => {});
+      showToast(`${found.name}: ${found.isActive ? 'Ditampilkan' : 'Disembunyikan'}`, 'info');
       renderApp(true);
     });
   });
+  document.querySelectorAll('[data-move-prod]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const [id, dirStr] = btn.dataset.moveProd.split(':');
+      const dir = parseInt(dirStr, 10);
+      const list = state.catalog.slice().sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+      const idx = list.findIndex((c) => String(c.id) === String(id));
+      const targetIdx = idx + dir;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= list.length) return;
+      [list[idx], list[targetIdx]] = [list[targetIdx], list[idx]];
+      list.forEach((item, i) => { item.sortOrder = i + 1; });
+      state.catalog = list;
+      persistState();
+      await Promise.all([
+        supabaseApi.saveProduct(activeUnit, list[idx], false).catch(() => {}),
+        supabaseApi.saveProduct(activeUnit, list[targetIdx], false).catch(() => {})
+      ]);
+      renderApp(true);
+    });
+  });
+  document.querySelectorAll('[data-del-sku]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const found = state.catalog.find((c) => String(c.id) === String(btn.dataset.delSku));
+      if (!found) return;
+      openConfirmDeleteModal('Hapus Produk?', `Hapus "${found.name}" dari katalog & sinkronkan ke Sheets?`, async () => {
+        state.catalog = state.catalog.filter((c) => String(c.id) !== String(found.id));
+        persistState();
+        await supabaseApi.deleteProduct(found).catch(() => {});
+        showToast('Produk dihapus & disinkronkan.', 'info');
+        renderApp(true);
+      });
+    });
+  });
+
+  // CMS Layanan KDMP (CRUD + sort_order + is_active + push Sheets)
+  document.getElementById('btn-cms-add-service')?.addEventListener('click', () => openServiceModal(activeUnit, null, renderApp));
+  document.querySelectorAll('[data-edit-svc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const found = state.services.find((s) => String(s.id) === String(btn.dataset.editSvc));
+      if (found) openServiceModal(activeUnit, found, renderApp);
+    });
+  });
+  document.querySelectorAll('[data-toggle-svc]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const found = state.services.find((s) => String(s.id) === String(btn.dataset.toggleSvc));
+      if (!found) return;
+      found.isActive = found.isActive === false;
+      persistState();
+      await supabaseApi.saveService(activeUnit, found, false).catch(() => {});
+      showToast(`${found.title}: ${found.isActive ? 'Ditampilkan' : 'Disembunyikan'}`, 'info');
+      renderApp(true);
+    });
+  });
+  document.querySelectorAll('[data-move-svc]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const [id, dirStr] = btn.dataset.moveSvc.split(':');
+      const dir = parseInt(dirStr, 10);
+      const list = state.services.slice().sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+      const idx = list.findIndex((s) => String(s.id) === String(id));
+      const targetIdx = idx + dir;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= list.length) return;
+      [list[idx], list[targetIdx]] = [list[targetIdx], list[idx]];
+      list.forEach((item, i) => { item.sortOrder = i + 1; });
+      state.services = list;
+      persistState();
+      await Promise.all([
+        supabaseApi.saveService(activeUnit, list[idx], false).catch(() => {}),
+        supabaseApi.saveService(activeUnit, list[targetIdx], false).catch(() => {})
+      ]);
+      renderApp(true);
+    });
+  });
+  document.querySelectorAll('[data-del-svc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const found = state.services.find((s) => String(s.id) === String(btn.dataset.delSvc));
+      if (!found) return;
+      openConfirmDeleteModal('Hapus Layanan?', `Hapus layanan "${found.title}"?`, async () => {
+        state.services = state.services.filter((s) => String(s.id) !== String(found.id));
+        persistState();
+        await supabaseApi.deleteService(found).catch(() => {});
+        showToast('Layanan dihapus & disinkronkan.', 'info');
+        renderApp(true);
+      });
+    });
+  });
+
+  // CMS Daftar Kemitraan (CRUD + sort_order + is_active + push Sheets)
+  document.getElementById('btn-cms-add-partner')?.addEventListener('click', () => openPartnershipModal(activeUnit, null, renderApp));
+  document.querySelectorAll('[data-edit-prt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const found = state.partnerships.find((p) => String(p.id) === String(btn.dataset.editPrt));
+      if (found) openPartnershipModal(activeUnit, found, renderApp);
+    });
+  });
+  document.querySelectorAll('[data-toggle-prt]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const found = state.partnerships.find((p) => String(p.id) === String(btn.dataset.togglePrt));
+      if (!found) return;
+      found.isActive = found.isActive === false;
+      persistState();
+      await supabaseApi.savePartnership(activeUnit, found, false).catch(() => {});
+      showToast(`${found.name}: ${found.isActive ? 'Ditampilkan' : 'Disembunyikan'}`, 'info');
+      renderApp(true);
+    });
+  });
+  document.querySelectorAll('[data-move-prt]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const [id, dirStr] = btn.dataset.movePrt.split(':');
+      const dir = parseInt(dirStr, 10);
+      const list = state.partnerships.slice().sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+      const idx = list.findIndex((p) => String(p.id) === String(id));
+      const targetIdx = idx + dir;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= list.length) return;
+      [list[idx], list[targetIdx]] = [list[targetIdx], list[idx]];
+      list.forEach((item, i) => { item.sortOrder = i + 1; });
+      state.partnerships = list;
+      persistState();
+      await Promise.all([
+        supabaseApi.savePartnership(activeUnit, list[idx], false).catch(() => {}),
+        supabaseApi.savePartnership(activeUnit, list[targetIdx], false).catch(() => {})
+      ]);
+      renderApp(true);
+    });
+  });
+  document.querySelectorAll('[data-del-prt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const found = state.partnerships.find((p) => String(p.id) === String(btn.dataset.delPrt));
+      if (!found) return;
+      openConfirmDeleteModal('Hapus Kemitraan?', `Hapus mitra "${found.name}" dari daftar kemitraan?`, async () => {
+        state.partnerships = state.partnerships.filter((p) => String(p.id) !== String(found.id));
+        persistState();
+        await supabaseApi.deletePartnership(found).catch(() => {});
+        showToast('Mitra dihapus & disinkronkan.', 'info');
+        renderApp(true);
+      });
+    });
+  });
+
+  document.getElementById('btn-push-all-sheets')?.addEventListener('click', async () => {
+    showToast('Mengirim sinkronisasi Katalog, Layanan & Kemitraan ke Google Sheets...', 'info');
+    state.catalog.forEach((c) => supabaseApi.pushToGoogleSheetsAsync('catalog_items', 'upsert', {
+      id: c.id, sku: c.sku, name: c.name, category: c.dbCategory || CATEGORY_TO_DB[c.category] || 'buah',
+      price: c.price, unit_label: c.unitLabel, stock_qty: c.stock, image_url: c.image,
+      sort_order: c.sortOrder || 0, is_active: c.isActive !== false
+    }));
+    state.services.forEach((s) => supabaseApi.pushToGoogleSheetsAsync('services', 'upsert', {
+      id: s.id, slug: s.slug, title: s.title, icon: s.icon, badge: s.badge, description: s.short,
+      requirements: s.requirements, service_hours: s.hours, contact_wa: s.contactWa,
+      sort_order: s.sortOrder || 0, is_active: s.isActive !== false
+    }));
+    state.partnerships.forEach((p) => supabaseApi.pushToGoogleSheetsAsync('partnerships', 'upsert', {
+      id: p.id, name: p.name, category: p.category, logo_url: p.logoUrl, description: p.description,
+      website_url: p.websiteUrl, sort_order: p.sortOrder || 0, is_active: p.isActive !== false
+    }));
+    setTimeout(() => renderApp(true), 600);
+  });
+
   document.querySelectorAll('[data-order-status]').forEach((sel) => {
     sel.addEventListener('change', () => {
       const ord = state.orders.find((o) => o.orderCode === sel.dataset.orderStatus);
-      if (ord) { ord.status = sel.value; persistState(); showToast(`Status ${ord.orderCode} diperbarui`, 'success'); }
+      if (ord) {
+        ord.status = sel.value;
+        persistState();
+        supabaseApi.pushToGoogleSheetsAsync('orders', 'update', {
+          id: ord.id || ord.orderCode, order_code: ord.orderCode, customer_name: ord.customerName,
+          total_amount: ord.total, order_status: ord.status
+        });
+        showToast(`Status ${ord.orderCode} diperbarui`, 'success');
+      }
     });
   });
   document.getElementById('admin-add-qr')?.addEventListener('submit', (e) => {
@@ -961,8 +1582,10 @@ export function bindAdminAndMemberEvents(renderApp, navigate) {
     state.supabaseConfig.anonKey = document.getElementById('sb-cfg-key').value.trim();
     safeSave('kdmp_sb_url', state.supabaseConfig.url);
     safeSave('kdmp_sb_key', state.supabaseConfig.anonKey);
+    stopAdminRealtime();
     const ok = await supabaseApi.syncUnitFromSupabase('pawidean');
-    showToast(ok ? 'Terhubung & 13 tabel Supabase tersinkronisasi!' : 'Konfigurasi disimpan, koneksi Supabase belum merespons.', ok ? 'success' : 'error');
+    if (ok) ensureAdminRealtime(renderApp);
+    showToast(ok ? 'Terhubung & Supabase Realtime aktif!' : 'Konfigurasi disimpan, koneksi Supabase belum merespons.', ok ? 'success' : 'error');
     renderApp(true);
   });
 }

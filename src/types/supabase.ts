@@ -29,6 +29,12 @@ export type InquiryTopic =
   | 'pendaftaran_anggota';
 export type InquiryStatus = 'new' | 'in_progress' | 'quoted' | 'closed';
 export type PostType = 'article' | 'gallery' | 'testimonial' | 'program_page';
+export type PartnershipCategory = 'B2B' | 'Ekspor' | 'Pemasok' | 'Komunitas';
+export type SyncSource = 'admin' | 'sheets';
+export type SyncSheetName = 'catalog_items' | 'services' | 'partnerships' | 'members' | 'orders' | 'sync_logs';
+export type SyncDirection = 'admin_to_sheets' | 'sheets_to_admin' | 'scheduled_pull' | 'manual_bulk';
+export type SyncAction = 'create' | 'update' | 'upsert' | 'delete' | 'soft_delete' | 'pull' | 'bulk_push';
+export type SyncStatus = 'pending' | 'success' | 'failed' | 'skipped_echo' | 'skipped_stale';
 
 export interface UnitRow {
   id: string;
@@ -125,13 +131,48 @@ export interface UnitServiceRow {
   unit_id: string;
   slug: string;
   title: string;
+  icon: string;
+  badge: string | null;
   description: string;
+  requirements: string | null;
   service_hours: string | null;
   contact_wa: string | null;
   sort_order: number;
   is_active: boolean;
+  sync_source: SyncSource;
   created_at: string;
   updated_at: string;
+}
+
+export interface PartnershipRow {
+  id: string;
+  unit_id: string;
+  name: string;
+  category: PartnershipCategory;
+  logo_url: string | null;
+  description: string | null;
+  website_url: string | null;
+  sort_order: number;
+  is_active: boolean;
+  sync_source: SyncSource;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SyncLogRow {
+  id: string;
+  unit_id: string | null;
+  direction: SyncDirection;
+  sheet_name: SyncSheetName | string;
+  record_id: string | null;
+  action: SyncAction;
+  sync_source: SyncSource;
+  status: SyncStatus;
+  retry_count: number;
+  http_status: number | null;
+  payload: Record<string, unknown> | null;
+  error_message: string | null;
+  created_at: string;
 }
 
 export interface MemberRow {
@@ -145,6 +186,7 @@ export interface MemberRow {
   role_label: string | null;
   address: string | null;
   custom_fields: Record<string, string>;
+  sync_source: SyncSource;
   created_by: string | null;
   created_at: string;
   updated_at: string;
@@ -167,7 +209,9 @@ export interface ProductRow {
   is_export_ready: boolean;
   image_url: string | null;
   description: string | null;
+  sort_order: number;
   is_active: boolean;
+  sync_source: SyncSource;
   created_at: string;
   updated_at: string;
 }
@@ -192,6 +236,7 @@ export interface OrderRow {
   order_status: OrderStatus;
   customer_notes: string | null;
   admin_notes: string | null;
+  sync_source: SyncSource;
   created_at: string;
   updated_at: string;
 }
@@ -291,6 +336,8 @@ export interface Database {
       unit_bank_accounts: { Row: UnitBankAccountRow; Insert: Partial<UnitBankAccountRow>; Update: Partial<UnitBankAccountRow> };
       unit_officers: { Row: UnitOfficerRow; Insert: Partial<UnitOfficerRow>; Update: Partial<UnitOfficerRow> };
       unit_services: { Row: UnitServiceRow; Insert: Partial<UnitServiceRow>; Update: Partial<UnitServiceRow> };
+      partnerships: { Row: PartnershipRow; Insert: Partial<PartnershipRow>; Update: Partial<PartnershipRow> };
+      sync_logs: { Row: SyncLogRow; Insert: Partial<SyncLogRow>; Update: Partial<SyncLogRow> };
       members: { Row: MemberRow; Insert: Partial<MemberRow>; Update: Partial<MemberRow> };
       products: { Row: ProductRow; Insert: Partial<ProductRow>; Update: Partial<ProductRow> };
       orders: { Row: OrderRow; Insert: Partial<OrderRow>; Update: Partial<OrderRow> };

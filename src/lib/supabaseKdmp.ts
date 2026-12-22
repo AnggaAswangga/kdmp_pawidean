@@ -4,6 +4,8 @@ import type {
   UnitBankAccountRow,
   UnitOfficerRow,
   UnitServiceRow,
+  PartnershipRow,
+  SyncLogRow,
   MemberRow,
   ProductRow,
   OrderRow,
@@ -70,17 +72,18 @@ export async function fetchUnitProfileBundle(conn: SupabaseConnection, slug = 'p
   const unit = units[0];
   if (!unit) return null;
 
-  const [documents, bankAccounts, officers, services, products, batches, posts] = await Promise.all([
+  const [documents, bankAccounts, officers, services, partnerships, products, batches, posts] = await Promise.all([
     rest<UnitDocumentRow[]>(conn, `unit_documents?unit_id=eq.${unit.id}&order=is_current.desc,created_at.desc`),
     rest<UnitBankAccountRow[]>(conn, `unit_bank_accounts?unit_id=eq.${unit.id}&is_active=eq.true&order=is_primary.desc,created_at.asc`),
     rest<UnitOfficerRow[]>(conn, `unit_officers?unit_id=eq.${unit.id}&is_active=eq.true&order=sort_order.asc`),
     rest<UnitServiceRow[]>(conn, `unit_services?unit_id=eq.${unit.id}&is_active=eq.true&order=sort_order.asc`),
-    rest<ProductRow[]>(conn, `products?unit_id=eq.${unit.id}&is_active=eq.true&order=created_at.desc`),
+    rest<PartnershipRow[]>(conn, `partnerships?unit_id=eq.${unit.id}&is_active=eq.true&order=sort_order.asc`),
+    rest<ProductRow[]>(conn, `products?unit_id=eq.${unit.id}&is_active=eq.true&order=sort_order.asc,created_at.desc`),
     rest<TraceabilityBatchRow[]>(conn, `traceability_batches?unit_id=eq.${unit.id}&order=harvest_or_prod_date.desc`),
     rest<PostRow[]>(conn, `posts?is_published=eq.true&order=published_at.desc`)
   ]);
 
-  return { unit, documents, bankAccounts, officers, services, products, batches, posts };
+  return { unit, documents, bankAccounts, officers, services, partnerships, products, batches, posts };
 }
 
 // STRICTLY PROTECTED BY RLS (requires authenticated unit_admin / super_admin JWT)
@@ -131,4 +134,38 @@ export async function createOrderWithItems(conn: SupabaseConnection, order: Part
     await rest(conn, 'payments', 'POST', [{ ...payment, order_id: orderRow.id, unit_id: orderRow.unit_id }], { Prefer: 'return=minimal' });
   }
   return orderRow;
+}
+
+export async function upsertProduct(conn: SupabaseConnection, payload: Partial<ProductRow>, id?: string) {
+  const body = { ...payload, sync_source: 'admin' as const };
+  if (id) return rest<ProductRow[]>(conn, `products?id=eq.${id}`, 'PATCH', body, { Prefer: 'return=representation' });
+  return rest<ProductRow[]>(conn, 'products', 'POST', [body], { Prefer: 'return=representation' });
+}
+
+export async function deleteProduct(conn: SupabaseConnection, id: string) {
+  return rest<void>(conn, `products?id=eq.${id}`, 'DELETE');
+}
+
+export async function upsertService(conn: SupabaseConnection, payload: Partial<UnitServiceRow>, id?: string) {
+  const body = { ...payload, sync_source: 'admin' as const };
+  if (id) return rest<UnitServiceRow[]>(conn, `unit_services?id=eq.${id}`, 'PATCH', body, { Prefer: 'return=representation' });
+  return rest<UnitServiceRow[]>(conn, 'unit_services', 'POST', [body], { Prefer: 'return=representation' });
+}
+
+export async function deleteService(conn: SupabaseConnection, id: string) {
+  return rest<void>(conn, `unit_services?id=eq.${id}`, 'DELETE');
+}
+
+export async function upsertPartnership(conn: SupabaseConnection, payload: Partial<PartnershipRow>, id?: string) {
+  const body = { ...payload, sync_source: 'admin' as const };
+  if (id) return rest<PartnershipRow[]>(conn, `partnerships?id=eq.${id}`, 'PATCH', body, { Prefer: 'return=representation' });
+  return rest<PartnershipRow[]>(conn, 'partnerships', 'POST', [body], { Prefer: 'return=representation' });
+}
+
+export async function deletePartnership(conn: SupabaseConnection, id: string) {
+  return rest<void>(conn, `partnerships?id=eq.${id}`, 'DELETE');
+}
+
+export async function fetchSyncLogs(conn: SupabaseConnection, limit = 50) {
+  return rest<SyncLogRow[]>(conn, `sync_logs?order=created_at.desc&limit=${limit}`);
 }

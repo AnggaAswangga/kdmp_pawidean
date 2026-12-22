@@ -3,7 +3,7 @@
 // ============================================================================
 import {
   state, persistState, ASSETS, GALLERY_ITEMS, escapeHtml, getUnit,
-  showToast, supabaseApi
+  getActivePartnerships, showToast, supabaseApi
 } from './store-supabase.js';
 
 export function renderAbout() {
@@ -97,6 +97,7 @@ export function renderAbout() {
 }
 
 export function renderB2B() {
+  const partners = getActivePartnerships();
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 fade-in">
       <div class="max-w-3xl">
@@ -106,6 +107,35 @@ export function renderB2B() {
           Terbuka bagi pembeli grosir hasil usaha tani Desa Pawidean, mitra Mangga Gedong Gincu Indramayu (IG ID G 000000205), distributor sembako tanpa tengkulak, serta mitra penyerapan produk UMKM lokal.
         </p>
       </div>
+      ${partners.length ? `
+        <section class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg sm:text-xl font-extrabold text-kdmp-ink">Daftar Mitra &amp; Jejaring Resmi (${partners.length})</h2>
+            <span class="text-[11px] font-semibold text-kdmp-muted">Dikelola langsung melalui Dashboard Admin CMS</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${partners.map((p) => `
+              <article class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-red-300 transition flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-start gap-3 mb-3">
+                    <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="52" height="52" loading="lazy" decoding="async" class="w-13 h-13 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0" />
+                    <div class="min-w-0">
+                      <span class="px-2 py-0.5 rounded-full bg-red-50 text-kdmp-primary text-[10px] font-extrabold">${escapeHtml(p.category)}</span>
+                      <h3 class="text-sm font-extrabold text-kdmp-ink mt-1 leading-snug">${escapeHtml(p.name)}</h3>
+                    </div>
+                  </div>
+                  <p class="text-xs text-kdmp-muted leading-relaxed">${escapeHtml(p.description)}</p>
+                </div>
+                ${p.websiteUrl ? `
+                  <a href="${escapeHtml(p.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-kdmp-primary hover:underline inline-flex items-center gap-1 pt-2 border-t border-slate-100">
+                    Kunjungi Tautan Mitra <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </a>
+                ` : ''}
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      ` : ''}
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div class="lg:col-span-2 space-y-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200">

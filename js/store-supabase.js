@@ -47,52 +47,79 @@ export const DOC_CATEGORIES = [
 
 export const INITIAL_SERVICES = [
   {
-    id: 'simpan-pinjam', slug: 'simpan-pinjam', icon: 'landmark',
+    id: 'simpan-pinjam', slug: 'simpan-pinjam', icon: 'landmark', sortOrder: 1, isActive: true, syncSource: 'admin',
     title: 'Simpan Pinjam (Himbara 6%/Th)', badge: 'BRI • BNI • Mandiri • BSI',
     short: 'Akses pembiayaan modal usaha bunga 6% per tahun dengan dukungan Bank Himbara (BRI, BNI, Mandiri, BSI) serta pencatatan terintegrasi platform digital Simkopdes.',
     requirements: 'Anggota aktif KDMP Desa Pawidean; verifikasi kelayakan usaha melalui pengurus dan pencatatan digital Simkopdes.',
-    hours: 'Senin–Jumat, 08.00–15.00 WIB',
+    hours: 'Senin–Jumat, 08.00–15.00 WIB', contactWa: '6280000000001',
     waText: 'Halo Pengurus KDMP Desa Pawidean, saya ingin menanyakan persyaratan layanan Simpan Pinjam Himbara (6%/tahun).'
   },
   {
-    id: 'sembako-murah', slug: 'sembako-murah', icon: 'shopping-basket',
+    id: 'sembako-murah', slug: 'sembako-murah', icon: 'shopping-basket', sortOrder: 2, isActive: true, syncSource: 'admin',
     title: 'Sembako Murah Tanpa Tengkulak', badge: 'Langsung Distributor',
     short: 'Penyediaan beras, minyak goreng, gula, dan kebutuhan pokok harian dengan harga murah langsung dari distributor resmi tanpa tengkulak.',
     requirements: 'Terbuka bagi anggota dan seluruh warga Desa Pawidean di gerai operasional sekitar area Lapangan Bola Desa Pawidean.',
-    hours: 'Senin–Sabtu, 08.00–17.00 WIB',
+    hours: 'Senin–Sabtu, 08.00–17.00 WIB', contactWa: '6280000000001',
     waText: 'Halo Gerai Sembako KDMP Desa Pawidean, mohon info stok dan harga sembako murah hari ini.'
   },
   {
-    id: 'apotek-desa', slug: 'apotek-desa', icon: 'pill',
+    id: 'apotek-desa', slug: 'apotek-desa', icon: 'pill', sortOrder: 3, isActive: true, syncSource: 'admin',
     title: 'Apotek Desa', badge: 'Obat Esensial Bersubsidi',
     short: 'Penyediaan obat-obatan esensial dengan harga bersubsidi dan terjangkau bagi masyarakat Desa Pawidean sesuai program nasional KDMP.',
     requirements: 'Pelayanan langsung di gerai Apotek Desa KDMP sesuai koordinasi tenaga kefarmasian.',
-    hours: 'Senin–Sabtu, 08.00–17.00 WIB',
+    hours: 'Senin–Sabtu, 08.00–17.00 WIB', contactWa: '6280000000001',
     waText: 'Halo KDMP Desa Pawidean, mohon informasi ketersediaan layanan Apotek Desa.'
   },
   {
-    id: 'klinik-kesehatan', slug: 'klinik-kesehatan', icon: 'stethoscope',
+    id: 'klinik-kesehatan', slug: 'klinik-kesehatan', icon: 'stethoscope', sortOrder: 4, isActive: true, syncSource: 'admin',
     title: 'Klinik Kesehatan', badge: 'Layanan Dasar Terjangkau',
     short: 'Dukungan layanan pemeriksaan kesehatan dasar terjangkau untuk warga Desa Pawidean dan Kecamatan Jatibarang.',
     requirements: 'Pelayanan terjadwal sesuai koordinasi pemerintah Desa Pawidean bersama tenaga kesehatan.',
-    hours: 'Senin–Sabtu, 08.00–14.00 WIB',
+    hours: 'Senin–Sabtu, 08.00–14.00 WIB', contactWa: '6280000000001',
     waText: 'Halo KDMP Desa Pawidean, mohon informasi jadwal layanan Klinik Kesehatan Desa.'
   },
   {
-    id: 'logistik-panen', slug: 'logistik-panen', icon: 'truck',
+    id: 'logistik-panen', slug: 'logistik-panen', icon: 'truck', sortOrder: 5, isActive: true, syncSource: 'admin',
     title: 'Logistik Panen & Usaha Tani', badge: 'Hasil Panen & UMKM',
     short: 'Pengelolaan, penampungan, sortasi, distribusi, dan pemasaran hasil panen petani (termasuk Mangga Gedong Gincu IG ID G 000000205) serta produk UMKM lokal Desa Pawidean.',
     requirements: 'Petani mitra dan pelaku UMKM Desa Pawidean mendaftarkan estimasi hasil panen atau produk ke pengurus.',
-    hours: 'Setiap hari (musim panen), 07.00–17.00 WIB',
+    hours: 'Setiap hari (musim panen), 07.00–17.00 WIB', contactWa: '6280000000001',
     waText: 'Halo Unit Usaha Tani & Logistik Panen KDMP Desa Pawidean, saya ingin menjadwalkan penyerapan hasil panen.'
   },
   {
-    id: 'pupuk-saprotan', slug: 'pupuk-saprotan', icon: 'sprout',
+    id: 'pupuk-saprotan', slug: 'pupuk-saprotan', icon: 'sprout', sortOrder: 6, isActive: true, syncSource: 'admin',
     title: 'Pupuk & Saprotan (HET)', badge: 'Sesuai HET Resmi',
     short: 'Penyediaan pupuk bersubsidi sesuai Harga Eceran Tertinggi (HET) resmi serta sarana produksi pertanian bagi kelompok tani Desa Pawidean.',
     requirements: 'Mengikuti alokasi resmi penyaluran pupuk bersubsidi (e-RDKK) dan ketentuan kelompok tani di Desa Pawidean.',
-    hours: 'Senin–Sabtu, 07.30–16.00 WIB',
+    hours: 'Senin–Sabtu, 07.30–16.00 WIB', contactWa: '6280000000001',
     waText: 'Halo Unit Saprotan KDMP Desa Pawidean, mohon info jadwal tebus pupuk bersubsidi HET.'
+  }
+];
+
+export const INITIAL_PARTNERSHIPS = [
+  {
+    id: 'prt-himbara', unitSlug: 'pawidean', name: 'Bank Himbara (BRI, BNI, Mandiri, BSI)',
+    category: 'B2B', logoUrl: ASSETS.logo,
+    description: 'Dukungan akses pembiayaan modal koperasi & anggota dengan bunga ringan 6% per tahun serta rekening resmi operasional Bank Mandiri 1340031434763.',
+    websiteUrl: 'https://bankmandiri.co.id', sortOrder: 1, isActive: true, syncSource: 'admin', updatedAt: '2026-12-22T08:00:00Z'
+  },
+  {
+    id: 'prt-simkopdes', unitSlug: 'pawidean', name: 'Platform Digital Simkopdes',
+    category: 'Komunitas', logoUrl: ASSETS.logo,
+    description: 'Integrasi pencatatan kelembagaan, simpan pinjam, dan pelaporan tata kelola KDMP Desa Pawidean secara digital dan akuntabel.',
+    websiteUrl: 'https://kop.go.id', sortOrder: 2, isActive: true, syncSource: 'admin', updatedAt: '2026-12-22T08:00:00Z'
+  },
+  {
+    id: 'prt-mangga-ig', unitSlug: 'pawidean', name: 'Ekosistem Mangga Gedong Gincu Indramayu (IG ID G 000000205)',
+    category: 'Ekspor', logoUrl: ASSETS.buah,
+    description: 'Sinergi pemasaran, sortasi mutu, dan QR Traceability komoditas unggulan Mangga Gedong Gincu bersertifikat Indikasi Geografis DJKI Kemenkum RI.',
+    websiteUrl: 'https://websitemanggagincuindramayu.vercel.app', sortOrder: 3, isActive: true, syncSource: 'admin', updatedAt: '2026-12-22T08:00:00Z'
+  },
+  {
+    id: 'prt-tani-pawidean', unitSlug: 'pawidean', name: 'Kelompok Tani & Distributor Pangan Desa Pawidean',
+    category: 'Pemasok', logoUrl: ASSETS.sembako,
+    description: 'Kemitraan pemasok kebutuhan pokok langsung distributor tanpa tengkulak serta penyerapan hasil panen petani dan UMKM lokal Desa Pawidean.',
+    websiteUrl: '', sortOrder: 4, isActive: true, syncSource: 'admin', updatedAt: '2026-12-22T08:00:00Z'
   }
 ];
 
@@ -218,17 +245,26 @@ export const CATEGORY_MAP = {
   apotek: 'Apotek Desa'
 };
 
+export const CATEGORY_TO_DB = {
+  'Bibit & Usaha Tani': 'bibit',
+  'Buah & Hasil Panen': 'buah',
+  'Produk UMKM Lokal': 'olahan',
+  'Sembako Murah': 'sembako',
+  'Pupuk & Saprotan': 'pupuk_saprotan',
+  'Apotek Desa': 'apotek'
+};
+
 export const INITIAL_CATALOG = [
-  { id: 'sku-bb-60', sku: 'BB-PWD-60', unitSlug: 'pawidean', name: 'Bibit Okulasi Mangga Gedong Gincu (60 cm)', category: 'Bibit & Usaha Tani', dbCategory: 'bibit', isMangoIG: true, price: 45000, unitLabel: 'polybag', stock: 120, image: ASSETS.bibit, desc: 'Bibit okulasi sehat tinggi ±60 cm dari entres indukan Mangga Gedong Gincu Indramayu untuk program usaha tani Desa Pawidean.' },
-  { id: 'sku-bb-100', sku: 'BB-PWD-100', unitSlug: 'pawidean', name: 'Bibit Okulasi Mangga Gedong Gincu (80–100 cm)', category: 'Bibit & Usaha Tani', dbCategory: 'bibit', isMangoIG: true, price: 75000, unitLabel: 'polybag', stock: 85, image: ASSETS.bibit, desc: 'Bibit okulasi batang kokoh tinggi 80–100 cm, perakaran mapan siap tanam untuk kebun anggota KDMP Desa Pawidean.' },
-  { id: 'sku-bh-gradea', sku: 'BH-PWD-A', unitSlug: 'pawidean', name: 'Buah Segar Mangga Gedong Gincu Grade A', category: 'Buah & Hasil Panen', dbCategory: 'buah', isMangoIG: true, price: 48000, unitLabel: 'kg', stock: 240, image: ASSETS.buah, desc: 'Hasil panen petani pilihan rona merah-jingga khas Indikasi Geografis ID G 000000205, aroma harum manis.' },
-  { id: 'sku-bh-box5', sku: 'BH-PWD-BOX5', unitSlug: 'pawidean', name: 'Hasil Panen Mangga Box Kolektif 5 kg', category: 'Buah & Hasil Panen', dbCategory: 'buah', isMangoIG: true, price: 215000, unitLabel: 'box 5 kg', stock: 60, image: ASSETS.buah, desc: 'Kemasan kardus kolektif 5 kg hasil sortasi unit usaha tani KDMP Desa Pawidean, cocok untuk keluarga & hampers.' },
-  { id: 'sku-bh-gradec10', sku: 'BH-PWD-C10', unitSlug: 'pawidean', name: 'Hasil Panen Mangga Grade C Bahan Jus (Box 10 kg)', category: 'Buah & Hasil Panen', dbCategory: 'buah', isMangoIG: true, price: 260000, unitLabel: 'box 10 kg', stock: 45, image: ASSETS.buah, desc: 'Mangga matang pohon ukuran variatif khusus bahan baku jus, katering, dan UMKM minuman binaan desa.' },
-  { id: 'sku-ol-dodol', sku: 'UMKM-PWD-DS', unitSlug: 'pawidean', name: 'Dodol & Selai Mangga UMKM Desa Pawidean', category: 'Produk UMKM Lokal', dbCategory: 'olahan', isMangoIG: true, price: 35000, unitLabel: 'paket', stock: 90, image: ASSETS.olahan, desc: 'Produk olahan UMKM lokal Desa Pawidean: dodol legit dan selai buah asli Mangga Gedong Gincu tanpa pemanis buatan.' },
-  { id: 'sku-ol-frozen', sku: 'UMKM-PWD-FRZ', unitSlug: 'pawidean', name: 'Jus / Frozen Mangga Gedong Gincu (500 g)', category: 'Produk UMKM Lokal', dbCategory: 'olahan', isMangoIG: true, price: 32000, unitLabel: 'pouch 500 g', stock: 75, image: ASSETS.olahan, desc: 'Puree dan potongan daging buah beku higienis 500 g hasil kurasi produk UMKM KDMP Desa Pawidean.' },
-  { id: 'sku-ol-manisan', sku: 'UMKM-PWD-MK', unitSlug: 'pawidean', name: 'Manisan Kering & Keripik Mangga UMKM Pawidean', category: 'Produk UMKM Lokal', dbCategory: 'olahan', isMangoIG: true, price: 28000, unitLabel: 'kemasan 150 g', stock: 110, image: ASSETS.olahan, desc: 'Camilan renyah dan manisan kering olahan UMKM warga Desa Pawidean, tersedia di gerai area Lapangan Bola.' },
-  { id: 'sku-sb-paket', sku: 'SB-PWD-01', unitSlug: 'pawidean', name: 'Paket Sembako Murah Tanpa Tengkulak (Beras 5 kg, Minyak 1 L, Gula 1 kg)', category: 'Sembako Murah', dbCategory: 'sembako', isMangoIG: false, price: 98000, unitLabel: 'paket', stock: 150, image: ASSETS.sembako, desc: 'Paket kebutuhan pokok murah langsung dari distributor mitra KDMP Desa Pawidean tanpa tengkulak di gerai sekitar Lapangan Bola.' },
-  { id: 'sku-sp-het', sku: 'SP-PWD-01', unitSlug: 'pawidean', name: 'Pupuk & Saprotan Bersubsidi Sesuai HET Resmi', category: 'Pupuk & Saprotan', dbCategory: 'pupuk_saprotan', isMangoIG: false, price: 112500, unitLabel: 'sak 50 kg (acuan HET)', stock: 200, image: ASSETS.sembako, desc: 'Penyaluran pupuk bersubsidi dan sarana produksi pertanian sesuai ketentuan HET dan alokasi resmi kelompok tani Desa Pawidean.' }
+  { id: 'sku-bb-60', sku: 'BB-PWD-60', unitSlug: 'pawidean', name: 'Bibit Okulasi Mangga Gedong Gincu (60 cm)', category: 'Bibit & Usaha Tani', dbCategory: 'bibit', isMangoIG: true, price: 45000, unitLabel: 'polybag', stock: 120, sortOrder: 1, isActive: true, syncSource: 'admin', image: ASSETS.bibit, desc: 'Bibit okulasi sehat tinggi ±60 cm dari entres indukan Mangga Gedong Gincu Indramayu untuk program usaha tani Desa Pawidean.' },
+  { id: 'sku-bb-100', sku: 'BB-PWD-100', unitSlug: 'pawidean', name: 'Bibit Okulasi Mangga Gedong Gincu (80–100 cm)', category: 'Bibit & Usaha Tani', dbCategory: 'bibit', isMangoIG: true, price: 75000, unitLabel: 'polybag', stock: 85, sortOrder: 2, isActive: true, syncSource: 'admin', image: ASSETS.bibit, desc: 'Bibit okulasi batang kokoh tinggi 80–100 cm, perakaran mapan siap tanam untuk kebun anggota KDMP Desa Pawidean.' },
+  { id: 'sku-bh-gradea', sku: 'BH-PWD-A', unitSlug: 'pawidean', name: 'Buah Segar Mangga Gedong Gincu Grade A', category: 'Buah & Hasil Panen', dbCategory: 'buah', isMangoIG: true, price: 48000, unitLabel: 'kg', stock: 240, sortOrder: 3, isActive: true, syncSource: 'admin', image: ASSETS.buah, desc: 'Hasil panen petani pilihan rona merah-jingga khas Indikasi Geografis ID G 000000205, aroma harum manis.' },
+  { id: 'sku-bh-box5', sku: 'BH-PWD-BOX5', unitSlug: 'pawidean', name: 'Hasil Panen Mangga Box Kolektif 5 kg', category: 'Buah & Hasil Panen', dbCategory: 'buah', isMangoIG: true, price: 215000, unitLabel: 'box 5 kg', stock: 60, sortOrder: 4, isActive: true, syncSource: 'admin', image: ASSETS.buah, desc: 'Kemasan kardus kolektif 5 kg hasil sortasi unit usaha tani KDMP Desa Pawidean, cocok untuk keluarga & hampers.' },
+  { id: 'sku-bh-gradec10', sku: 'BH-PWD-C10', unitSlug: 'pawidean', name: 'Hasil Panen Mangga Grade C Bahan Jus (Box 10 kg)', category: 'Buah & Hasil Panen', dbCategory: 'buah', isMangoIG: true, price: 260000, unitLabel: 'box 10 kg', stock: 45, sortOrder: 5, isActive: true, syncSource: 'admin', image: ASSETS.buah, desc: 'Mangga matang pohon ukuran variatif khusus bahan baku jus, katering, dan UMKM minuman binaan desa.' },
+  { id: 'sku-ol-dodol', sku: 'UMKM-PWD-DS', unitSlug: 'pawidean', name: 'Dodol & Selai Mangga UMKM Desa Pawidean', category: 'Produk UMKM Lokal', dbCategory: 'olahan', isMangoIG: true, price: 35000, unitLabel: 'paket', stock: 90, sortOrder: 6, isActive: true, syncSource: 'admin', image: ASSETS.olahan, desc: 'Produk olahan UMKM lokal Desa Pawidean: dodol legit dan selai buah asli Mangga Gedong Gincu tanpa pemanis buatan.' },
+  { id: 'sku-ol-frozen', sku: 'UMKM-PWD-FRZ', unitSlug: 'pawidean', name: 'Jus / Frozen Mangga Gedong Gincu (500 g)', category: 'Produk UMKM Lokal', dbCategory: 'olahan', isMangoIG: true, price: 32000, unitLabel: 'pouch 500 g', stock: 75, sortOrder: 7, isActive: true, syncSource: 'admin', image: ASSETS.olahan, desc: 'Puree dan potongan daging buah beku higienis 500 g hasil kurasi produk UMKM KDMP Desa Pawidean.' },
+  { id: 'sku-ol-manisan', sku: 'UMKM-PWD-MK', unitSlug: 'pawidean', name: 'Manisan Kering & Keripik Mangga UMKM Pawidean', category: 'Produk UMKM Lokal', dbCategory: 'olahan', isMangoIG: true, price: 28000, unitLabel: 'kemasan 150 g', stock: 110, sortOrder: 8, isActive: true, syncSource: 'admin', image: ASSETS.olahan, desc: 'Camilan renyah dan manisan kering olahan UMKM warga Desa Pawidean, tersedia di gerai area Lapangan Bola.' },
+  { id: 'sku-sb-paket', sku: 'SB-PWD-01', unitSlug: 'pawidean', name: 'Paket Sembako Murah Tanpa Tengkulak (Beras 5 kg, Minyak 1 L, Gula 1 kg)', category: 'Sembako Murah', dbCategory: 'sembako', isMangoIG: false, price: 98000, unitLabel: 'paket', stock: 150, sortOrder: 9, isActive: true, syncSource: 'admin', image: ASSETS.sembako, desc: 'Paket kebutuhan pokok murah langsung dari distributor mitra KDMP Desa Pawidean tanpa tengkulak di gerai sekitar Lapangan Bola.' },
+  { id: 'sku-sp-het', sku: 'SP-PWD-01', unitSlug: 'pawidean', name: 'Pupuk & Saprotan Bersubsidi Sesuai HET Resmi', category: 'Pupuk & Saprotan', dbCategory: 'pupuk_saprotan', isMangoIG: false, price: 112500, unitLabel: 'sak 50 kg (acuan HET)', stock: 200, sortOrder: 10, isActive: true, syncSource: 'admin', image: ASSETS.sembako, desc: 'Penyaluran pupuk bersubsidi dan sarana produksi pertanian sesuai ketentuan HET dan alokasi resmi kelompok tani Desa Pawidean.' }
 ];
 
 export const INITIAL_QR_BATCHES = [
@@ -283,9 +319,13 @@ export const state = {
     anonKey: window.KDMP_SUPABASE_ANON_KEY || safeLoad('kdmp_sb_key', '')
   },
   supabaseConnected: false,
-  services: JSON.parse(JSON.stringify(INITIAL_SERVICES)),
+  realtimeStatus: 'offline',
+  services: safeLoad('kdmp_pawidean_services', JSON.parse(JSON.stringify(INITIAL_SERVICES))),
+  partnerships: safeLoad('kdmp_pawidean_partnerships', JSON.parse(JSON.stringify(INITIAL_PARTNERSHIPS))),
   units: JSON.parse(JSON.stringify(INITIAL_UNITS)),
-  catalog: safeLoad('kdmp_pawidean_catalog', INITIAL_CATALOG),
+  catalog: safeLoad('kdmp_pawidean_catalog', INITIAL_CATALOG).map((c, idx) => ({
+    sortOrder: idx + 1, isActive: true, syncSource: 'admin', ...c
+  })),
   qrBatches: safeLoad('kdmp_pawidean_qr', INITIAL_QR_BATCHES),
   articles: safeLoad('kdmp_pawidean_articles', INITIAL_ARTICLES),
   cart: safeLoad('kdmp_pawidean_cart', []),
@@ -314,6 +354,8 @@ export const state = {
 
 export function persistState() {
   safeSave('kdmp_pawidean_lang', state.lang);
+  safeSave('kdmp_pawidean_services', state.services);
+  safeSave('kdmp_pawidean_partnerships', state.partnerships);
   safeSave('kdmp_pawidean_catalog', state.catalog);
   safeSave('kdmp_pawidean_qr', state.qrBatches);
   safeSave('kdmp_pawidean_articles', state.articles);
@@ -322,6 +364,27 @@ export function persistState() {
   safeSave('kdmp_pawidean_inbox', state.inbox);
   safeSave('kdmp_pawidean_sync_logs', state.syncLogs);
   safeSave('kdmp_pawidean_session', state.session);
+}
+
+export function getActiveServices() {
+  return state.services
+    .filter((s) => s.isActive !== false)
+    .slice()
+    .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+}
+
+export function getActiveCatalog() {
+  return state.catalog
+    .filter((c) => c.isActive !== false)
+    .slice()
+    .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+}
+
+export function getActivePartnerships() {
+  return state.partnerships
+    .filter((p) => p.isActive !== false)
+    .slice()
+    .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
 }
 
 // ============================================================================
@@ -548,12 +611,15 @@ export const supabaseApi = {
       if (u.kemendagri_code) unit.kemendagriCode = u.kemendagri_code;
 
       // Parallel fetch public unit relations from kdmp_pawidean_schema.sql
-      const [docs, banks, officers, services, products, batches, posts] = await Promise.all([
+      const isAdminAuth = Boolean(state.session && state.session.accessToken && ['super_admin', 'unit_admin'].includes(state.session.role));
+      const activeFilter = isAdminAuth ? '' : '&is_active=eq.true';
+      const [docs, banks, officers, services, partnerships, products, batches, posts] = await Promise.all([
         this.request(`unit_documents?unit_id=eq.${u.id}&order=is_current.desc,created_at.desc`).catch(() => []),
         this.request(`unit_bank_accounts?unit_id=eq.${u.id}&is_active=eq.true&order=is_primary.desc,created_at.asc`).catch(() => []),
         this.request(`unit_officers?unit_id=eq.${u.id}&is_active=eq.true&order=sort_order.asc`).catch(() => []),
-        this.request(`unit_services?unit_id=eq.${u.id}&is_active=eq.true&order=sort_order.asc`).catch(() => []),
-        this.request(`products?unit_id=eq.${u.id}&is_active=eq.true&order=created_at.desc`).catch(() => []),
+        this.request(`unit_services?unit_id=eq.${u.id}${activeFilter}&order=sort_order.asc,created_at.asc`).catch(() => []),
+        this.request(`partnerships?unit_id=eq.${u.id}${activeFilter}&order=sort_order.asc,created_at.asc`).catch(() => []),
+        this.request(`products?unit_id=eq.${u.id}${activeFilter}&order=sort_order.asc,created_at.desc`).catch(() => []),
         this.request(`traceability_batches?unit_id=eq.${u.id}&order=harvest_or_prod_date.desc`).catch(() => []),
         this.request(`posts?is_published=eq.true&order=published_at.desc`).catch(() => [])
       ]);
@@ -588,22 +654,38 @@ export const supabaseApi = {
       }
 
       if (Array.isArray(services) && services.length) {
-        services.forEach((sv) => {
-          const found = state.services.find((s) => s.slug === sv.slug);
-          if (found) {
-            found.title = sv.title || found.title;
-            found.short = sv.description || found.short;
-            if (sv.service_hours) found.hours = sv.service_hours;
-          }
-        });
+        state.services = services.map((sv, idx) => ({
+          id: sv.id, slug: sv.slug, icon: sv.icon || 'grid-2x2',
+          title: sv.title, badge: sv.badge || 'Layanan Resmi',
+          short: sv.description || '', requirements: sv.requirements || 'Terbuka bagi anggota & warga Desa Pawidean.',
+          hours: sv.service_hours || 'Senin–Sabtu, 08.00–16.00 WIB',
+          contactWa: sv.contact_wa || '6280000000001',
+          waText: `Halo Pengurus KDMP Desa Pawidean, saya ingin informasi layanan ${sv.title}.`,
+          sortOrder: Number(sv.sort_order ?? idx + 1),
+          isActive: sv.is_active !== false,
+          syncSource: sv.sync_source || 'admin',
+          updatedAt: sv.updated_at || new Date().toISOString()
+        }));
+      }
+
+      if (Array.isArray(partnerships) && partnerships.length) {
+        state.partnerships = partnerships.map((p, idx) => ({
+          id: p.id, unitSlug: slug, name: p.name, category: p.category || 'B2B',
+          logoUrl: p.logo_url || ASSETS.logo, description: p.description || '',
+          websiteUrl: p.website_url || '', sortOrder: Number(p.sort_order ?? idx + 1),
+          isActive: p.is_active !== false, syncSource: p.sync_source || 'admin',
+          updatedAt: p.updated_at || new Date().toISOString()
+        }));
       }
 
       if (Array.isArray(products) && products.length) {
-        state.catalog = products.map((p) => ({
+        state.catalog = products.map((p, idx) => ({
           id: p.id, sku: p.sku || p.slug, unitSlug: slug, name: p.name,
           category: CATEGORY_MAP[p.category] || 'Buah & Hasil Panen', dbCategory: p.category,
           isMangoIG: ['bibit', 'buah', 'olahan'].includes(p.category),
           price: Number(p.price), unitLabel: p.unit_label, stock: Number(p.stock_qty || 0),
+          sortOrder: Number(p.sort_order ?? idx + 1), isActive: p.is_active !== false,
+          syncSource: p.sync_source || 'admin', updatedAt: p.updated_at || new Date().toISOString(),
           image: p.image_url || ASSETS.buah, desc: p.description || ''
         }));
       }
@@ -629,15 +711,31 @@ export const supabaseApi = {
         }
       }
 
-      // STRICT RLS: Fetch members ONLY when authenticated as unit_admin / super_admin
-      if (state.session && state.session.accessToken && ['super_admin', 'unit_admin'].includes(state.session.role)) {
-        const mems = await this.request(`members?unit_id=eq.${u.id}&order=registered_at.desc,created_at.desc`).catch(() => null);
+      // STRICT RLS: Fetch members & sync_logs ONLY when authenticated as unit_admin / super_admin
+      if (isAdminAuth) {
+        const [mems, logs] = await Promise.all([
+          this.request(`members?unit_id=eq.${u.id}&order=registered_at.desc,created_at.desc`).catch(() => null),
+          this.request('sync_logs?order=created_at.desc&limit=50').catch(() => null)
+        ]);
         if (Array.isArray(mems)) {
           unit.members = mems.map((m) => ({
             id: m.id, nama: m.full_name, tanggalTerdaftar: m.registered_at,
             jenisKelamin: m.gender, noHp: m.phone || 'Belum diisi',
             status: m.status || 'Aktif', peran: m.role_label || 'Anggota',
             alamat: m.address || 'Blok Desa Pawidean', custom: m.custom_fields || {}
+          }));
+        }
+        if (Array.isArray(logs)) {
+          state.syncLogs = logs.map((l) => ({
+            id: l.id,
+            time: (l.created_at || '').slice(0, 19).replace('T', ' '),
+            direction: l.direction,
+            table: l.sheet_name,
+            action: l.action,
+            recordId: l.record_id || '-',
+            status: l.status,
+            retryCount: l.retry_count || 0,
+            note: l.error_message || `sync_source=${l.sync_source}`
           }));
         }
       }
@@ -715,22 +813,154 @@ export const supabaseApi = {
     }
   },
   async saveMember(unit, member, isNew) {
-    if (!this.isConfigured() || !unit.id) return;
+    const nowIso = new Date().toISOString();
     const payload = {
       unit_id: unit.id, full_name: member.nama, registered_at: member.tanggalTerdaftar,
       gender: member.jenisKelamin, phone: member.noHp, status: member.status,
-      role_label: member.peran, address: member.alamat, custom_fields: member.custom || {}
+      role_label: member.peran, address: member.alamat, custom_fields: member.custom || {},
+      sync_source: 'admin'
     };
-    if (isNew) {
-      const created = await this.request('members', 'POST', [payload], { Prefer: 'return=representation' });
-      if (created && created[0]) member.id = created[0].id;
-    } else if (member.id && /^[0-9a-f-]{36}$/i.test(member.id)) {
-      await this.request(`members?id=eq.${member.id}`, 'PATCH', payload);
+    if (this.isConfigured() && unit.id) {
+      if (isNew) {
+        const created = await this.request('members', 'POST', [payload], { Prefer: 'return=representation' });
+        if (created && created[0]) member.id = created[0].id;
+      } else if (member.id && /^[0-9a-f-]{36}$/i.test(member.id)) {
+        await this.request(`members?id=eq.${member.id}`, 'PATCH', payload);
+      }
     }
+    this.pushToGoogleSheetsAsync('members', isNew ? 'create' : 'update', { id: member.id, ...payload, updated_at: nowIso });
   },
   async deleteMember(memberId) {
-    if (!this.isConfigured() || !memberId || !/^[0-9a-f-]{36}$/i.test(memberId)) return;
-    await this.request(`members?id=eq.${memberId}`, 'DELETE');
+    if (this.isConfigured() && memberId && /^[0-9a-f-]{36}$/i.test(memberId)) {
+      await this.request(`members?id=eq.${memberId}`, 'DELETE');
+    }
+    this.pushToGoogleSheetsAsync('members', 'delete', { id: memberId, status: 'Non-Aktif', updated_at: new Date().toISOString() });
+  },
+  async saveProduct(unit, item, isNew) {
+    const nowIso = new Date().toISOString();
+    const dbCat = item.dbCategory || CATEGORY_TO_DB[item.category] || 'buah';
+    const slug = (item.sku || item.name || 'sku').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `sku-${Date.now()}`;
+    const payload = {
+      unit_id: unit.id, sku: item.sku, name: item.name, slug,
+      category: dbCat, unit_label: item.unitLabel || 'paket',
+      price: Number(item.price || 0), stock_qty: Number(item.stock || 0),
+      image_url: item.image || ASSETS.buah, description: item.desc || '',
+      sort_order: Number(item.sortOrder || 0), is_active: item.isActive !== false,
+      sync_source: 'admin'
+    };
+    if (this.isConfigured() && unit.id) {
+      if (isNew || !/^[0-9a-f-]{36}$/i.test(String(item.id || ''))) {
+        const created = await this.request('products', 'POST', [payload], { Prefer: 'return=representation' });
+        if (created && created[0]) item.id = created[0].id;
+      } else {
+        await this.request(`products?id=eq.${item.id}`, 'PATCH', payload);
+      }
+    }
+    item.updatedAt = nowIso;
+    item.syncSource = 'admin';
+    this.pushToGoogleSheetsAsync('catalog_items', isNew ? 'create' : 'update', { id: item.id, ...payload, updated_at: nowIso });
+  },
+  async deleteProduct(item) {
+    if (this.isConfigured() && item && /^[0-9a-f-]{36}$/i.test(String(item.id || ''))) {
+      await this.request(`products?id=eq.${item.id}`, 'DELETE');
+    }
+    this.pushToGoogleSheetsAsync('catalog_items', 'delete', { id: item.id, sku: item.sku, name: item.name, is_active: false, updated_at: new Date().toISOString() });
+  },
+  async saveService(unit, svc, isNew) {
+    const nowIso = new Date().toISOString();
+    const slug = (svc.slug || svc.title || 'layanan').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `svc-${Date.now()}`;
+    svc.slug = slug;
+    const payload = {
+      unit_id: unit.id, slug, title: svc.title, icon: svc.icon || 'grid-2x2',
+      badge: svc.badge || 'Layanan Resmi', description: svc.short || '',
+      requirements: svc.requirements || '', service_hours: svc.hours || '',
+      contact_wa: svc.contactWa || '6280000000001',
+      sort_order: Number(svc.sortOrder || 0), is_active: svc.isActive !== false,
+      sync_source: 'admin'
+    };
+    if (this.isConfigured() && unit.id) {
+      if (isNew || !/^[0-9a-f-]{36}$/i.test(String(svc.id || ''))) {
+        const created = await this.request('unit_services', 'POST', [payload], { Prefer: 'return=representation' });
+        if (created && created[0]) svc.id = created[0].id;
+      } else {
+        await this.request(`unit_services?id=eq.${svc.id}`, 'PATCH', payload);
+      }
+    }
+    svc.updatedAt = nowIso;
+    svc.syncSource = 'admin';
+    this.pushToGoogleSheetsAsync('services', isNew ? 'create' : 'update', { id: svc.id, ...payload, updated_at: nowIso });
+  },
+  async deleteService(svc) {
+    if (this.isConfigured() && svc && /^[0-9a-f-]{36}$/i.test(String(svc.id || ''))) {
+      await this.request(`unit_services?id=eq.${svc.id}`, 'DELETE');
+    }
+    this.pushToGoogleSheetsAsync('services', 'delete', { id: svc.id, slug: svc.slug, title: svc.title, is_active: false, updated_at: new Date().toISOString() });
+  },
+  async savePartnership(unit, partner, isNew) {
+    const nowIso = new Date().toISOString();
+    const payload = {
+      unit_id: unit.id, name: partner.name, category: partner.category || 'B2B',
+      logo_url: partner.logoUrl || ASSETS.logo, description: partner.description || '',
+      website_url: partner.websiteUrl || '', sort_order: Number(partner.sortOrder || 0),
+      is_active: partner.isActive !== false, sync_source: 'admin'
+    };
+    if (this.isConfigured() && unit.id) {
+      if (isNew || !/^[0-9a-f-]{36}$/i.test(String(partner.id || ''))) {
+        const created = await this.request('partnerships', 'POST', [payload], { Prefer: 'return=representation' });
+        if (created && created[0]) partner.id = created[0].id;
+      } else {
+        await this.request(`partnerships?id=eq.${partner.id}`, 'PATCH', payload);
+      }
+    }
+    partner.updatedAt = nowIso;
+    partner.syncSource = 'admin';
+    this.pushToGoogleSheetsAsync('partnerships', isNew ? 'create' : 'update', { id: partner.id, ...payload, updated_at: nowIso });
+  },
+  async deletePartnership(partner) {
+    if (this.isConfigured() && partner && /^[0-9a-f-]{36}$/i.test(String(partner.id || ''))) {
+      await this.request(`partnerships?id=eq.${partner.id}`, 'DELETE');
+    }
+    this.pushToGoogleSheetsAsync('partnerships', 'delete', { id: partner.id, name: partner.name, is_active: false, updated_at: new Date().toISOString() });
+  },
+  pushToGoogleSheetsAsync(sheetName, action, rowData) {
+    // Non-blocking push ke API server-side POST /api/sync/push (tidak pernah menghambat UI Admin)
+    const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    const logEntry = {
+      id: 'log-' + Date.now(), time: nowStr, direction: 'admin_to_sheets',
+      table: sheetName, action, recordId: String(rowData.id || '-'),
+      status: 'pending', retryCount: 0, note: 'Mengirim ke /api/sync/push...'
+    };
+    state.syncLogs.unshift(logEntry);
+    if (state.syncLogs.length > 60) state.syncLogs.length = 60;
+    persistState();
+
+    const headers = { 'Content-Type': 'application/json' };
+    if (state.session && state.session.accessToken) {
+      headers.Authorization = `Bearer ${state.session.accessToken}`;
+    }
+    return fetch('/api/sync/push', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ sheetName, action, rowData })
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          logEntry.status = 'success';
+          logEntry.note = `Tersinkron ke tab ${sheetName} (percobaan: ${data.attempts || 1})`;
+        } else {
+          logEntry.status = 'failed';
+          logEntry.note = data.error || `HTTP ${res.status} (atur GOOGLE_APPS_SCRIPT_URL & SHEETS_SYNC_SECRET di .env)`;
+        }
+        persistState();
+        return data;
+      })
+      .catch((err) => {
+        logEntry.status = 'failed';
+        logEntry.note = err && err.message ? err.message : 'Endpoint /api/sync/push belum aktif di lokal';
+        persistState();
+        return { ok: false };
+      });
   },
   async submitInquiry(unit, payload) {
     if (!this.isConfigured()) return;
