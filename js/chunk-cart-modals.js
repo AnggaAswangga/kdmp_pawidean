@@ -45,7 +45,7 @@ export function openSkModal(unitSlug, customTitle, customUrl, customNumber, cust
 
   openModal(title, `
     <div class="space-y-4">
-      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
         <div><span class="text-emerald-800 block">Nomor Dokumen / SK</span><strong class="text-kdmp-ink font-mono">${escapeHtml(skDisplay)}</strong></div>
         <div><span class="text-emerald-800 block">Akta Pendirian</span><strong class="text-kdmp-ink">${escapeHtml(unit.legalAkta)}</strong></div>
         <div><span class="text-emerald-800 block">Notaris / Keterangan</span><strong class="text-kdmp-ink">${escapeHtml(customNote || unit.legalNotary)}</strong></div>
@@ -59,10 +59,10 @@ export function openSkModal(unitSlug, customTitle, customUrl, customNumber, cust
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
         <p class="text-[11px] text-kdmp-muted">Dokumen PDF dimuat <em>on-demand</em> saat tombol diklik agar halaman utama tetap ringan.</p>
         <div class="flex flex-wrap gap-2">
-          <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100 inline-flex items-center gap-1.5">
+          <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100 inline-flex items-center gap-2">
             <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i> Buka di Tab Baru
           </a>
-          <a href="${pdfUrl}" download="${escapeHtml(pdfFile)}" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center gap-1.5">
+          <a href="${pdfUrl}" download="${escapeHtml(pdfFile)}" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center gap-2">
             <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i> Unduh PDF
           </a>
         </div>
@@ -74,8 +74,8 @@ export function openSkModal(unitSlug, customTitle, customUrl, customNumber, cust
 export function openKlasifikasiModal(unitSlug) {
   const unit = getUnit(unitSlug || 'pawidean');
   openModal('Klasifikasi & Legalitas KDMP Pawidean', `
-    <div class="space-y-3">
-      <div class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#92400E] via-[#D97706] to-[#92400E] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm">
+    <div class="space-y-4">
+      <div class="w-full py-2 px-4 rounded-xl bg-gradient-to-r from-[#92400E] via-[#D97706] to-[#92400E] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm">
         <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
         Status: Berbadan Hukum (SK Kemenkum RI)
       </div>
@@ -119,7 +119,7 @@ export function openArticleModal(art) {
 export function openLightboxModal(item) {
   if (!item) return;
   openModal(item.title, `
-    <div class="space-y-3">
+    <div class="space-y-4">
       <img src="${item.img}" alt="${escapeHtml(item.title)}" width="800" height="600" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover rounded-xl" />
       <div class="text-xs font-bold text-kdmp-primary">${escapeHtml(item.cat)} • ${escapeHtml(item.date)}</div>
       <p class="text-sm text-kdmp-muted">${escapeHtml(item.caption)}</p>
@@ -129,11 +129,11 @@ export function openLightboxModal(item) {
 
 export function openStrukturZoomModal(src) {
   openModal('Struktur Pengawas & Pengurus KDMP Desa Pawidean', `
-    <div class="space-y-3">
+    <div class="space-y-4">
       <img src="${src}" alt="Struktur Pengawas dan Pengurus Koperasi Desa Merah Putih Pawidean" width="883" height="900" decoding="async" class="w-full h-auto rounded-xl border border-slate-200 bg-white" />
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-kdmp-muted">
         <span>Bagan resmi Struktur Pengawas &amp; Pengurus Koperasi Desa Merah Putih Pawidean.</span>
-        <a href="${src}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold inline-flex items-center gap-1.5">
+        <a href="${src}" target="_blank" rel="noopener noreferrer" class="px-4.5 py-2 rounded-lg bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold inline-flex items-center gap-2">
           <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i> Buka Gambar Penuh
         </a>
       </div>
@@ -154,12 +154,12 @@ export function addToCart(itemId) {
     const newUnit = getUnit(product.unitSlug);
     openModal('Aturan 1 Transaksi = 1 Unit KDMP', `
       <div class="space-y-4">
-        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm leading-relaxed">
+        <div class="p-4.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm leading-relaxed">
           Keranjang Anda saat ini berisi produk dari <strong>${escapeHtml(curUnit.name)}</strong>. Satu transaksi hanya boleh memuat produk dari <strong>1 unit desa</strong>.
         </div>
         <div class="flex flex-col sm:flex-row gap-2 justify-end pt-2">
-          <button type="button" id="btn-keep-cart" class="px-4 py-2.5 rounded-xl border border-slate-300 font-semibold text-sm text-kdmp-ink hover:bg-slate-100">Tetap</button>
-          <button type="button" id="btn-switch-unit" class="px-4 py-2.5 rounded-xl bg-kdmp-primary text-white font-bold text-sm hover:bg-kdmp-secondary">Ganti ke ${escapeHtml(newUnit.name)}</button>
+          <button type="button" id="btn-keep-cart" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm text-kdmp-ink hover:bg-slate-100">Tetap</button>
+          <button type="button" id="btn-switch-unit" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white font-bold text-sm hover:bg-kdmp-secondary">Ganti ke ${escapeHtml(newUnit.name)}</button>
         </div>
       </div>
     `);
@@ -201,7 +201,7 @@ export function renderCartDrawer(navigateFn) {
     unitIndicator.textContent = 'Transaksi Resmi KDMP Desa Pawidean';
     body.innerHTML = `
       <div class="text-center py-12 px-4">
-        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-4">
           <i data-lucide="shopping-cart" class="w-7 h-7" aria-hidden="true"></i>
         </div>
         <p class="font-bold text-kdmp-ink mb-1">Keranjang masih kosong</p>
@@ -228,7 +228,7 @@ export function renderCartDrawer(navigateFn) {
     const lineTotal = prod.price * entry.qty;
     subtotal += lineTotal;
     return `
-      <div class="flex gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+      <div class="flex gap-4 p-4 rounded-xl border border-slate-200 bg-white">
         <img src="${prod.image}" alt="${escapeHtml(prod.name)}" width="64" height="48" loading="lazy" decoding="async" class="w-16 h-12 object-cover rounded-lg shrink-0" />
         <div class="flex-1 min-w-0">
           <div class="text-xs font-bold text-kdmp-ink leading-snug line-clamp-2">${escapeHtml(prod.name)}</div>
@@ -236,7 +236,7 @@ export function renderCartDrawer(navigateFn) {
           <div class="flex items-center justify-between mt-2">
             <div class="inline-flex items-center border border-slate-300 rounded-lg overflow-hidden">
               <button type="button" data-cart-dec="${prod.id}" class="px-2 py-0.5 text-xs font-bold hover:bg-slate-100" aria-label="Kurangi jumlah">-</button>
-              <span class="px-2.5 py-0.5 text-xs font-bold bg-slate-50">${entry.qty}</span>
+              <span class="px-2 py-0.5 text-xs font-bold bg-slate-50">${entry.qty}</span>
               <button type="button" data-cart-inc="${prod.id}" class="px-2 py-0.5 text-xs font-bold hover:bg-slate-100" aria-label="Tambah jumlah">+</button>
             </div>
             <span class="text-xs font-extrabold text-kdmp-ink">${formatRp(lineTotal)}</span>
@@ -252,18 +252,18 @@ export function renderCartDrawer(navigateFn) {
   const grandTotal = subtotal + shippingFee + packingFee;
 
   body.innerHTML = `
-    <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 font-medium">
+    <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 font-medium">
       <strong>${escapeHtml(unit.name)}</strong> • Rekening: Bank Mandiri 1340031434763
     </div>
     ${rowsHtml}
     <!-- Kalkulator Ongkir On-Demand -->
-    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
-      <div class="font-extrabold text-kdmp-ink flex items-center gap-1.5">
+    <div class="p-4.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+      <div class="font-extrabold text-kdmp-ink flex items-center gap-2">
         <i data-lucide="truck" class="w-4 h-4 text-kdmp-primary" aria-hidden="true"></i>
         Kalkulator Estimasi Ongkir
       </div>
       <label for="cart-ship-zone" class="sr-only">Tujuan Pengiriman</label>
-      <select id="cart-ship-zone" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+      <select id="cart-ship-zone" class="w-full px-2 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
         ${SHIPPING_ZONES.map((z) => `<option value="${z.id}" ${z.id === zone.id ? 'selected' : ''}>${escapeHtml(z.label)} (${formatRp(z.rate)})</option>`).join('')}
       </select>
       <label class="flex items-center gap-2 cursor-pointer">
@@ -274,9 +274,9 @@ export function renderCartDrawer(navigateFn) {
     ${renderQrisSvg(unit.name, unit.qrisLabel)}
     <div class="space-y-2 pt-1">
       <label class="block text-xs font-bold text-kdmp-ink" for="checkout-name">Nama Pemesan</label>
-      <input id="checkout-name" type="text" placeholder="Nama lengkap pemesan" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300" />
+      <input id="checkout-name" type="text" placeholder="Nama lengkap pemesan" class="w-full px-4 py-2 text-xs rounded-lg border border-slate-300" />
       <label class="block text-xs font-bold text-kdmp-ink" for="checkout-wa">Nomor WhatsApp Aktif</label>
-      <input id="checkout-wa" type="tel" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300" />
+      <input id="checkout-wa" type="tel" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4 py-2 text-xs rounded-lg border border-slate-300" />
     </div>
   `;
 
@@ -289,7 +289,7 @@ export function renderCartDrawer(navigateFn) {
         <span class="text-base font-extrabold text-kdmp-primary">${formatRp(grandTotal)}</span>
       </div>
     </div>
-    <button type="button" id="btn-checkout-wa" class="w-full py-3 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+    <button type="button" id="btn-checkout-wa" class="w-full py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
       <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
       Checkout via WhatsApp &amp; Catat Pesanan
     </button>
@@ -350,13 +350,13 @@ async function handleCheckout(unit, subtotal, shippingFee, packingFee, grandTota
 
   openModal(`Pesanan ${orderCode} Tercatat`, `
     <div class="space-y-4">
-      <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm">
+      <div class="p-4.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm">
         Pesanan Anda untuk <strong>${escapeHtml(unit.name)}</strong> telah dicatat dengan status <strong>pending_payment</strong>.
       </div>
-      <textarea id="wa-msg-preview" rows="7" readonly class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-kdmp-ink">${escapeHtml(waMessage)}</textarea>
+      <textarea id="wa-msg-preview" rows="7" readonly class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-kdmp-ink">${escapeHtml(waMessage)}</textarea>
       <div class="flex flex-wrap gap-2 justify-end">
         <button type="button" id="btn-copy-wa" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100">Salin Pesan</button>
-        <a href="https://wa.me/${unit.waDigits}?text=${encodeURIComponent(waMessage)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center gap-1.5">
+        <a href="https://wa.me/${unit.waDigits}?text=${encodeURIComponent(waMessage)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center gap-2">
           Buka WhatsApp Unit <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
         </a>
       </div>

@@ -200,7 +200,7 @@ export default function ProfilKdmpPawidean() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.id as MainTab)}
-              className={`shrink-0 px-4 py-3 text-sm font-bold border-b-2 transition ${
+              className={`shrink-0 px-4 py-2 text-sm font-bold border-b-2 transition ${
                 isActive
                   ? 'border-[#991B1B] text-[#991B1B]'
                   : 'border-transparent text-[#475569] hover:text-[#0F172A]'
@@ -226,7 +226,7 @@ export default function ProfilKdmpPawidean() {
               </div>
             </div>
 
-            <div className="pt-11 px-5 pb-5 space-y-4">
+            <div className="pt-12 px-6 pb-6 space-y-4">
               <div>
                 <h1 className="text-lg font-extrabold text-[#0F172A] leading-snug">
                   {KDMP_PAWIDEAN.name}
@@ -236,7 +236,7 @@ export default function ProfilKdmpPawidean() {
                 </p>
               </div>
 
-              <dl className="space-y-1.5 text-xs border-t border-slate-100 pt-3">
+              <dl className="space-y-2 text-xs border-t border-slate-100 pt-4">
                 <div className="flex justify-between gap-2">
                   <dt className="text-[#475569]">NIK Koperasi:</dt>
                   <dd className="font-mono font-bold text-[#0F172A]">{KDMP_PAWIDEAN.nikKoperasi}</dd>
@@ -261,11 +261,11 @@ export default function ProfilKdmpPawidean() {
                 <button
                   type="button"
                   onClick={() => setShowKlasifikasi(true)}
-                  className="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] transition"
+                  className="w-full py-2 px-4 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] transition"
                 >
                   Lihat Klasifikasi
                 </button>
-                <div className="w-full py-2.5 px-4 rounded-xl bg-[#D97706] text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs">
+                <div className="w-full py-2 px-4 rounded-xl bg-[#D97706] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs">
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                   Berbadan Hukum
                 </div>
@@ -276,39 +276,39 @@ export default function ProfilKdmpPawidean() {
           {/* KOLOM KANAN (~70%): Tentang + Kedudukan/Peta + Pengurus/Pengawas */}
           <div className="lg:col-span-8 space-y-6">
             {/* Blok 1: Tentang Koperasi */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
-              <h2 className="text-base font-extrabold text-[#0F172A] mb-1.5">Tentang Koperasi</h2>
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
+              <h2 className="text-base font-extrabold text-[#0F172A] mb-2">Tentang Koperasi</h2>
               <p className="text-sm text-[#475569] leading-relaxed">{KDMP_PAWIDEAN.about}</p>
             </div>
 
             {/* Blok 2: Kedudukan & Peta (Split 2 Kolom) */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
               <h2 className="text-base font-extrabold text-[#0F172A] mb-4">Kedudukan</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
                 {/* Field Administratif + Tombol Salin */}
-                <div className="flex flex-col justify-between gap-3">
-                  <div className="grid grid-cols-2 gap-2.5 text-xs">
-                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                <div className="flex flex-col justify-between gap-4">
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
                       <span className="block text-[11px] text-[#475569]">Provinsi</span>
                       <strong className="text-[#0F172A] mt-0.5 block">{KDMP_PAWIDEAN.address.provinsi}</strong>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                    <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
                       <span className="block text-[11px] text-[#475569]">Kabupaten/Kota</span>
                       <strong className="text-[#0F172A] mt-0.5 block">{KDMP_PAWIDEAN.address.kabupaten}</strong>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                    <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
                       <span className="block text-[11px] text-[#475569]">Kecamatan</span>
                       <strong className="text-[#0F172A] mt-0.5 block">{KDMP_PAWIDEAN.address.kecamatan}</strong>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                    <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
                       <span className="block text-[11px] text-[#475569]">Kelurahan/Desa</span>
                       <strong className="text-[#0F172A] mt-0.5 block">{KDMP_PAWIDEAN.address.desa}</strong>
                     </div>
-                    <div className="col-span-2 p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                    <div className="col-span-2 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
                       <span className="block text-[11px] text-[#475569]">Kode Pos</span>
                       <strong className="text-[#0F172A] mt-0.5 block">{KDMP_PAWIDEAN.address.kodePos}</strong>
                     </div>
-                    <div className="col-span-2 p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                    <div className="col-span-2 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
                       <span className="block text-[11px] text-[#475569]">Alamat Lengkap</span>
                       <strong className="text-[#0F172A] mt-0.5 block">{KDMP_PAWIDEAN.address.lengkap}</strong>
                     </div>
@@ -316,7 +316,7 @@ export default function ProfilKdmpPawidean() {
                   <button
                     type="button"
                     onClick={handleCopyAddress}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold flex items-center justify-center gap-2 transition"
+                    className="w-full py-2 px-4 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold flex items-center justify-center gap-2 transition"
                   >
                     {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
                     {copied ? 'Alamat Tersalin' : 'Salin Alamat'}
@@ -336,7 +336,7 @@ export default function ProfilKdmpPawidean() {
                     href={`https://www.google.com/maps/search/?api=1&query=${KDMP_PAWIDEAN.coords}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2 px-3 bg-white border-t border-slate-200 text-xs font-bold text-[#991B1B] hover:bg-red-50 flex items-center justify-center gap-1.5"
+                    className="py-2 px-4 bg-white border-t border-slate-200 text-xs font-bold text-[#991B1B] hover:bg-red-50 flex items-center justify-center gap-2"
                   >
                     <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                     Buka di Google Maps
@@ -347,14 +347,14 @@ export default function ProfilKdmpPawidean() {
             </div>
 
             {/* Blok 3: Kartu Pengurus & Pengawas */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-6">
               <div>
-                <h2 className="text-base font-extrabold text-[#0F172A] mb-3">Pengurus</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <h2 className="text-base font-extrabold text-[#0F172A] mb-4">Pengurus</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                   {KDMP_PAWIDEAN.pengurus.map((person) => (
                     <div
                       key={person.name}
-                      className="flex items-center gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-slate-200"
+                      className="flex items-center gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"
                     >
                       <span className="w-9 h-9 rounded-full bg-red-100 text-[#991B1B] font-extrabold text-xs flex items-center justify-center shrink-0">
                         {person.name.slice(0, 2).toUpperCase()}
@@ -369,12 +369,12 @@ export default function ProfilKdmpPawidean() {
               </div>
 
               <div className="pt-2 border-t border-slate-100">
-                <h2 className="text-base font-extrabold text-[#0F172A] mb-3">Pengawas</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <h2 className="text-base font-extrabold text-[#0F172A] mb-4">Pengawas</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                   {KDMP_PAWIDEAN.pengawas.map((person) => (
                     <div
                       key={person.name}
-                      className="flex items-center gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-slate-200"
+                      className="flex items-center gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"
                     >
                       <span className="w-9 h-9 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0">
                         {person.name.slice(0, 2).toUpperCase()}
@@ -388,7 +388,7 @@ export default function ProfilKdmpPawidean() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 space-y-3">
+              <div className="pt-4 border-t border-slate-100 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="text-base font-extrabold text-[#0F172A]">Bagan Struktur Pengawas &amp; Pengurus</h2>
@@ -397,12 +397,12 @@ export default function ProfilKdmpPawidean() {
                   <button
                     type="button"
                     onClick={() => setShowStrukturZoom(true)}
-                    className="px-3.5 py-1.5 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] transition"
+                    className="px-4.5 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] transition"
                   >
                     Perbesar Bagan
                   </button>
                 </div>
-                <figure className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3 sm:p-4 overflow-hidden">
+                <figure className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setShowStrukturZoom(true)}
@@ -428,7 +428,7 @@ export default function ProfilKdmpPawidean() {
 
       {/* TAB 2: DOKUMEN KOPERASI (Repositori Legalitas Publik Read-Only) */}
       {activeTab === 'dokumen' && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-6">
           <div>
             <h2 className="text-xl font-extrabold text-[#0F172A]">Dokumen Legalitas Publik</h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-1">
@@ -452,7 +452,7 @@ export default function ProfilKdmpPawidean() {
                   key={sub.id}
                   type="button"
                   onClick={() => setActiveDocTab(sub.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold border transition ${
+                  className={`inline-flex items-center gap-2 px-4.5 py-2 rounded-full text-xs font-bold border transition ${
                     active
                       ? 'bg-red-50 border-[#991B1B] text-[#991B1B]'
                       : 'bg-white border-slate-200 text-[#475569] hover:border-slate-300'
@@ -460,7 +460,7 @@ export default function ProfilKdmpPawidean() {
                 >
                   <span className={`w-2 h-2 rounded-full ${active ? 'bg-[#991B1B]' : 'bg-emerald-500'}`} />
                   {sub.label}
-                  <span className="px-1.5 py-0.5 rounded-full bg-slate-100 text-[#0F172A] text-[10px]">
+                  <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[#0F172A] text-[10px]">
                     {sub.count}
                   </span>
                 </button>
@@ -469,7 +469,7 @@ export default function ProfilKdmpPawidean() {
           </div>
 
           {/* Header Sub-Dokumen */}
-          <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
+          <div className="flex items-start gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
             <span className="w-10 h-10 rounded-xl bg-[#991B1B] text-white flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </span>
@@ -481,7 +481,7 @@ export default function ProfilKdmpPawidean() {
 
           {/* Riwayat Dokumen: Tabel Desktop + Kartu Mobile */}
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0F172A] mb-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0F172A] mb-4">
               <History className="w-4 h-4 text-[#991B1B]" aria-hidden="true" />
               <span>Riwayat Dokumen</span>
               <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px]">
@@ -494,21 +494,21 @@ export default function ProfilKdmpPawidean() {
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-[#991B1B] text-white">
                   <tr>
-                    <th className="py-3 px-4 font-bold">No.</th>
-                    <th className="py-3 px-4 font-bold">Nama Tertera pada Dokumen</th>
-                    <th className="py-3 px-4 font-bold">Nomor</th>
-                    <th className="py-3 px-4 font-bold">Tanggal Berlaku</th>
-                    <th className="py-3 px-4 font-bold">Keterangan</th>
-                    <th className="py-3 px-4 font-bold text-center">File</th>
+                    <th className="py-2 px-4 font-bold">No.</th>
+                    <th className="py-2 px-4 font-bold">Nama Tertera pada Dokumen</th>
+                    <th className="py-2 px-4 font-bold">Nomor</th>
+                    <th className="py-2 px-4 font-bold">Tanggal Berlaku</th>
+                    <th className="py-2 px-4 font-bold">Keterangan</th>
+                    <th className="py-2 px-4 font-bold text-center">File</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 bg-white">
                   {currentDoc.rows.map((row) => (
                     <tr key={row.number} className="hover:bg-slate-50">
-                      <td className="py-3.5 px-4 font-bold">{row.no}</td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-2 px-4 font-bold">{row.no}</td>
+                      <td className="py-2 px-4">
                         <div className="font-extrabold text-[#0F172A]">{row.entityName}</div>
-                        <div className="flex gap-1.5 mt-1">
+                        <div className="flex gap-2 mt-1">
                           <span className="px-2 py-0.5 rounded bg-sky-100 text-sky-900 text-[10px] font-bold">
                             {row.statusBadge}
                           </span>
@@ -517,16 +517,16 @@ export default function ProfilKdmpPawidean() {
                           </span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#0F172A]">{row.number}</td>
-                      <td className="py-3.5 px-4 font-semibold">{row.effectiveDate}</td>
-                      <td className="py-3.5 px-4 text-[#475569]">{row.note}</td>
-                      <td className="py-3.5 px-4 text-center">
+                      <td className="py-2 px-4 font-mono font-bold text-[#0F172A]">{row.number}</td>
+                      <td className="py-2 px-4 font-semibold">{row.effectiveDate}</td>
+                      <td className="py-2 px-4 text-[#475569]">{row.note}</td>
+                      <td className="py-2 px-4 text-center">
                         {row.fileUrl ? (
                           <button
                             type="button"
                             onClick={() => setPreviewDoc({ title: currentDoc.title, row })}
                             aria-label={`Lihat file PDF ${currentDoc.title}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] font-bold transition"
+                            className="inline-flex items-center gap-1 px-4 py-2 rounded-lg border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] font-bold transition"
                           >
                             <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                             Lihat File
@@ -542,7 +542,7 @@ export default function ProfilKdmpPawidean() {
             </div>
 
             {/* Mobile Cards (<768px) */}
-            <div className="md:hidden space-y-3">
+            <div className="md:hidden space-y-4">
               {currentDoc.rows.map((row) => (
                 <div key={row.number} className="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] space-y-2 text-xs">
                   <div className="flex items-center justify-between gap-2">
@@ -558,7 +558,7 @@ export default function ProfilKdmpPawidean() {
                     <button
                       type="button"
                       onClick={() => setPreviewDoc({ title: currentDoc.title, row })}
-                      className="mt-2 w-full py-2 px-3 rounded-lg bg-[#991B1B] hover:bg-[#B91C1C] text-white font-bold flex items-center justify-center gap-1.5 transition"
+                      className="mt-2 w-full py-2 px-4 rounded-lg bg-[#991B1B] hover:bg-[#B91C1C] text-white font-bold flex items-center justify-center gap-2 transition"
                     >
                       <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                       Lihat File
@@ -573,7 +573,7 @@ export default function ProfilKdmpPawidean() {
 
       {/* TAB 2B: AKUN BANK RESMI */}
       {activeTab === 'bank' && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-6">
           <div>
             <h2 className="text-xl font-extrabold text-[#0F172A]">Akun Bank Resmi Koperasi</h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-1">
@@ -584,9 +584,9 @@ export default function ProfilKdmpPawidean() {
             {KDMP_PAWIDEAN.bankAccounts.map((acc) => (
               <div
                 key={acc.number}
-                className="rounded-2xl p-5 text-white shadow-md flex flex-col justify-between gap-4 bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C]"
+                className="rounded-2xl p-4 text-white shadow-md flex flex-col justify-between gap-4 bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C]"
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-base font-extrabold">{acc.bank}</span>
@@ -613,7 +613,7 @@ export default function ProfilKdmpPawidean() {
                         setCopiedBank(true);
                         setTimeout(() => setCopiedBank(false), 2500);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#991B1B] hover:bg-red-50 text-xs font-bold transition"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-[#991B1B] hover:bg-red-50 text-xs font-bold transition"
                     >
                       {copiedBank ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
                       {copiedBank ? 'Tersalin' : 'Salin No. Rekening'}
@@ -663,7 +663,7 @@ export default function ProfilKdmpPawidean() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-klasifikasi-title"
-            className="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3"
+            className="bg-white rounded-2xl max-w-md w-full p-4 shadow-2xl border border-slate-200 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -674,7 +674,7 @@ export default function ProfilKdmpPawidean() {
                 type="button"
                 onClick={() => setShowKlasifikasi(false)}
                 aria-label="Tutup modal klasifikasi"
-                className="p-1.5 rounded-lg hover:bg-slate-100 text-[#475569]"
+                className="p-2 rounded-lg hover:bg-slate-100 text-[#475569]"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -701,10 +701,10 @@ export default function ProfilKdmpPawidean() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-struktur-title"
-            className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 space-y-3"
+            className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-4 shadow-2xl border border-slate-200 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
               <h3 id="modal-struktur-title" className="text-base font-extrabold text-[#0F172A]">
                 Struktur Pengawas &amp; Pengurus KDMP Pawidean
               </h3>
@@ -712,7 +712,7 @@ export default function ProfilKdmpPawidean() {
                 type="button"
                 onClick={() => setShowStrukturZoom(false)}
                 aria-label="Tutup pratinjau struktur kepengurusan"
-                className="p-1.5 rounded-lg hover:bg-slate-100 text-[#475569]"
+                className="p-2 rounded-lg hover:bg-slate-100 text-[#475569]"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -740,10 +740,10 @@ export default function ProfilKdmpPawidean() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-pdf-title"
-            className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 space-y-4"
+            className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-4 shadow-2xl border border-slate-200 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
               <div>
                 <h3 id="modal-pdf-title" className="text-base font-extrabold text-[#0F172A]">
                   {previewDoc.title} — {previewDoc.row.entityName}
@@ -756,7 +756,7 @@ export default function ProfilKdmpPawidean() {
                 type="button"
                 onClick={() => setPreviewDoc(null)}
                 aria-label="Tutup pratinjau dokumen PDF"
-                className="p-1.5 rounded-lg hover:bg-slate-100 text-[#475569]"
+                className="p-2 rounded-lg hover:bg-slate-100 text-[#475569]"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -776,14 +776,14 @@ export default function ProfilKdmpPawidean() {
                   href={previewDoc.row.fileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0F172A] hover:bg-slate-100 inline-flex items-center gap-1.5"
+                  className="px-4.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0F172A] hover:bg-slate-100 inline-flex items-center gap-2"
                 >
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" /> Buka di Tab Baru
                 </a>
                 <a
                   href={previewDoc.row.fileUrl}
                   download={previewDoc.row.fileUrl.split('/').pop() || 'dokumen-kdmp-pawidean.pdf'}
-                  className="px-3.5 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                  className="px-4.5 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" /> Unduh PDF
                 </a>

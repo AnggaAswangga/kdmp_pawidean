@@ -9,19 +9,19 @@ import {
 export function renderAbout() {
   const unit = getUnit('pawidean');
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 fade-in">
       <div class="max-w-3xl">
         <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Profil Lembaga &amp; Legalitas Badan Hukum</span>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">Tentang KDMP Desa Pawidean, Kecamatan Jatibarang</h1>
       </div>
 
       <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="px-3 py-1 rounded-full bg-red-100 text-kdmp-primary text-xs font-extrabold">Bagian A</span>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="px-4 py-1 rounded-full bg-red-100 text-kdmp-primary text-xs font-extrabold">Bagian A</span>
             <h2 class="text-xl sm:text-2xl font-extrabold text-kdmp-ink">Koperasi Desa Merah Putih (KDMP) Desa Pawidean</h2>
           </div>
-          <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition">
+          <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs transition">
             <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
             Lihat SK Kemenkum
           </button>
@@ -31,32 +31,32 @@ export function renderAbout() {
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-4">
               <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider">Legalitas Badan Hukum Resmi</h3>
               <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold">Sah Berbadan Hukum</span>
             </div>
-            <dl class="space-y-2.5 text-sm">
-              <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Nama Badan Hukum</dt><dd class="font-bold text-right">${escapeHtml(unit.legalEntityName)}</dd></div>
-              <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">NIK Koperasi</dt><dd class="font-mono font-bold text-right">${escapeHtml(unit.nikKoperasi)}</dd></div>
-              <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">NIB (OSS)</dt><dd class="font-mono font-bold text-right">${escapeHtml(unit.legalNib)}</dd></div>
-              <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">NPWP (DJP)</dt><dd class="font-mono font-bold text-right">${escapeHtml(unit.legalNpwp)}</dd></div>
-              <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">SK Kemenkum RI</dt><dd class="font-bold text-kdmp-primary text-right font-mono text-xs sm:text-sm">${escapeHtml(unit.legalSkAhu)} (${escapeHtml(unit.legalSkDate)})</dd></div>
-              <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Akta Pendirian</dt><dd class="font-bold text-right">${escapeHtml(unit.legalAkta)}</dd></div>
-              <div class="flex justify-between gap-3"><dt class="text-kdmp-muted">Notaris</dt><dd class="font-bold text-right">${escapeHtml(unit.legalNotary)}</dd></div>
+            <dl class="space-y-2 text-sm">
+              <div class="flex justify-between gap-4"><dt class="text-kdmp-muted">Nama Badan Hukum</dt><dd class="font-bold text-right">${escapeHtml(unit.legalEntityName)}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-kdmp-muted">NIK Koperasi</dt><dd class="font-mono font-bold text-right">${escapeHtml(unit.nikKoperasi)}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-kdmp-muted">NIB (OSS)</dt><dd class="font-mono font-bold text-right">${escapeHtml(unit.legalNib)}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-kdmp-muted">NPWP (DJP)</dt><dd class="font-mono font-bold text-right">${escapeHtml(unit.legalNpwp)}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-kdmp-muted">SK Kemenkum RI</dt><dd class="font-bold text-kdmp-primary text-right font-mono text-xs sm:text-sm">${escapeHtml(unit.legalSkAhu)} (${escapeHtml(unit.legalSkDate)})</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-kdmp-muted">Akta Pendirian</dt><dd class="font-bold text-right">${escapeHtml(unit.legalAkta)}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-kdmp-muted">Notaris</dt><dd class="font-bold text-right">${escapeHtml(unit.legalNotary)}</dd></div>
             </dl>
-            <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-2">
-              <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="flex-1 py-2 px-3 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition">
+            <div class="mt-4 pt-4 border-t border-slate-200 flex flex-wrap gap-2">
+              <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="flex-1 py-2 px-4 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center justify-center gap-2 transition">
                 <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i> Pratinjau Salinan SK (PDF)
               </button>
-              <a href="#/unit/pawidean" class="py-2 px-3 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition">
+              <a href="#/unit/pawidean" class="py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition">
                 Profil &amp; Dokumen Lengkap
               </a>
             </div>
           </div>
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider mb-3">Pembentukan, Lokasi &amp; Sistem</h3>
-            <ul class="space-y-2.5 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider mb-4">Pembentukan, Lokasi &amp; Sistem</h3>
+            <ul class="space-y-2 text-sm">
               <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Forum &amp; Waktu</span><span class="font-bold text-right">Musdesus • Mei 2025</span></li>
               <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Lokasi Operasional</span><span class="font-bold text-right">Area Lapangan Bola Desa Pawidean</span></li>
               <li class="flex justify-between gap-2"><span class="text-kdmp-muted">Kuwu Desa Pawidean</span><span class="font-bold text-right">H. Warsono</span></li>
@@ -70,22 +70,22 @@ export function renderAbout() {
       </section>
 
       <section class="bg-white rounded-2xl p-6 sm:p-8 border border-amber-200 space-y-6">
-        <div class="flex items-center gap-2.5">
-          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Bagian B</span>
+        <div class="flex items-center gap-2">
+          <span class="px-4 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Bagian B</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-kdmp-ink">Usaha Tani, Produk UMKM Lokal &amp; Sinergi Mangga Gedong Gincu</h2>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
           <img src="${ASSETS.buah}" alt="Hasil Panen Usaha Tani & Mangga Gedong Gincu Indramayu" width="800" height="600" loading="lazy" decoding="async" class="rounded-2xl w-full aspect-[4/3] object-cover border border-slate-200" />
-          <div class="lg:col-span-2 space-y-3 text-sm sm:text-base text-kdmp-muted leading-relaxed">
+          <div class="lg:col-span-2 space-y-4 text-sm sm:text-base text-kdmp-muted leading-relaxed">
             <p>
               KDMP Desa Pawidean berfokus pada <strong>simpan pinjam</strong>, <strong>usaha tani (pengelolaan hasil panen)</strong>, <strong>penyediaan kebutuhan pokok murah tanpa tengkulak</strong>, serta <strong>pengelolaan produk UMKM lokal</strong>.
             </p>
             <p>
               Dalam ekosistem agribisnis Kabupaten Indramayu, KDMP mendukung pemasaran <strong>Mangga Gedong Gincu Indramayu</strong> bersertifikat <strong>Indikasi Geografis (IG) nomor <code>ID G 000000205</code></strong> (DJKI Kemenkum RI, 6 Agustus 2025).
             </p>
-            <div class="pt-2 flex flex-wrap gap-3">
-              <a href="#/katalog" class="px-4 py-2.5 rounded-xl bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">Belanja Katalog KDMP Pawidean</a>
-              <a href="https://websitemanggagincuindramayu.vercel.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-amber-500 text-amber-900 bg-amber-50 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-amber-100">
+            <div class="pt-2 flex flex-wrap gap-4">
+              <a href="#/katalog" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">Belanja Katalog KDMP Pawidean</a>
+              <a href="https://websitemanggagincuindramayu.vercel.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-amber-500 text-amber-900 bg-amber-50 text-xs font-bold inline-flex items-center gap-2 hover:bg-amber-100">
                 Buka Portal Mangga Gedong Gincu <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
               </a>
             </div>
@@ -99,7 +99,7 @@ export function renderAbout() {
 export function renderB2B() {
   const partners = getActivePartnerships();
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 fade-in">
       <div class="max-w-3xl">
         <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Kemitraan Pemasaran &amp; Distribusi KDMP Desa Pawidean</span>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">Kemitraan Grosir, Ekspor &amp; Penyerapan Hasil Panen (B2B)</h1>
@@ -115,9 +115,9 @@ export function renderB2B() {
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             ${partners.map((p) => `
-              <article class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-red-300 transition flex flex-col justify-between gap-3">
+              <article class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-red-300 transition flex flex-col justify-between gap-4">
                 <div>
-                  <div class="flex items-start gap-3 mb-3">
+                  <div class="flex items-start gap-4 mb-4">
                     <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="52" height="52" loading="lazy" decoding="async" class="w-13 h-13 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0" />
                     <div class="min-w-0">
                       <span class="px-2 py-0.5 rounded-full bg-red-50 text-kdmp-primary text-[10px] font-extrabold">${escapeHtml(p.category)}</span>
@@ -138,39 +138,39 @@ export function renderB2B() {
       ` : ''}
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div class="lg:col-span-2 space-y-4">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200">
-            <h2 class="text-base font-extrabold text-kdmp-ink mb-3">Spesifikasi Pasokan Grosir &amp; Kemitraan</h2>
-            <ul class="space-y-2.5 text-sm text-kdmp-muted">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200">
+            <h2 class="text-base font-extrabold text-kdmp-ink mb-4">Spesifikasi Pasokan Grosir &amp; Kemitraan</h2>
+            <ul class="space-y-2 text-sm text-kdmp-muted">
               <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-kdmp-primary shrink-0 mt-0.5" aria-hidden="true"></i><span><strong>Usaha Tani &amp; Hasil Panen:</strong> Mangga Segar Grade A berlabel QR Traceability &amp; hasil panen petani Desa Pawidean.</span></li>
               <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-kdmp-primary shrink-0 mt-0.5" aria-hidden="true"></i><span><strong>Produk UMKM Lokal:</strong> Olahan pangan UMKM Desa Pawidean, Grade C jus, dan produk siap edar.</span></li>
               <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-kdmp-primary shrink-0 mt-0.5" aria-hidden="true"></i><span><strong>Distributor Sembako:</strong> Kemitraan distributor resmi kebutuhan pokok tanpa tengkulak.</span></li>
             </ul>
           </div>
-          <div class="bg-amber-50 rounded-2xl p-5 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+          <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-xs text-amber-950 leading-relaxed">
             <strong>Transparansi &amp; Privasi:</strong> Pengajuan RFQ disimpan ke tabel <code>inquiries</code> Supabase dan kotak masuk pengurus KDMP Desa Pawidean.
           </div>
         </div>
         <form id="rfq-form" class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
           <h2 class="text-lg font-extrabold text-kdmp-ink">Formulir Request for Quotation (RFQ)</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label for="rfq-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama PIC</label><input id="rfq-name" required type="text" placeholder="Nama lengkap penanggung jawab" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" /></div>
-            <div><label for="rfq-org" class="block text-xs font-bold text-kdmp-ink mb-1">Perusahaan / Instansi</label><input id="rfq-org" required type="text" placeholder="Nama perusahaan / distributor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="rfq-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama PIC</label><input id="rfq-name" required type="text" placeholder="Nama lengkap penanggung jawab" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="rfq-org" class="block text-xs font-bold text-kdmp-ink mb-1">Perusahaan / Instansi</label><input id="rfq-org" required type="text" placeholder="Nama perusahaan / distributor" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label for="rfq-contact" class="block text-xs font-bold text-kdmp-ink mb-1">WhatsApp / Email Bisnis</label><input id="rfq-contact" required type="text" placeholder="Nomor WA atau email resmi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" /></div>
-            <div><label for="rfq-volume" class="block text-xs font-bold text-kdmp-ink mb-1">Estimasi Volume</label><input id="rfq-volume" required type="text" placeholder="Contoh: 1 ton / minggu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="rfq-contact" class="block text-xs font-bold text-kdmp-ink mb-1">WhatsApp / Email Bisnis</label><input id="rfq-contact" required type="text" placeholder="Nomor WA atau email resmi" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="rfq-volume" class="block text-xs font-bold text-kdmp-ink mb-1">Estimasi Volume</label><input id="rfq-volume" required type="text" placeholder="Contoh: 1 ton / minggu" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
           </div>
           <div>
             <label for="rfq-commodity" class="block text-xs font-bold text-kdmp-ink mb-1">Komoditas / Kebutuhan</label>
-            <select id="rfq-commodity" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <select id="rfq-commodity" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
               <option value="kemitraan_ekspor">Mangga Gedong Gincu Segar (Grade A / Ekspor)</option>
               <option value="olahan_horeca">Mangga Bahan Jus / Frozen Puree / Olahan UMKM</option>
               <option value="bibit_unggul">Bibit Okulasi Mangga Bersertifikat</option>
               <option value="sembako_saprotan">Kemitraan Distribusi Sembako / Penyerapan Panen</option>
             </select>
           </div>
-          <div><label for="rfq-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Rincian Spesifikasi &amp; Jadwal</label><textarea id="rfq-msg" rows="3" required placeholder="Tuliskan syarat grading, kemasan, atau tujuan pengiriman..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea></div>
-          <button type="submit" class="w-full py-3 px-5 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Kirim Permintaan Penawaran (RFQ)</button>
+          <div><label for="rfq-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Rincian Spesifikasi &amp; Jadwal</label><textarea id="rfq-msg" rows="3" required placeholder="Tuliskan syarat grading, kemasan, atau tujuan pengiriman..." class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <button type="submit" class="w-full py-2 px-6 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Kirim Permintaan Penawaran (RFQ)</button>
         </form>
       </div>
     </div>
@@ -183,7 +183,7 @@ export function renderGallery() {
   const page = paginateList(items, state.galleryPage, ITEMS_PER_PAGE);
   state.galleryPage = page.currentPage;
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Dokumentasi Kegiatan Desa Pawidean</span>
@@ -193,12 +193,12 @@ export function renderGallery() {
       </div>
       <div class="flex flex-wrap gap-2">
         ${cats.map((c) => `
-          <button type="button" data-gal-cat="${escapeHtml(c)}" class="min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${state.galleryFilter === c ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
+          <button type="button" data-gal-cat="${escapeHtml(c)}" class="min-h-[40px] px-4.5 py-2 rounded-full text-xs font-bold border transition ${state.galleryFilter === c ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">
             ${escapeHtml(c)}
           </button>
         `).join('')}
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         ${page.items.map((g) => `
           <figure class="bg-white rounded-2xl border border-slate-200 overflow-hidden group">
             <button type="button" data-open-lightbox="${g.id}" class="block w-full text-left" aria-label="Perbesar foto ${escapeHtml(g.title)}">
@@ -216,11 +216,11 @@ export function renderGallery() {
       </div>
       ${page.totalPages > 1 ? `
         <nav aria-label="Navigasi Halaman Galeri" class="pt-4 flex flex-wrap items-center justify-center gap-2">
-          <button type="button" data-gal-page="${page.currentPage - 1}" ${page.currentPage <= 1 ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-3.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Sebelumnya</button>
+          <button type="button" data-gal-page="${page.currentPage - 1}" ${page.currentPage <= 1 ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-4.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Sebelumnya</button>
           ${Array.from({ length: page.totalPages }, (_, i) => i + 1).map((pNum) => `
-            <button type="button" data-gal-page="${pNum}" aria-current="${pNum === page.currentPage ? 'page' : 'false'}" class="min-w-[44px] min-h-[44px] px-3 rounded-xl text-xs font-bold border transition ${pNum === page.currentPage ? 'bg-kdmp-primary text-white border-kdmp-primary shadow-xs' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${pNum}</button>
+            <button type="button" data-gal-page="${pNum}" aria-current="${pNum === page.currentPage ? 'page' : 'false'}" class="min-w-[44px] min-h-[44px] px-4 rounded-xl text-xs font-bold border transition ${pNum === page.currentPage ? 'bg-kdmp-primary text-white border-kdmp-primary shadow-xs' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${pNum}</button>
           `).join('')}
-          <button type="button" data-gal-page="${page.currentPage + 1}" ${page.currentPage >= page.totalPages ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-3.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Berikutnya</button>
+          <button type="button" data-gal-page="${page.currentPage + 1}" ${page.currentPage >= page.totalPages ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-4.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Berikutnya</button>
         </nav>
       ` : ''}
     </div>
@@ -229,7 +229,7 @@ export function renderGallery() {
 
 export function renderArticles() {
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
       <div>
         <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Informasi Resmi KDMP Desa Pawidean</span>
         <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Berita &amp; Pengumuman KDMP Desa Pawidean</h1>
@@ -238,10 +238,10 @@ export function renderArticles() {
         ${state.articles.map((art) => `
           <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
             <img src="${art.image}" alt="${escapeHtml(art.title)}" width="800" height="600" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover" />
-            <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="p-4 flex-1 flex flex-col justify-between">
               <div>
                 <div class="text-xs font-bold text-kdmp-primary">${escapeHtml(art.category)} • ${escapeHtml(art.date)}</div>
-                <h2 class="text-base font-extrabold text-kdmp-ink mt-1.5 leading-snug">${escapeHtml(art.title)}</h2>
+                <h2 class="text-base font-extrabold text-kdmp-ink mt-2 leading-snug">${escapeHtml(art.title)}</h2>
                 <p class="text-xs text-kdmp-muted mt-2 leading-relaxed">${escapeHtml(art.summary)}</p>
               </div>
               <button type="button" data-read-article="${art.id}" class="mt-4 text-xs font-extrabold text-kdmp-primary hover:underline text-left inline-flex items-center gap-1">
@@ -257,7 +257,7 @@ export function renderArticles() {
 
 export function renderContact() {
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 fade-in">
       <div class="max-w-3xl">
         <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Layanan Sekretariat &amp; Keanggotaan</span>
         <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Kontak &amp; Formulir Minat Gabung Anggota KDMP Desa Pawidean</h1>
@@ -268,7 +268,7 @@ export function renderContact() {
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
           <h2 class="text-base font-extrabold text-kdmp-ink">Lokasi Operasional KDMP Desa Pawidean</h2>
-          <div class="space-y-3 text-sm text-kdmp-muted">
+          <div class="space-y-4 text-sm text-kdmp-muted">
             <p><strong class="text-kdmp-ink block">Lokasi Gerai &amp; Soft Opening:</strong> Blok Desa RT. 014 RW. 004 (Sekitar Area Lapangan Bola Desa Pawidean), Kec. Jatibarang, Kab. Indramayu 45273</p>
             <p><strong class="text-kdmp-ink block">Jam Layanan:</strong> Senin–Sabtu, 08.00–16.00 WIB</p>
             <p><strong class="text-kdmp-ink block">Rekening Resmi:</strong> Bank Mandiri 1340031434763 A.N. KOPERASI DESA MERAH PUTIH PAWIDEAN</p>
@@ -280,7 +280,7 @@ export function renderContact() {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="c-type" class="block text-xs font-bold text-kdmp-ink mb-1">Jenis Pengajuan</label>
-              <select id="c-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+              <select id="c-type" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
                 <option value="pendaftaran_anggota">Minat Pendaftaran Anggota Baru</option>
                 <option value="simpan_pinjam">Konsultasi Simpan Pinjam (Himbara 6%/Th)</option>
                 <option value="sembako_saprotan">Pendaftaran Produk UMKM / Hasil Tani</option>
@@ -289,7 +289,7 @@ export function renderContact() {
             </div>
             <div>
               <label for="c-village" class="block text-xs font-bold text-kdmp-ink mb-1">Asal Domisili</label>
-              <select id="c-village" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+              <select id="c-village" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
                 <option>Warga Desa Pawidean (Kec. Jatibarang)</option>
                 <option>Pelaku UMKM Desa Pawidean</option>
                 <option>Kelompok Tani Desa Pawidean</option>
@@ -298,11 +298,11 @@ export function renderContact() {
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label for="c-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama Lengkap</label><input id="c-name" required type="text" placeholder="Nama lengkap Anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" /></div>
-            <div><label for="c-contact" class="block text-xs font-bold text-kdmp-ink mb-1">Kontak WhatsApp</label><input id="c-contact" required type="text" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="c-name" class="block text-xs font-bold text-kdmp-ink mb-1">Nama Lengkap</label><input id="c-name" required type="text" placeholder="Nama lengkap Anda" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="c-contact" class="block text-xs font-bold text-kdmp-ink mb-1">Kontak WhatsApp</label><input id="c-contact" required type="text" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm" /></div>
           </div>
-          <div><label for="c-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Pesan / Kebutuhan Layanan</label><textarea id="c-msg" rows="3" required placeholder="Sampaikan layanan KDMP Desa Pawidean yang diminati..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea></div>
-          <button type="submit" class="w-full py-3 px-5 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Kirim ke Pengurus KDMP Desa Pawidean</button>
+          <div><label for="c-msg" class="block text-xs font-bold text-kdmp-ink mb-1">Pesan / Kebutuhan Layanan</label><textarea id="c-msg" rows="3" required placeholder="Sampaikan layanan KDMP Desa Pawidean yang diminati..." class="w-full px-4.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <button type="submit" class="w-full py-2 px-6 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Kirim ke Pengurus KDMP Desa Pawidean</button>
         </form>
       </div>
     </div>
