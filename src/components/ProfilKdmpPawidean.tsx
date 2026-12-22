@@ -153,6 +153,7 @@ export default function ProfilKdmpPawidean() {
   const [copied, setCopied] = useState(false);
   const [copiedBank, setCopiedBank] = useState(false);
   const [showKlasifikasi, setShowKlasifikasi] = useState(false);
+  const [showStrukturZoom, setShowStrukturZoom] = useState(false);
   const [previewDoc, setPreviewDoc] = useState<{ title: string; row: LegalDocRow } | null>(null);
 
   const fullAddressText = `${KDMP_PAWIDEAN.name}, ${KDMP_PAWIDEAN.address.lengkap}, Desa ${KDMP_PAWIDEAN.address.desa}, Kec. ${KDMP_PAWIDEAN.address.kecamatan}, ${KDMP_PAWIDEAN.address.kabupaten}, ${KDMP_PAWIDEAN.address.provinsi} ${KDMP_PAWIDEAN.address.kodePos}`;
@@ -385,6 +386,39 @@ export default function ProfilKdmpPawidean() {
                     </div>
                   ))}
                 </div>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-base font-extrabold text-[#0F172A]">Bagan Struktur Pengawas &amp; Pengurus</h2>
+                    <p className="text-xs text-[#475569]">Bagan resmi struktur organisasi {KDMP_PAWIDEAN.name}.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowStrukturZoom(true)}
+                    className="px-3.5 py-1.5 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] transition"
+                  >
+                    Perbesar Bagan
+                  </button>
+                </div>
+                <figure className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3 sm:p-4 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowStrukturZoom(true)}
+                    aria-label="Perbesar bagan struktur pengawas dan pengurus KDMP Pawidean"
+                    className="block w-full max-w-2xl mx-auto cursor-zoom-in"
+                  >
+                    <img
+                      src="/assets/struktur-kepengurusan-pawidean.webp"
+                      alt="Struktur Pengawas dan Pengurus Koperasi Desa Merah Putih Pawidean"
+                      width={883}
+                      height={900}
+                      loading="lazy"
+                      className="w-full h-auto rounded-xl shadow-xs border border-slate-200 bg-white hover:opacity-95 transition"
+                    />
+                  </button>
+                </figure>
               </div>
             </div>
           </div>
@@ -652,6 +686,43 @@ export default function ProfilKdmpPawidean() {
               <li><strong className="text-[#0F172A]">Bidang Utama:</strong> Perdagangan, Hasil Bumi, dan Simpan Pinjam</li>
               <li><strong className="text-[#0F172A]">Nomor SK AHU:</strong> {KDMP_PAWIDEAN.skAhu}</li>
             </ul>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL ZOOM BAGAN STRUKTUR */}
+      {showStrukturZoom && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4"
+          onClick={() => setShowStrukturZoom(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-struktur-title"
+            className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h3 id="modal-struktur-title" className="text-base font-extrabold text-[#0F172A]">
+                Struktur Pengawas &amp; Pengurus KDMP Pawidean
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowStrukturZoom(false)}
+                aria-label="Tutup pratinjau struktur kepengurusan"
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-[#475569]"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+            <img
+              src="/assets/struktur-kepengurusan-pawidean.webp"
+              alt="Struktur Pengawas dan Pengurus Koperasi Desa Merah Putih Pawidean"
+              width={883}
+              height={900}
+              className="w-full h-auto rounded-xl border border-slate-200 bg-white"
+            />
           </div>
         </div>
       )}

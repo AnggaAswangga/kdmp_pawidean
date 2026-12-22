@@ -2620,6 +2620,28 @@
                     `).join('')}
                   </div>
                 </div>
+
+                <!-- Bagan Visual Struktur Pengawas & Pengurus -->
+                <div class="pt-4 border-t border-slate-100 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 class="text-base font-extrabold text-[#0F172A]">Bagan Struktur Pengawas &amp; Pengurus</h2>
+                      <p class="text-xs text-[#475569]">Bagan resmi struktur organisasi ${escapeHtml(unit.name)}.</p>
+                    </div>
+                    <button type="button" data-zoom-struktur="Stuktur%20Kepengurusan.webp" class="px-3.5 py-1.5 rounded-xl border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] text-xs font-bold text-[#0F172A] inline-flex items-center gap-1.5 transition">
+                      <i data-lucide="zoom-in" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      Perbesar Bagan
+                    </button>
+                  </div>
+                  <figure class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3 sm:p-4 overflow-hidden">
+                    <button type="button" data-zoom-struktur="Stuktur%20Kepengurusan.webp" class="block w-full max-w-2xl mx-auto group cursor-zoom-in" aria-label="Perbesar bagan struktur pengawas dan pengurus KDMP Desa Pawidean">
+                      <img src="Stuktur%20Kepengurusan.webp" alt="Struktur Pengawas dan Pengurus Koperasi Desa Merah Putih Pawidean" width="883" height="900" loading="lazy" class="w-full h-auto rounded-xl shadow-xs border border-slate-200 bg-white group-hover:opacity-95 transition" />
+                    </button>
+                    <figcaption class="text-center text-[11px] text-[#475569] mt-2.5">
+                      Klik gambar untuk memperbesar bagan Struktur Pengawas &amp; Pengurus KDMP Desa Pawidean.
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
@@ -4030,6 +4052,24 @@
       if (btnKlas) {
         btnKlas.addEventListener('click', () => openKlasifikasiModal(btnKlas.dataset.unitSlug));
       }
+
+      // Zoom Bagan Struktur Pengawas & Pengurus lightbox
+      document.querySelectorAll('[data-zoom-struktur]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.dataset.zoomStruktur || 'Stuktur%20Kepengurusan.webp';
+          openModal('Struktur Pengawas & Pengurus KDMP Desa Pawidean', `
+            <div class="space-y-3">
+              <img src="${src}" alt="Struktur Pengawas dan Pengurus Koperasi Desa Merah Putih Pawidean" width="883" height="900" class="w-full h-auto rounded-xl border border-slate-200 bg-white" />
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-kdmp-muted">
+                <span>Bagan resmi Struktur Pengawas &amp; Pengurus Koperasi Desa Merah Putih Pawidean.</span>
+                <a href="${src}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i> Buka Gambar Penuh
+                </a>
+              </div>
+            </div>
+          `, { wide: true });
+        });
+      });
 
       // Copy unit address button
       const btnCopyAddr = document.getElementById('btn-copy-unit-address');
