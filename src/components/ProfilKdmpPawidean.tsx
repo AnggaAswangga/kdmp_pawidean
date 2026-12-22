@@ -14,11 +14,12 @@ import {
   X,
   ExternalLink,
   Download,
-  History
+  History,
+  Landmark
 } from 'lucide-react';
 
-type MainTab = 'profil' | 'dokumen' | 'gerai' | 'potensi';
-type DocTab = 'akta' | 'sk_ahu' | 'nib';
+type MainTab = 'profil' | 'dokumen' | 'bank' | 'gerai' | 'potensi';
+type DocTab = 'akta' | 'nib' | 'npwp' | 'sk_ahu';
 
 interface Person {
   name: string;
@@ -40,30 +41,39 @@ interface LegalDocRow {
 const KDMP_PAWIDEAN = {
   name: 'Koperasi Desa Merah Putih Pawidean',
   nikKoperasi: '3212130140003',
-  nib: '1907250125545',
+  nib: '1507250125545',
   skAhu: 'AHU-0068189.AH.01.29.TAHUN 2025',
-  about: 'Koperasi Desa yang bergerak di bidang perdagangan, hasil bumi, dan simpan pinjam.',
+  about: 'Koperasi Desa yang bergerak di bidang perdagangan, hasil bumi (termasuk Mangga Gedong Gincu Indramayu ID G 000000205), dan simpan pinjam sesuai Inpres No. 9 Tahun 2025.',
   address: {
     provinsi: 'JAWA BARAT',
     kabupaten: 'KAB. INDRAMAYU',
     kecamatan: 'JATIBARANG',
     desa: 'PAWIDEAN',
     kodePos: '45273',
-    lengkap: 'Blok Desa (Sekitar Area Lapangan Bola Desa Pawidean)'
+    lengkap: 'Blok Desa, Desa Pawidean'
   },
-  mapsQuery: 'Desa+Pawidean+Jatibarang+Indramayu+Jawa+Barat+45273',
+  coords: '-6.43667,108.29250',
   pengurus: [
-    { name: 'Yahya S.Tp', role: 'Ketua' },
+    { name: 'Yahya S Tp', role: 'Ketua' },
     { name: 'Torih', role: 'Wakil Ketua Bidang Usaha' },
     { name: 'Ulwiyah', role: 'Wakil Ketua Bidang Anggota' },
     { name: 'Lutfi Anwar', role: 'Sekretaris' },
-    { name: 'Nurismo M.Pd', role: 'Bendahara' }
+    { name: 'Nurismo M Pd', role: 'Bendahara' }
   ] as Person[],
   pengawas: [
     { name: 'Warsono', role: 'Ketua' },
     { name: 'Agus Apriliatno', role: 'Anggota' },
     { name: 'Wartono', role: 'Anggota' }
   ] as Person[],
+  bankAccounts: [
+    {
+      bank: 'Bank Mandiri',
+      number: '1340031434763',
+      holder: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
+      branch: 'Rekening Resmi Utama KDMP Desa Pawidean',
+      isPrimary: true
+    }
+  ],
   documents: {
     akta: {
       title: 'Akta Pendirian',
@@ -82,8 +92,42 @@ const KDMP_PAWIDEAN = {
         }
       ] as LegalDocRow[]
     },
+    nib: {
+      title: 'Nomor Induk Berusaha (NIB)',
+      desc: 'Identitas resmi berusaha koperasi yang diterbitkan melalui OSS.',
+      rows: [
+        {
+          no: 1,
+          entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
+          statusBadge: 'Terkini',
+          typeBadge: 'TERBIT OSS',
+          number: '1507250125545',
+          effectiveDate: '2025',
+          expiryDate: '-',
+          note: 'Lembaga OSS — Bidang Perdagangan, Hasil Bumi & Simpan Pinjam',
+          fileUrl: '/dokumen/sk-ahu-kdmp-pawidean.pdf'
+        }
+      ] as LegalDocRow[]
+    },
+    npwp: {
+      title: 'Nomor Pokok Wajib Pajak (NPWP)',
+      desc: 'Identitas perpajakan resmi badan hukum koperasi (dilengkapi melalui Panel Admin).',
+      rows: [
+        {
+          no: 1,
+          entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
+          statusBadge: 'Lengkapi',
+          typeBadge: 'ADMIN ONLY',
+          number: 'Belum diisi (diatur di Panel Admin)',
+          effectiveDate: '-',
+          expiryDate: '-',
+          note: 'KPP Pratama Indramayu — Input/edit hanya melalui Panel Admin terlindungi RLS',
+          fileUrl: ''
+        }
+      ] as LegalDocRow[]
+    },
     sk_ahu: {
-      title: 'SK AHU (Pengesahan Badan Hukum)',
+      title: 'Surat Keputusan Kemenkumham (SK AHU)',
       desc: 'Keputusan Menteri Hukum RI tentang Pengesahan Pendirian Badan Hukum Koperasi.',
       rows: [
         {
@@ -94,24 +138,7 @@ const KDMP_PAWIDEAN = {
           number: 'AHU-0068189.AH.01.29.TAHUN 2025',
           effectiveDate: '24 Juni 2025',
           expiryDate: '-',
-          note: 'Ditetapkan di Jakarta a.n. Menteri Hukum RI (Dirjen AHU)',
-          fileUrl: '/dokumen/sk-ahu-kdmp-pawidean.pdf'
-        }
-      ] as LegalDocRow[]
-    },
-    nib: {
-      title: 'Nomor Induk Berusaha (NIB)',
-      desc: 'Identitas resmi berusaha koperasi yang diterbitkan melalui OSS.',
-      rows: [
-        {
-          no: 1,
-          entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
-          statusBadge: 'Terkini',
-          typeBadge: 'OSS',
-          number: '1907250125545',
-          effectiveDate: '2025',
-          expiryDate: '-',
-          note: 'Bidang Perdagangan, Hasil Bumi & Simpan Pinjam',
+          note: 'Ditetapkan di Jakarta a.n. Menteri Hukum RI (Dirjen AHU: Widodo)',
           fileUrl: '/dokumen/sk-ahu-kdmp-pawidean.pdf'
         }
       ] as LegalDocRow[]
@@ -123,6 +150,7 @@ export default function ProfilKdmpPawidean() {
   const [activeTab, setActiveTab] = useState<MainTab>('profil');
   const [activeDocTab, setActiveDocTab] = useState<DocTab>('akta');
   const [copied, setCopied] = useState(false);
+  const [copiedBank, setCopiedBank] = useState(false);
   const [showKlasifikasi, setShowKlasifikasi] = useState(false);
   const [previewDoc, setPreviewDoc] = useState<{ title: string; row: LegalDocRow } | null>(null);
 
@@ -158,6 +186,7 @@ export default function ProfilKdmpPawidean() {
         {[
           { id: 'profil', label: 'Profil' },
           { id: 'dokumen', label: 'Dokumen Koperasi' },
+          { id: 'bank', label: 'Akun Bank' },
           { id: 'gerai', label: 'Gerai & 6 Layanan' },
           { id: 'potensi', label: 'Potensi Desa & KBLI' }
         ].map((tab) => {
@@ -292,13 +321,13 @@ export default function ProfilKdmpPawidean() {
                 <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[240px] flex flex-col">
                   <iframe
                     title="Peta Lokasi KDMP Desa Pawidean"
-                    src={`https://www.google.com/maps?q=${KDMP_PAWIDEAN.mapsQuery}&output=embed`}
+                    src={`https://www.google.com/maps?q=${KDMP_PAWIDEAN.coords}&z=15&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="w-full flex-1 min-h-[205px] border-0"
                   />
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${KDMP_PAWIDEAN.mapsQuery}`}
+                    href={`https://www.google.com/maps/search/?api=1&query=${KDMP_PAWIDEAN.coords}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="py-2 px-3 bg-white border-t border-slate-200 text-xs font-bold text-[#991B1B] hover:bg-red-50 flex items-center justify-center gap-1.5"
@@ -372,8 +401,9 @@ export default function ProfilKdmpPawidean() {
             {(
               [
                 { id: 'akta', label: 'Akta Pendirian', count: KDMP_PAWIDEAN.documents.akta.rows.length },
-                { id: 'sk_ahu', label: 'SK AHU', count: KDMP_PAWIDEAN.documents.sk_ahu.rows.length },
-                { id: 'nib', label: 'NIB', count: KDMP_PAWIDEAN.documents.nib.rows.length }
+                { id: 'nib', label: 'NIB', count: KDMP_PAWIDEAN.documents.nib.rows.length },
+                { id: 'npwp', label: 'NPWP', count: KDMP_PAWIDEAN.documents.npwp.rows.length },
+                { id: 'sk_ahu', label: 'SK AHU', count: KDMP_PAWIDEAN.documents.sk_ahu.rows.length }
               ] as const
             ).map((sub) => {
               const active = activeDocTab === sub.id;
@@ -451,15 +481,19 @@ export default function ProfilKdmpPawidean() {
                       <td className="py-3.5 px-4 font-semibold">{row.effectiveDate}</td>
                       <td className="py-3.5 px-4 text-[#475569]">{row.note}</td>
                       <td className="py-3.5 px-4 text-center">
-                        <button
-                          type="button"
-                          onClick={() => setPreviewDoc({ title: currentDoc.title, row })}
-                          aria-label={`Lihat file PDF ${currentDoc.title}`}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] font-bold transition"
-                        >
-                          <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                          Lihat File
-                        </button>
+                        {row.fileUrl ? (
+                          <button
+                            type="button"
+                            onClick={() => setPreviewDoc({ title: currentDoc.title, row })}
+                            aria-label={`Lihat file PDF ${currentDoc.title}`}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 hover:border-[#991B1B] hover:text-[#991B1B] font-bold transition"
+                          >
+                            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                            Lihat File
+                          </button>
+                        ) : (
+                          <span className="text-[11px] text-slate-400 italic">Admin Only</span>
+                        )}
                       </td>
                     </tr>
                   ))}
@@ -480,17 +514,75 @@ export default function ProfilKdmpPawidean() {
                   <div className="font-extrabold text-[#0F172A]">{row.entityName}</div>
                   <div className="font-mono font-bold text-[#991B1B] break-all">No: {row.number}</div>
                   <p className="text-[#475569]">{row.note}</p>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewDoc({ title: currentDoc.title, row })}
-                    className="mt-2 w-full py-2 px-3 rounded-lg bg-[#991B1B] hover:bg-[#B91C1C] text-white font-bold flex items-center justify-center gap-1.5 transition"
-                  >
-                    <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                    Lihat File
-                  </button>
+                  {row.fileUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewDoc({ title: currentDoc.title, row })}
+                      className="mt-2 w-full py-2 px-3 rounded-lg bg-[#991B1B] hover:bg-[#B91C1C] text-white font-bold flex items-center justify-center gap-1.5 transition"
+                    >
+                      <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                      Lihat File
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2B: AKUN BANK RESMI */}
+      {activeTab === 'bank' && (
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
+          <div>
+            <h2 className="text-xl font-extrabold text-[#0F172A]">Akun Bank Resmi Koperasi</h2>
+            <p className="text-xs sm:text-sm text-[#475569] mt-1">
+              Rekening resmi operasional Koperasi Desa Merah Putih Pawidean. Penambahan atau perubahan rekening dilakukan melalui Panel Admin terlindungi RLS.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {KDMP_PAWIDEAN.bankAccounts.map((acc) => (
+              <div
+                key={acc.number}
+                className="rounded-2xl p-5 text-white shadow-md flex flex-col justify-between gap-4 bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C]"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-base font-extrabold">{acc.bank}</span>
+                      {acc.isPrimary && (
+                        <span className="px-2 py-0.5 rounded-full bg-[#D97706] text-white text-[10px] font-extrabold">
+                          Rekening Utama
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-red-100 mt-0.5">{acc.branch}</p>
+                  </div>
+                  <span className="w-10 h-10 rounded-xl bg-white/15 text-amber-300 flex items-center justify-center shrink-0">
+                    <Landmark className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[11px] uppercase tracking-wider text-red-200">Nomor Rekening</p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xl sm:text-2xl font-mono font-extrabold tracking-wider">{acc.number}</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(acc.number).catch(() => {});
+                        setCopiedBank(true);
+                        setTimeout(() => setCopiedBank(false), 2500);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#991B1B] hover:bg-red-50 text-xs font-bold transition"
+                    >
+                      {copiedBank ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
+                      {copiedBank ? 'Tersalin' : 'Salin No. Rekening'}
+                    </button>
+                  </div>
+                  <p className="text-xs font-bold text-amber-200 pt-1">A.N. {acc.holder}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}

@@ -14,7 +14,7 @@ const CONFIG = {
   SUPABASE_URL: PropertiesService.getScriptProperties().getProperty('SUPABASE_URL') || 'https://YOUR_PROJECT.supabase.co',
   SUPABASE_SERVICE_KEY: PropertiesService.getScriptProperties().getProperty('SUPABASE_SERVICE_KEY') || 'YOUR_SERVICE_ROLE_KEY',
   WEBHOOK_SECRET: PropertiesService.getScriptProperties().getProperty('WEBHOOK_SECRET') || 'YOUR_WEBHOOK_SECRET',
-  TABLES: ['units', 'services', 'catalog_items', 'orders', 'payments', 'qr_batches', 'inbox_rfq', 'cms_contents']
+  TABLES: ['units', 'services', 'catalog_items', 'orders', 'payments', 'qr_batches', 'inbox_rfq', 'cms_contents', 'unit_documents', 'unit_bank_accounts', 'unit_members']
 };
 
 function onOpen() {
