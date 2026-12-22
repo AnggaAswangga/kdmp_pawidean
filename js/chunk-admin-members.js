@@ -41,8 +41,8 @@ async function ensureAdminRealtime(renderApp) {
         state.realtimeStatus = 'connected';
         const badge = document.getElementById('realtime-status-badge');
         if (badge) {
-          badge.className = 'inline-flex items-center gap-2 px-2 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold';
-          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Realtime Aktif (2-Arah)';
+          badge.className = 'inline-flex items-center gap-2 text-emerald-700';
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Realtime Aktif (2-Arah)';
         }
       } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
         state.realtimeStatus = 'offline';
@@ -531,7 +531,7 @@ function openCustomizeAnggotaModal(unitSlug, renderApp) {
         </div>
         <div class="space-y-2 pt-1">
           ${customFields.length === 0 ? '<p class="text-[11px] text-slate-400 italic">Belum ada field kustom tambahan.</p>' : customFields.map((cf) => `
-            <div class="flex items-center justify-between px-4 py-2 rounded-lg bg-red-50 border border-red-200">
+            <div class="flex items-center justify-between px-4 py-2 rounded-lg bg-slate-50 border border-slate-200/80">
               <label class="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" data-cf-toggle="${escapeHtml(cf.id)}" ${cols['cf_' + cf.id] !== false ? 'checked' : ''} class="rounded text-kdmp-primary" />
                 <span class="font-bold text-kdmp-ink">${escapeHtml(cf.label)}</span>
@@ -712,14 +712,16 @@ function renderAnggotaWorkspace(unit) {
   return `
     <div class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full bg-red-100 text-[#991B1B] text-[10.5px] font-extrabold uppercase">Tabel Supabase: members (RLS Privat)</span>
-            <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold ${state.supabaseConnected ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
-              ${state.supabaseConnected ? 'Supabase Live Terhubung' : 'Mode Preview Lokal (Hubungkan Supabase di Admin)'}
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+            <span>Tabel Supabase: members (RLS Privat)</span>
+            <span class="text-slate-300" aria-hidden="true">·</span>
+            <span class="${state.supabaseConnected ? 'text-emerald-700' : 'text-amber-700'}">
+              ${state.supabaseConnected ? 'Supabase Live Terhubung' : 'Mode Preview Lokal'}
             </span>
           </div>
-          <h2 class="text-xl font-extrabold text-[#0F172A] mt-1">Manajemen Data Anggota — ${escapeHtml(unit.name)}</h2>
+          <h2 class="text-xl font-extrabold text-[#0F172A]">Manajemen Data Anggota — ${escapeHtml(unit.name)}</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="btn-export-members-csv" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0F172A] inline-flex items-center gap-2"><i data-lucide="download" class="w-4 h-4 text-[#991B1B]" aria-hidden="true"></i> Ekspor CSV</button>
@@ -771,8 +773,8 @@ export function renderAnggota() {
   if (!state.session) {
     return `
       <div class="max-w-lg mx-auto px-4 py-12 fade-in">
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
-          <span class="w-14 h-14 rounded-2xl bg-red-50 text-[#991B1B] mx-auto flex items-center justify-center"><i data-lucide="lock" class="w-7 h-7" aria-hidden="true"></i></span>
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 text-center space-y-4">
+          <i data-lucide="lock" class="w-8 h-8 text-[#991B1B] stroke-[1.75] mx-auto" aria-hidden="true"></i>
           <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Halaman Data Anggota Dilindungi</h1>
           <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
             Sesuai kebijakan RLS tabel <code>members</code>, data pribadi anggota (Nama, Tanggal Terdaftar, Jenis Kelamin, No. HP) hanya dapat diakses oleh <strong>unit_admin</strong> atau <strong>super_admin</strong> yang telah login.
@@ -807,7 +809,7 @@ export function renderLogin(navigate) {
         </div>
         ${hasSb ? `
           <form id="supabase-login-form" class="space-y-4">
-            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-900 text-center">Supabase Auth Aktif — Masuk dengan akun pengurus</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-600 flex items-center justify-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span><span>Supabase Auth Aktif · Masuk dengan akun pengurus</span></div>
             <div><label for="sb-email" class="block text-xs font-bold text-kdmp-ink mb-1">Email Pengurus</label><input id="sb-email" type="email" required placeholder="pengurus@kdmp-pawidean.id" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
             <div><label for="sb-pass" class="block text-xs font-bold text-kdmp-ink mb-1">Kata Sandi</label><input id="sb-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
             <button type="submit" class="w-full py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Masuk via Supabase Auth</button>
@@ -909,8 +911,8 @@ export function renderAdmin(navigate) {
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           ${bankList.map((b, bIdx) => `
-            <div class="${b.utama ? 'bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C] text-white shadow-md' : 'bg-slate-50 text-kdmp-ink border border-slate-200'} rounded-2xl p-4 flex flex-col justify-between gap-4">
-              <div><div class="flex items-center gap-2"><strong class="text-base">${escapeHtml(b.bank)}</strong>${b.utama ? '<span class="px-2 py-0.5 rounded-full bg-[#D97706] text-white text-[10px] font-extrabold">Rekening Utama</span>' : ''}</div><div class="text-xs ${b.utama ? 'text-red-100' : 'text-kdmp-muted'} mt-0.5">${escapeHtml(b.cabang || '')}</div></div>
+            <div class="${b.utama ? 'bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C] text-white shadow-xs' : 'bg-white text-kdmp-ink border border-slate-200/80'} rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-1">${b.utama ? '<div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span><span>Rekening Utama</span></div>' : ''}<div class="flex items-center gap-2"><strong class="text-base">${escapeHtml(b.bank)}</strong></div><div class="text-xs ${b.utama ? 'text-red-100' : 'text-kdmp-muted'}">${escapeHtml(b.cabang || '')}</div></div>
               <div>
                 <div class="flex items-center justify-between gap-2"><span class="text-xl font-mono font-extrabold tracking-wider">${escapeHtml(b.nomor)}</span><button type="button" data-copy-bank-num="${escapeHtml(b.nomor)}" data-copy-bank-name="${escapeHtml(b.bank)}" class="px-4 py-2 rounded-lg text-xs font-bold ${b.utama ? 'bg-white text-[#991B1B]' : 'bg-[#991B1B] text-white'}">Salin</button></div>
                 <div class="text-xs font-bold mt-1 ${b.utama ? 'text-amber-200' : 'text-[#991B1B]'}">A.N. ${escapeHtml(b.atasNama)}</div>
@@ -1104,7 +1106,7 @@ export function renderAdmin(navigate) {
                       </div>
                     </div>
                   </td>
-                  <td class="py-2 px-4"><span class="px-2 py-0.5 rounded-full bg-red-50 text-kdmp-primary font-bold text-[10.5px]">${escapeHtml(p.category)}</span></td>
+                  <td class="py-2 px-4"><span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span>${escapeHtml(p.category)}</span></td>
                   <td class="py-2 px-4">${p.websiteUrl ? `<a href="${escapeHtml(p.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="text-kdmp-primary hover:underline truncate max-w-[160px] inline-block">${escapeHtml(p.websiteUrl)}</a>` : '<span class="text-slate-400">-</span>'}</td>
                   <td class="py-2 px-4 text-center">
                     <button type="button" data-toggle-prt="${escapeHtml(p.id)}" class="px-2 py-1 rounded-full text-[10.5px] font-bold border ${p.isActive !== false ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-300'}">${p.isActive !== false ? 'Aktif' : 'Disembunyikan'}</button>
@@ -1153,7 +1155,7 @@ export function renderAdmin(navigate) {
       </div>
     `;
   } else if (state.adminTab === 'inbox') {
-    panelHtml = `<div class="space-y-4">${state.inbox.map((m) => `<div class="p-4 rounded-xl border border-slate-200 bg-white text-xs space-y-1"><div class="flex justify-between"><span class="px-2 py-0.5 rounded-full bg-red-50 text-kdmp-primary font-bold uppercase">${escapeHtml(m.type)}</span><span class="text-kdmp-muted">${escapeHtml(m.createdAt)}</span></div><div class="font-bold text-kdmp-ink text-sm">${escapeHtml(m.sender)} ${m.org ? `(${escapeHtml(m.org)})` : ''}</div><div class="text-kdmp-muted">Kontak: ${escapeHtml(m.contact)} • Topik: <strong>${escapeHtml(m.topic)}</strong></div><p class="text-kdmp-ink pt-1">${escapeHtml(m.message)}</p></div>`).join('')}</div>`;
+    panelHtml = `<div class="space-y-4">${state.inbox.map((m) => `<div class="p-4 rounded-xl border border-slate-200/80 bg-white text-xs space-y-2"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span>${escapeHtml(m.type)}</span><span class="text-kdmp-muted">${escapeHtml(m.createdAt)}</span></div><div class="font-bold text-kdmp-ink text-sm">${escapeHtml(m.sender)} ${m.org ? `(${escapeHtml(m.org)})` : ''}</div><div class="text-kdmp-muted">Kontak: ${escapeHtml(m.contact)} · Topik: <strong>${escapeHtml(m.topic)}</strong></div><p class="text-kdmp-ink pt-1">${escapeHtml(m.message)}</p></div>`).join('')}</div>`;
   } else if (state.adminTab === 'sync') {
     panelHtml = `
       <div class="space-y-6">
@@ -1220,16 +1222,18 @@ export function renderAdmin(navigate) {
 
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full bg-red-100 text-kdmp-primary text-[11px] font-extrabold uppercase">${escapeHtml(state.session.role)}</span>
-            <span id="realtime-status-badge" class="inline-flex items-center gap-2 px-2 py-1 rounded-full text-[11px] font-bold ${state.realtimeStatus === 'connected' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
-              <span class="w-2 h-2 rounded-full ${state.realtimeStatus === 'connected' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}"></span>
+      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+            <span>${escapeHtml(state.session.role)}</span>
+            <span class="text-slate-300" aria-hidden="true">·</span>
+            <span id="realtime-status-badge" class="inline-flex items-center gap-2 ${state.realtimeStatus === 'connected' ? 'text-emerald-700' : 'text-slate-500'}">
+              <span class="w-1.5 h-1.5 rounded-full ${state.realtimeStatus === 'connected' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}"></span>
               ${state.realtimeStatus === 'connected' ? 'Realtime Aktif (2-Arah)' : 'Realtime Standby'}
             </span>
           </div>
-          <h1 class="text-2xl font-extrabold text-kdmp-ink mt-1">Dashboard Admin CMS — ${escapeHtml(state.session.label)}</h1>
+          <h1 class="text-2xl font-extrabold text-kdmp-ink">Dashboard Admin CMS — ${escapeHtml(state.session.label)}</h1>
         </div>
         <button type="button" id="btn-logout" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100">Keluar</button>
       </div>

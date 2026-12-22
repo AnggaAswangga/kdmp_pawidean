@@ -10,19 +10,29 @@ export function renderAbout() {
   const unit = getUnit('pawidean');
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 fade-in">
-      <div class="max-w-3xl">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Profil Lembaga &amp; Legalitas Badan Hukum</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">Tentang KDMP Desa Pawidean, Kecamatan Jatibarang</h1>
+      <div class="max-w-3xl space-y-2">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+          <span>Profil Lembaga</span>
+          <span class="text-slate-300" aria-hidden="true">·</span>
+          <span>Legalitas Badan Hukum</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink">Tentang KDMP Desa Pawidean, Kecamatan Jatibarang</h1>
       </div>
 
-      <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-6">
+      <section class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-2">
-            <span class="px-4 py-1 rounded-full bg-red-100 text-kdmp-primary text-xs font-extrabold">Bagian A</span>
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+              <span>Bagian A</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Kelembagaan Resmi</span>
+            </div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-kdmp-ink">Koperasi Desa Merah Putih (KDMP) Desa Pawidean</h2>
           </div>
-          <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs transition">
-            <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i>
+          <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center gap-2 transition">
+            <i data-lucide="file-check-2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
             Lihat SK Kemenkum
           </button>
         </div>
@@ -31,10 +41,13 @@ export function renderAbout() {
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h3 class="text-sm font-extrabold text-kdmp-ink uppercase tracking-wider">Legalitas Badan Hukum Resmi</h3>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold">Sah Berbadan Hukum</span>
+              <span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
+                <span>Sah Berbadan Hukum</span>
+              </span>
             </div>
             <dl class="space-y-2 text-sm">
               <div class="flex justify-between gap-4"><dt class="text-kdmp-muted">Nama Badan Hukum</dt><dd class="font-bold text-right">${escapeHtml(unit.legalEntityName)}</dd></div>
@@ -69,9 +82,14 @@ export function renderAbout() {
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl p-6 sm:p-8 border border-amber-200 space-y-6">
-        <div class="flex items-center gap-2">
-          <span class="px-4 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Bagian B</span>
+      <section class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+            <span>Bagian B</span>
+            <span class="text-slate-300" aria-hidden="true">·</span>
+            <span>Komoditas &amp; UMKM</span>
+          </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-kdmp-ink">Usaha Tani, Produk UMKM Lokal &amp; Sinergi Mangga Gedong Gincu</h2>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
@@ -100,9 +118,12 @@ export function renderB2B() {
   const partners = getActivePartnerships();
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 fade-in">
-      <div class="max-w-3xl">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Kemitraan Pemasaran &amp; Distribusi KDMP Desa Pawidean</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink mt-1">Kemitraan Grosir, Ekspor &amp; Penyerapan Hasil Panen (B2B)</h1>
+      <div class="max-w-3xl space-y-2">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+          <span>Kemitraan Pemasaran &amp; Distribusi KDMP Desa Pawidean</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink">Kemitraan Grosir, Ekspor &amp; Penyerapan Hasil Panen (B2B)</h1>
         <p class="text-sm sm:text-base text-kdmp-muted mt-2">
           Terbuka bagi pembeli grosir hasil usaha tani Desa Pawidean, mitra Mangga Gedong Gincu Indramayu (IG ID G 000000205), distributor sembako tanpa tengkulak, serta mitra penyerapan produk UMKM lokal.
         </p>
@@ -147,8 +168,9 @@ export function renderB2B() {
               <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-kdmp-primary shrink-0 mt-0.5" aria-hidden="true"></i><span><strong>Distributor Sembako:</strong> Kemitraan distributor resmi kebutuhan pokok tanpa tengkulak.</span></li>
             </ul>
           </div>
-          <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-xs text-amber-950 leading-relaxed">
-            <strong>Transparansi &amp; Privasi:</strong> Pengajuan RFQ disimpan ke tabel <code>inquiries</code> Supabase dan kotak masuk pengurus KDMP Desa Pawidean.
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 text-xs text-kdmp-muted leading-relaxed flex items-start gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-[#991B1B] stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span><strong class="text-kdmp-ink">Transparansi &amp; Privasi:</strong> Pengajuan RFQ disimpan ke tabel <code>inquiries</code> Supabase dan kotak masuk pengurus KDMP Desa Pawidean.</span>
           </div>
         </div>
         <form id="rfq-form" class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
@@ -186,9 +208,12 @@ export function renderGallery() {
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Dokumentasi Kegiatan Desa Pawidean</span>
-          <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Galeri Kegiatan KDMP Desa Pawidean</h1>
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+            <span>Dokumentasi Kegiatan Desa Pawidean</span>
+          </div>
+          <h1 class="text-3xl font-extrabold text-kdmp-ink">Galeri Kegiatan KDMP Desa Pawidean</h1>
         </div>
         <span class="text-xs text-kdmp-muted">Menampilkan <strong class="text-kdmp-ink">${page.startIndex}–${page.endIndex}</strong> dari <strong class="text-kdmp-ink">${page.totalItems}</strong> foto (${ITEMS_PER_PAGE}/halaman)</span>
       </div>
@@ -231,9 +256,12 @@ export function renderGallery() {
 export function renderArticles() {
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
-      <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Informasi Resmi KDMP Desa Pawidean</span>
-        <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Berita &amp; Pengumuman KDMP Desa Pawidean</h1>
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+          <span>Informasi Resmi KDMP Desa Pawidean</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-kdmp-ink">Berita &amp; Pengumuman KDMP Desa Pawidean</h1>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         ${state.articles.map((art) => `
@@ -259,9 +287,12 @@ export function renderArticles() {
 export function renderContact() {
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 fade-in">
-      <div class="max-w-3xl">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Layanan Sekretariat &amp; Keanggotaan</span>
-        <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">Kontak &amp; Formulir Minat Gabung Anggota KDMP Desa Pawidean</h1>
+      <div class="max-w-3xl space-y-2">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+          <span>Layanan Sekretariat &amp; Keanggotaan</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-kdmp-ink">Kontak &amp; Formulir Minat Gabung Anggota KDMP Desa Pawidean</h1>
         <p class="text-sm text-kdmp-muted mt-2">
           Demi keamanan privasi data publik, formulir online ini tidak mengumpulkan NIK atau dokumen keuangan pribadi. Verifikasi berkas anggota maupun pengajuan Simpan Pinjam Bank Himbara (6%/tahun) dilakukan langsung di gerai operasional KDMP Desa Pawidean.
         </p>

@@ -15,9 +15,14 @@ export function stopCameraStream() {
 export function renderTrace() {
   return `
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
-      <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-kdmp-primary">Verifikasi Keaslian &amp; Rantai Pasok</span>
-        <h1 class="text-3xl font-extrabold text-kdmp-ink mt-1">QR Traceability Batch KDMP Desa Pawidean</h1>
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+          <span>Verifikasi Keaslian</span>
+          <span class="text-slate-300" aria-hidden="true">·</span>
+          <span>Rantai Pasok</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-kdmp-ink">QR Traceability Batch KDMP Desa Pawidean</h1>
         <p class="text-sm text-kdmp-muted mt-2">
           Masukkan kode batch dari label kemasan produk usaha tani, produk UMKM lokal Desa Pawidean (<code>BB-PWD</code>, <code>BH-PWD</code>, <code>UMKM-PWD</code>), maupun distribusi sembako &amp; saprotan (<code>SB-PWD</code>, <code>HP-PWD</code>, <code>SP-PWD</code>), atau pindai QR dengan kamera.
         </p>
@@ -65,18 +70,21 @@ function renderTraceResult(code) {
   const found = state.qrBatches.find((b) => b.code.toUpperCase() === clean);
   if (!found) {
     box.innerHTML = `
-      <div class="bg-red-50 border border-red-200 rounded-2xl p-4 text-sm text-red-900">
-        <strong>Kode batch "${escapeHtml(clean)}" tidak ditemukan.</strong> Pastikan penulisan kode sesuai label atau hubungi pengurus KDMP Desa Pawidean.
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 text-sm text-kdmp-ink flex items-start gap-4">
+        <i data-lucide="alert-circle" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+        <div><strong>Kode batch "${escapeHtml(clean)}" tidak ditemukan.</strong> Pastikan penulisan kode sesuai label atau hubungi pengurus KDMP Desa Pawidean.</div>
       </div>
     `;
+    if (window.lucide) lucide.createIcons();
     return;
   }
   const unit = getUnit(found.unitSlug);
   box.innerHTML = `
-    <article class="bg-white rounded-2xl p-6 border-2 border-emerald-500 shadow-sm space-y-4 fade-in">
+    <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-4 fade-in">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
-          <i data-lucide="badge-check" class="w-4 h-4" aria-hidden="true"></i> Terverifikasi Resmi KDMP
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+          <i data-lucide="badge-check" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          <span>Terverifikasi Resmi KDMP</span>
         </div>
         <span class="font-mono text-sm font-extrabold text-kdmp-primary">${escapeHtml(found.code)}</span>
       </div>

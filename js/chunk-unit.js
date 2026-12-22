@@ -101,8 +101,8 @@ export function renderUnitStorefront(slug, renderProductCard) {
               <div class="w-full py-2 px-4 rounded-xl bg-gradient-to-r from-[#92400E] via-[#D97706] to-[#92400E] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm">
                 <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i> Berbadan Hukum
               </div>
-              <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="w-full py-2 px-4 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-[#991B1B] text-xs font-bold flex items-center justify-center gap-2 transition">
-                <i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i> Lihat SK Kemenkum (PDF)
+              <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="w-full py-2 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-[#991B1B] text-xs font-bold flex items-center justify-center gap-2 transition">
+                <i data-lucide="file-check-2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> Lihat SK Kemenkum (PDF)
               </button>
               <a href="#/anggota" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
                 <i data-lucide="users" class="w-4 h-4 text-amber-300" aria-hidden="true"></i> Kelola Data Anggota (Pengurus)
@@ -161,8 +161,8 @@ export function renderUnitStorefront(slug, renderProductCard) {
               <h2 class="text-base font-extrabold text-[#0F172A] mb-4">Pengurus (${pengurus.length})</h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 ${pengurus.map((person) => `
-                  <div class="flex items-center gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                    <span class="w-9 h-9 rounded-full bg-red-100 text-[#991B1B] font-extrabold text-xs flex items-center justify-center shrink-0">${escapeHtml(person.name.slice(0, 2).toUpperCase())}</span>
+                  <div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition">
+                    <span class="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-[#991B1B] font-extrabold text-xs flex items-center justify-center shrink-0">${escapeHtml(person.name.slice(0, 2).toUpperCase())}</span>
                     <div class="min-w-0">
                       <div class="text-xs font-extrabold text-[#0F172A] truncate">${escapeHtml(person.name)}</div>
                       <div class="text-[11px] font-medium text-[#475569] leading-tight">${escapeHtml(person.role)}</div>
@@ -172,12 +172,12 @@ export function renderUnitStorefront(slug, renderProductCard) {
               </div>
             </div>
 
-            <div class="pt-4 border-t border-slate-100">
+            <div class="pt-4 border-t border-slate-200/80">
               <h2 class="text-base font-extrabold text-[#0F172A] mb-4">Pengawas (${pengawas.length})</h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 ${pengawas.map((person) => `
-                  <div class="flex items-center gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                    <span class="w-9 h-9 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0">${escapeHtml(person.name.slice(0, 2).toUpperCase())}</span>
+                  <div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition">
+                    <span class="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${escapeHtml(person.name.slice(0, 2).toUpperCase())}</span>
                     <div class="min-w-0">
                       <div class="text-xs font-extrabold text-[#0F172A] truncate">${escapeHtml(person.name)}</div>
                       <div class="text-[11px] font-medium text-[#475569] leading-tight">${escapeHtml(person.role)}</div>
@@ -238,10 +238,13 @@ export function renderUnitStorefront(slug, renderProductCard) {
             const isEmpty = !latest || !latest.number;
             const active = dc.id === activeDocKey;
             return `
-              <button type="button" data-unit-doctab="${dc.id}" class="text-left p-4 rounded-xl border transition space-y-2 ${active ? 'bg-red-50/60 border-[#991B1B] ring-1 ring-[#991B1B]/20' : 'bg-[#F8FAFC] border-slate-200 hover:border-red-200'}">
+              <button type="button" data-unit-doctab="${dc.id}" class="text-left p-4 rounded-2xl border transition space-y-2 bg-white ${active ? 'border-[#991B1B] ring-1 ring-[#991B1B]/15' : 'border-slate-200/80 hover:border-slate-300'}">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="w-8 h-8 rounded-lg bg-red-100 text-[#991B1B] flex items-center justify-center shrink-0"><i data-lucide="${dc.icon}" class="w-4 h-4" aria-hidden="true"></i></span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isEmpty ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${isEmpty ? 'Belum Diisi' : 'Tersedia'}</span>
+                  <i data-lucide="${dc.icon}" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0" aria-hidden="true"></i>
+                  <span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <span class="w-1.5 h-1.5 rounded-full ${isEmpty ? 'bg-amber-500' : 'bg-emerald-600'}"></span>
+                    ${isEmpty ? 'Belum Diisi' : 'Tersedia'}
+                  </span>
                 </div>
                 <p class="text-xs font-extrabold text-[#0F172A] leading-snug">${escapeHtml(dc.label)}</p>
                 <p class="text-[11px] font-mono text-[#475569] truncate">${escapeHtml(isEmpty ? 'Diisi melalui Panel Admin' : latest.number)}</p>
@@ -255,28 +258,30 @@ export function renderUnitStorefront(slug, renderProductCard) {
             const isActive = activeDocKey === sub.id;
             const cnt = ((unit.documents && unit.documents[sub.id]) || []).length;
             return `
-              <button type="button" data-unit-doctab="${sub.id}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition ${isActive ? 'bg-red-50 border-[#991B1B] text-[#991B1B]' : 'bg-white border-slate-200 text-[#475569] hover:border-slate-300'}">
-                <span class="w-2 h-2 rounded-full ${isActive ? 'bg-[#991B1B]' : 'bg-emerald-500'}"></span>
-                ${escapeHtml(sub.label)}
-                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[#0F172A] text-[10px]">${cnt}</span>
+              <button type="button" data-unit-doctab="${sub.id}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition bg-white ${isActive ? 'border-[#991B1B] text-[#991B1B]' : 'border-slate-200 text-[#475569] hover:border-slate-300'}">
+                <span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-[#991B1B]' : 'bg-slate-400'}"></span>
+                <span>${escapeHtml(sub.label)}</span>
+                <span class="text-slate-300" aria-hidden="true">·</span>
+                <span class="text-[11px] font-mono text-slate-500">${cnt}</span>
               </button>
             `;
           }).join('')}
         </div>
 
-        <div class="flex items-start gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
-          <span class="w-10 h-10 rounded-xl bg-[#991B1B] text-white flex items-center justify-center shrink-0"><i data-lucide="${activeDocMeta.icon}" class="w-5 h-5" aria-hidden="true"></i></span>
-          <div>
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50/70 border border-slate-200/80">
+          <i data-lucide="${activeDocMeta.icon}" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+          <div class="space-y-1">
             <h3 class="text-sm font-extrabold text-[#0F172A]">${escapeHtml(activeDocMeta.label)}</h3>
-            <p class="text-xs text-[#475569] mt-0.5">${escapeHtml(activeDocMeta.desc)}</p>
+            <p class="text-xs text-[#475569]">${escapeHtml(activeDocMeta.desc)}</p>
           </div>
         </div>
 
         <div>
-          <div class="flex items-center gap-2 text-xs font-bold text-[#0F172A] mb-4">
-            <i data-lucide="history" class="w-4 h-4 text-[#991B1B]" aria-hidden="true"></i>
+          <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-4">
+            <i data-lucide="history" class="w-4 h-4 text-[#991B1B] stroke-[1.75]" aria-hidden="true"></i>
             <span>Riwayat Perubahan Dokumen</span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px]">${activeDocRows.length}</span>
+            <span class="text-slate-300" aria-hidden="true">·</span>
+            <span class="text-[#0F172A] font-bold">${activeDocRows.length}</span>
           </div>
 
           <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200">
@@ -367,16 +372,14 @@ export function renderUnitStorefront(slug, renderProductCard) {
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           ${bankAccounts.map((b, bIdx) => `
-            <div class="${b.utama ? 'bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C] text-white shadow-md' : 'bg-[#F8FAFC] text-[#0F172A] border border-slate-200'} rounded-2xl p-4 flex flex-col justify-between gap-4">
+            <div class="${b.utama ? 'bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C] text-white shadow-xs' : 'bg-white text-[#0F172A] border border-slate-200/80'} rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4">
               <div class="flex items-start justify-between gap-4">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-base font-extrabold tracking-tight">${escapeHtml(b.bank)}</span>
-                    ${b.utama ? '<span class="text-[10px] font-extrabold bg-[#D97706] text-white px-2 py-0.5 rounded-full">Rekening Utama</span>' : ''}
-                  </div>
-                  <p class="text-xs ${b.utama ? 'text-red-100' : 'text-[#475569]'} mt-0.5">${escapeHtml(b.cabang || 'Rekening Koperasi')}</p>
+                <div class="space-y-1">
+                  ${b.utama ? '<div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span><span>Rekening Utama</span></div>' : ''}
+                  <div class="text-base font-extrabold tracking-tight">${escapeHtml(b.bank)}</div>
+                  <p class="text-xs ${b.utama ? 'text-red-100' : 'text-[#475569]'}">${escapeHtml(b.cabang || 'Rekening Koperasi')}</p>
                 </div>
-                <span class="w-10 h-10 rounded-xl ${b.utama ? 'bg-white/15 text-amber-300' : 'bg-red-50 text-[#991B1B]'} flex items-center justify-center shrink-0"><i data-lucide="landmark" class="w-5 h-5" aria-hidden="true"></i></span>
+                <i data-lucide="landmark" class="w-5 h-5 ${b.utama ? 'text-amber-300' : 'text-[#991B1B]'} stroke-[1.75] shrink-0 mt-1" aria-hidden="true"></i>
               </div>
               <div class="space-y-1">
                 <p class="text-[10.5px] uppercase tracking-wider ${b.utama ? 'text-red-200' : 'text-slate-400'}">Nomor Rekening</p>

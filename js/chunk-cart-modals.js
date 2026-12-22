@@ -20,8 +20,9 @@ const WOOD_CRATE_FEE = 25000;
 export function openConfirmDeleteModal(title, message, onConfirm) {
   openModal(title, `
     <div class="space-y-4">
-      <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm leading-relaxed">
-        ${escapeHtml(message)}
+      <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 text-kdmp-ink text-xs sm:text-sm leading-relaxed flex items-start gap-4">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+        <span>${escapeHtml(message)}</span>
       </div>
       <div class="flex justify-end gap-2">
         <button type="button" id="btn-confirm-cancel" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100">Batal</button>
@@ -45,11 +46,11 @@ export function openSkModal(unitSlug, customTitle, customUrl, customNumber, cust
 
   openModal(title, `
     <div class="space-y-4">
-      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-        <div><span class="text-emerald-800 block">Nomor Dokumen / SK</span><strong class="text-kdmp-ink font-mono">${escapeHtml(skDisplay)}</strong></div>
-        <div><span class="text-emerald-800 block">Akta Pendirian</span><strong class="text-kdmp-ink">${escapeHtml(unit.legalAkta)}</strong></div>
-        <div><span class="text-emerald-800 block">Notaris / Keterangan</span><strong class="text-kdmp-ink">${escapeHtml(customNote || unit.legalNotary)}</strong></div>
-        <div><span class="text-emerald-800 block">NIK / NIB / NPWP</span><strong class="text-kdmp-ink font-mono">${escapeHtml(unit.nikKoperasi)} / ${escapeHtml(unit.legalNib)} / ${escapeHtml(unit.legalNpwp || '-')}</strong></div>
+      <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div><span class="text-slate-500 block">Nomor Dokumen / SK</span><strong class="text-kdmp-ink font-mono">${escapeHtml(skDisplay)}</strong></div>
+        <div><span class="text-slate-500 block">Akta Pendirian</span><strong class="text-kdmp-ink">${escapeHtml(unit.legalAkta)}</strong></div>
+        <div><span class="text-slate-500 block">Notaris / Keterangan</span><strong class="text-kdmp-ink">${escapeHtml(customNote || unit.legalNotary)}</strong></div>
+        <div><span class="text-slate-500 block">NIK / NIB / NPWP</span><strong class="text-kdmp-ink font-mono">${escapeHtml(unit.nikKoperasi)} / ${escapeHtml(unit.legalNib)} / ${escapeHtml(unit.legalNpwp || '-')}</strong></div>
       </div>
 
       <div class="rounded-xl border border-slate-200 bg-slate-100 overflow-hidden">
@@ -110,7 +111,7 @@ export function openArticleModal(art) {
   openModal(art.title, `
     <div class="space-y-4">
       <img src="${art.image}" alt="${escapeHtml(art.title)}" width="800" height="600" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover rounded-xl" />
-      <div class="text-xs font-bold text-kdmp-primary">${escapeHtml(art.category)} • ${escapeHtml(art.date)}</div>
+      <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span><span>${escapeHtml(art.category)}</span><span class="text-slate-300">·</span><span>${escapeHtml(art.date)}</span></div>
       <p class="text-sm text-kdmp-ink leading-relaxed">${escapeHtml(art.body)}</p>
     </div>
   `);
@@ -121,7 +122,7 @@ export function openLightboxModal(item) {
   openModal(item.title, `
     <div class="space-y-4">
       <img src="${item.img}" alt="${escapeHtml(item.title)}" width="800" height="600" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover rounded-xl" />
-      <div class="text-xs font-bold text-kdmp-primary">${escapeHtml(item.cat)} • ${escapeHtml(item.date)}</div>
+      <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span><span>${escapeHtml(item.cat)}</span><span class="text-slate-300">·</span><span>${escapeHtml(item.date)}</span></div>
       <p class="text-sm text-kdmp-muted">${escapeHtml(item.caption)}</p>
     </div>
   `);
@@ -154,8 +155,9 @@ export function addToCart(itemId) {
     const newUnit = getUnit(product.unitSlug);
     openModal('Aturan 1 Transaksi = 1 Unit KDMP', `
       <div class="space-y-4">
-        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm leading-relaxed">
-          Keranjang Anda saat ini berisi produk dari <strong>${escapeHtml(curUnit.name)}</strong>. Satu transaksi hanya boleh memuat produk dari <strong>1 unit desa</strong>.
+        <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 text-kdmp-ink text-xs sm:text-sm leading-relaxed flex items-start gap-4">
+          <i data-lucide="info" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span>Keranjang Anda saat ini berisi produk dari <strong>${escapeHtml(curUnit.name)}</strong>. Satu transaksi hanya boleh memuat produk dari <strong>1 unit desa</strong>.</span>
         </div>
         <div class="flex flex-col sm:flex-row gap-2 justify-end pt-2">
           <button type="button" id="btn-keep-cart" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-sm text-kdmp-ink hover:bg-slate-100">Tetap</button>
@@ -200,12 +202,12 @@ export function renderCartDrawer(navigateFn) {
   if (state.cart.length === 0) {
     unitIndicator.textContent = 'Transaksi Resmi KDMP Desa Pawidean';
     body.innerHTML = `
-      <div class="text-center py-12 px-4">
-        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-4">
-          <i data-lucide="shopping-cart" class="w-7 h-7" aria-hidden="true"></i>
+      <div class="text-center py-12 px-4 space-y-4">
+        <i data-lucide="shopping-cart" class="w-10 h-10 text-slate-400 stroke-[1.5] mx-auto" aria-hidden="true"></i>
+        <div class="space-y-2">
+          <p class="font-bold text-kdmp-ink">Keranjang masih kosong</p>
+          <p class="text-xs text-kdmp-muted">Pilih produk usaha tani, hasil panen, UMKM lokal Desa Pawidean, sembako murah, atau saprotan dari katalog.</p>
         </div>
-        <p class="font-bold text-kdmp-ink mb-1">Keranjang masih kosong</p>
-        <p class="text-xs text-kdmp-muted mb-4">Pilih produk usaha tani, hasil panen, UMKM lokal Desa Pawidean, sembako murah, atau saprotan dari katalog.</p>
         <button type="button" id="btn-cart-browse" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">Lihat Katalog</button>
       </div>
     `;
@@ -252,8 +254,9 @@ export function renderCartDrawer(navigateFn) {
   const grandTotal = subtotal + shippingFee + packingFee;
 
   body.innerHTML = `
-    <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 font-medium">
-      <strong>${escapeHtml(unit.name)}</strong> • Rekening: Bank Mandiri 1340031434763
+    <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 text-xs text-kdmp-ink font-medium flex items-center gap-2">
+      <i data-lucide="store" class="w-4 h-4 text-[#991B1B] stroke-[1.75] shrink-0" aria-hidden="true"></i>
+      <span><strong>${escapeHtml(unit.name)}</strong> <span class="text-slate-300">·</span> Bank Mandiri 1340031434763</span>
     </div>
     ${rowsHtml}
     <!-- Kalkulator Ongkir On-Demand -->
@@ -350,8 +353,9 @@ async function handleCheckout(unit, subtotal, shippingFee, packingFee, grandTota
 
   openModal(`Pesanan ${orderCode} Tercatat`, `
     <div class="space-y-4">
-      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm">
-        Pesanan Anda untuk <strong>${escapeHtml(unit.name)}</strong> telah dicatat dengan status <strong>pending_payment</strong>.
+      <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 text-kdmp-ink text-xs sm:text-sm flex items-start gap-4">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-700 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+        <span>Pesanan Anda untuk <strong>${escapeHtml(unit.name)}</strong> telah dicatat dengan status <strong>pending_payment</strong>.</span>
       </div>
       <textarea id="wa-msg-preview" rows="7" readonly class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-kdmp-ink">${escapeHtml(waMessage)}</textarea>
       <div class="flex flex-wrap gap-2 justify-end">

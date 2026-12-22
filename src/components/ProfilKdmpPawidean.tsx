@@ -219,9 +219,9 @@ export default function ProfilKdmpPawidean() {
           <aside className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             {/* Banner + Overlapping Avatar */}
             <div className="relative h-36 bg-gradient-to-br from-[#991B1B] via-[#B91C1C] to-slate-900">
-              <div className="absolute -bottom-8 left-5 w-16 h-16 rounded-full bg-white p-1 shadow-md border border-slate-200">
-                <div className="w-full h-full rounded-full bg-red-50 text-[#991B1B] flex items-center justify-center">
-                  <Building2 className="w-7 h-7" aria-hidden="true" />
+              <div className="absolute -bottom-8 left-5 w-16 h-16 rounded-full bg-white p-1 shadow-xs border border-slate-200/80">
+                <div className="w-full h-full rounded-full bg-white text-[#991B1B] flex items-center justify-center">
+                  <Building2 className="w-7 h-7" strokeWidth={1.75} aria-hidden="true" />
                 </div>
               </div>
             </div>
@@ -354,9 +354,9 @@ export default function ProfilKdmpPawidean() {
                   {KDMP_PAWIDEAN.pengurus.map((person) => (
                     <div
                       key={person.name}
-                      className="flex items-center gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"
+                      className="flex items-center gap-4 p-4 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition"
                     >
-                      <span className="w-9 h-9 rounded-full bg-red-100 text-[#991B1B] font-extrabold text-xs flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-[#991B1B] font-extrabold text-xs flex items-center justify-center shrink-0">
                         {person.name.slice(0, 2).toUpperCase()}
                       </span>
                       <div className="min-w-0">
@@ -374,9 +374,9 @@ export default function ProfilKdmpPawidean() {
                   {KDMP_PAWIDEAN.pengawas.map((person) => (
                     <div
                       key={person.name}
-                      className="flex items-center gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"
+                      className="flex items-center gap-4 p-4 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition"
                     >
-                      <span className="w-9 h-9 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">
                         {person.name.slice(0, 2).toUpperCase()}
                       </span>
                       <div className="min-w-0">
@@ -452,27 +452,24 @@ export default function ProfilKdmpPawidean() {
                   key={sub.id}
                   type="button"
                   onClick={() => setActiveDocTab(sub.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition bg-white ${
                     active
-                      ? 'bg-red-50 border-[#991B1B] text-[#991B1B]'
-                      : 'bg-white border-slate-200 text-[#475569] hover:border-slate-300'
+                      ? 'border-[#991B1B] text-[#991B1B]'
+                      : 'border-slate-200 text-[#475569] hover:border-slate-300'
                   }`}
                 >
-                  <span className={`w-2 h-2 rounded-full ${active ? 'bg-[#991B1B]' : 'bg-emerald-500'}`} />
-                  {sub.label}
-                  <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[#0F172A] text-[10px]">
-                    {sub.count}
-                  </span>
+                  <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-[#991B1B]' : 'bg-slate-400'}`} />
+                  <span>{sub.label}</span>
+                  <span className="text-slate-300" aria-hidden="true">·</span>
+                  <span className="text-[11px] font-mono text-slate-500">{sub.count}</span>
                 </button>
               );
             })}
           </div>
 
           {/* Header Sub-Dokumen */}
-          <div className="flex items-start gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
-            <span className="w-10 h-10 rounded-xl bg-[#991B1B] text-white flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-            </span>
+          <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50/70 border border-slate-200/80">
+            <ShieldCheck className="w-5 h-5 text-[#991B1B] shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
             <div>
               <h3 className="text-sm font-extrabold text-[#0F172A]">{currentDoc.title}</h3>
               <p className="text-xs text-[#475569] mt-0.5">{currentDoc.desc}</p>
@@ -481,12 +478,11 @@ export default function ProfilKdmpPawidean() {
 
           {/* Riwayat Dokumen: Tabel Desktop + Kartu Mobile */}
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0F172A] mb-4">
-              <History className="w-4 h-4 text-[#991B1B]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-4">
+              <History className="w-4 h-4 text-[#991B1B]" strokeWidth={1.75} aria-hidden="true" />
               <span>Riwayat Dokumen</span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px]">
-                {currentDoc.rows.length}
-              </span>
+              <span className="text-slate-300" aria-hidden="true">·</span>
+              <span className="text-[#0F172A] font-bold">{currentDoc.rows.length}</span>
             </div>
 
             {/* Desktop Table */}
@@ -584,23 +580,20 @@ export default function ProfilKdmpPawidean() {
             {KDMP_PAWIDEAN.bankAccounts.map((acc) => (
               <div
                 key={acc.number}
-                className="rounded-2xl p-4 text-white shadow-md flex flex-col justify-between gap-4 bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C]"
+                className="rounded-2xl p-4 sm:p-6 text-white shadow-xs flex flex-col justify-between gap-4 bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C]"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-base font-extrabold">{acc.bank}</span>
-                      {acc.isPrimary && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#D97706] text-white text-[10px] font-extrabold">
-                          Rekening Utama
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs text-red-100 mt-0.5">{acc.branch}</p>
+                  <div className="space-y-1">
+                    {acc.isPrimary && (
+                      <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-300" />
+                        <span>Rekening Utama</span>
+                      </div>
+                    )}
+                    <div className="text-base font-extrabold">{acc.bank}</div>
+                    <p className="text-xs text-red-100">{acc.branch}</p>
                   </div>
-                  <span className="w-10 h-10 rounded-xl bg-white/15 text-amber-300 flex items-center justify-center shrink-0">
-                    <Landmark className="w-5 h-5" aria-hidden="true" />
-                  </span>
+                  <Landmark className="w-5 h-5 text-amber-300 shrink-0 mt-1" strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="space-y-1">
                   <p className="text-[11px] uppercase tracking-wider text-red-200">Nomor Rekening</p>
