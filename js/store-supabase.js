@@ -1,0 +1,776 @@
+// ============================================================================
+// KDMP Desa Pawidean — State, Grounded Data & Supabase Client
+// 100% aligned with supabase/kdmp_pawidean_schema.sql (13 app tables + RLS)
+// ============================================================================
+
+export const ASSETS = {
+  hero: 'assets/hero.webp',
+  bibit: 'assets/bibit.webp',
+  buah: 'assets/buah.webp',
+  olahan: 'assets/olahan.webp',
+  sembako: 'assets/sembako.webp',
+  logo: 'Logo_Koperasi_Desa_Merah_Putih.webp',
+  struktur: 'Stuktur%20Kepengurusan.webp'
+};
+
+export const I18N = {
+  id: {
+    nav_home: 'Beranda', nav_about: 'Tentang', nav_services: 'Layanan', nav_catalog: 'Katalog',
+    nav_units: 'Gerai Desa', nav_trace: 'Trace QR', nav_b2b: 'B2B', nav_gallery: 'Galeri',
+    nav_news: 'Artikel', nav_contact: 'Kontak', cta_join: 'Gabung / Kemitraan',
+    hero_badge: 'Musdesus Mei 2025 • Desa Pawidean, Kec. Jatibarang, Indramayu',
+    hero_title: 'Portal Resmi Koperasi Desa Merah Putih (KDMP) Desa Pawidean',
+    hero_desc: 'Bagian dari program koperasi nasional (Inpres No. 9 Tahun 2025) di Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu — memperkuat ekonomi desa lewat simpan pinjam Bank Himbara 6%/tahun, usaha tani, sembako murah tanpa tengkulak, produk UMKM lokal, dan integrasi Simkopdes.',
+    btn_services: 'Lihat Bidang Usaha & Layanan',
+    btn_catalog: 'Belanja Katalog Tani & UMKM',
+    btn_trace: 'Cek QR Traceability'
+  },
+  en: {
+    nav_home: 'Home', nav_about: 'About', nav_services: 'Services', nav_catalog: 'Catalog',
+    nav_units: 'Village Outlet', nav_trace: 'QR Trace', nav_b2b: 'B2B', nav_gallery: 'Gallery',
+    nav_news: 'News', nav_contact: 'Contact', cta_join: 'Join / Partner',
+    hero_badge: 'Special Village Assembly May 2025 • Pawidean Village, Jatibarang, Indramayu',
+    hero_title: 'Official Portal of Merah Putih Village Cooperative (KDMP) Desa Pawidean',
+    hero_desc: 'Part of Indonesia’s national village cooperative program in Pawidean Village, Jatibarang, Indramayu — strengthening the village economy via 6%/year Himbara financing, agricultural harvest management, direct affordable staples, local MSMEs, and Simkopdes integration.',
+    btn_services: 'Explore Services',
+    btn_catalog: 'Shop Farm & MSME Catalog',
+    btn_trace: 'Verify QR Batch'
+  }
+};
+
+export const DOC_CATEGORIES = [
+  { id: 'akta_pendirian', label: 'Akta Pendirian', icon: 'scroll-text', desc: 'Akta notaris pendirian Koperasi Desa Merah Putih Pawidean beserta riwayat perubahannya.' },
+  { id: 'nib', label: 'Nomor Induk Berusaha (NIB)', icon: 'file-badge', desc: 'Nomor Induk Berusaha resmi yang diterbitkan melalui sistem OSS.' },
+  { id: 'npwp', label: 'Nomor Pokok Wajib Pajak (NPWP)', icon: 'receipt-text', desc: 'Identitas perpajakan resmi badan hukum Koperasi Desa Merah Putih Pawidean (KPP Pratama Indramayu).' },
+  { id: 'sk_ahu', label: 'Surat Keputusan Kemenkumham (SK AHU)', icon: 'award', desc: 'Keputusan Menteri Hukum RI tentang Pengesahan Pendirian Badan Hukum Koperasi.' }
+];
+
+export const INITIAL_SERVICES = [
+  {
+    id: 'simpan-pinjam', slug: 'simpan-pinjam', icon: 'landmark',
+    title: 'Simpan Pinjam (Himbara 6%/Th)', badge: 'BRI • BNI • Mandiri • BSI',
+    short: 'Akses pembiayaan modal usaha bunga 6% per tahun dengan dukungan Bank Himbara (BRI, BNI, Mandiri, BSI) serta pencatatan terintegrasi platform digital Simkopdes.',
+    requirements: 'Anggota aktif KDMP Desa Pawidean; verifikasi kelayakan usaha melalui pengurus dan pencatatan digital Simkopdes.',
+    hours: 'Senin–Jumat, 08.00–15.00 WIB',
+    waText: 'Halo Pengurus KDMP Desa Pawidean, saya ingin menanyakan persyaratan layanan Simpan Pinjam Himbara (6%/tahun).'
+  },
+  {
+    id: 'sembako-murah', slug: 'sembako-murah', icon: 'shopping-basket',
+    title: 'Sembako Murah Tanpa Tengkulak', badge: 'Langsung Distributor',
+    short: 'Penyediaan beras, minyak goreng, gula, dan kebutuhan pokok harian dengan harga murah langsung dari distributor resmi tanpa tengkulak.',
+    requirements: 'Terbuka bagi anggota dan seluruh warga Desa Pawidean di gerai operasional sekitar area Lapangan Bola Desa Pawidean.',
+    hours: 'Senin–Sabtu, 08.00–17.00 WIB',
+    waText: 'Halo Gerai Sembako KDMP Desa Pawidean, mohon info stok dan harga sembako murah hari ini.'
+  },
+  {
+    id: 'apotek-desa', slug: 'apotek-desa', icon: 'pill',
+    title: 'Apotek Desa', badge: 'Obat Esensial Bersubsidi',
+    short: 'Penyediaan obat-obatan esensial dengan harga bersubsidi dan terjangkau bagi masyarakat Desa Pawidean sesuai program nasional KDMP.',
+    requirements: 'Pelayanan langsung di gerai Apotek Desa KDMP sesuai koordinasi tenaga kefarmasian.',
+    hours: 'Senin–Sabtu, 08.00–17.00 WIB',
+    waText: 'Halo KDMP Desa Pawidean, mohon informasi ketersediaan layanan Apotek Desa.'
+  },
+  {
+    id: 'klinik-kesehatan', slug: 'klinik-kesehatan', icon: 'stethoscope',
+    title: 'Klinik Kesehatan', badge: 'Layanan Dasar Terjangkau',
+    short: 'Dukungan layanan pemeriksaan kesehatan dasar terjangkau untuk warga Desa Pawidean dan Kecamatan Jatibarang.',
+    requirements: 'Pelayanan terjadwal sesuai koordinasi pemerintah Desa Pawidean bersama tenaga kesehatan.',
+    hours: 'Senin–Sabtu, 08.00–14.00 WIB',
+    waText: 'Halo KDMP Desa Pawidean, mohon informasi jadwal layanan Klinik Kesehatan Desa.'
+  },
+  {
+    id: 'logistik-panen', slug: 'logistik-panen', icon: 'truck',
+    title: 'Logistik Panen & Usaha Tani', badge: 'Hasil Panen & UMKM',
+    short: 'Pengelolaan, penampungan, sortasi, distribusi, dan pemasaran hasil panen petani (termasuk Mangga Gedong Gincu IG ID G 000000205) serta produk UMKM lokal Desa Pawidean.',
+    requirements: 'Petani mitra dan pelaku UMKM Desa Pawidean mendaftarkan estimasi hasil panen atau produk ke pengurus.',
+    hours: 'Setiap hari (musim panen), 07.00–17.00 WIB',
+    waText: 'Halo Unit Usaha Tani & Logistik Panen KDMP Desa Pawidean, saya ingin menjadwalkan penyerapan hasil panen.'
+  },
+  {
+    id: 'pupuk-saprotan', slug: 'pupuk-saprotan', icon: 'sprout',
+    title: 'Pupuk & Saprotan (HET)', badge: 'Sesuai HET Resmi',
+    short: 'Penyediaan pupuk bersubsidi sesuai Harga Eceran Tertinggi (HET) resmi serta sarana produksi pertanian bagi kelompok tani Desa Pawidean.',
+    requirements: 'Mengikuti alokasi resmi penyaluran pupuk bersubsidi (e-RDKK) dan ketentuan kelompok tani di Desa Pawidean.',
+    hours: 'Senin–Sabtu, 07.30–16.00 WIB',
+    waText: 'Halo Unit Saprotan KDMP Desa Pawidean, mohon info jadwal tebus pupuk bersubsidi HET.'
+  }
+];
+
+export const INITIAL_UNITS = [
+  {
+    id: null,
+    code: 'KDMP-PAWIDEAN',
+    slug: 'pawidean',
+    name: 'Koperasi Desa Merah Putih Pawidean',
+    legalEntityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
+    village: 'Desa Pawidean, Kec. Jatibarang, Kab. Indramayu',
+    about: 'Koperasi Desa Merah Putih Pawidean merupakan unit penggerak ekonomi kerakyatan di Kecamatan Jatibarang, Kabupaten Indramayu yang bergerak di bidang perdagangan, hasil bumi (termasuk Mangga Gedong Gincu Indramayu IG ID G 000000205), simpan pinjam, pengelolaan UMKM lokal, serta 6 layanan dasar KDMP sesuai Inpres No. 9 Tahun 2025.',
+    focus: 'Simpan Pinjam (Himbara 6%/Th & Simkopdes), Usaha Tani & Hasil Panen, Sembako Murah Tanpa Tengkulak, serta Pengelolaan Produk UMKM Lokal',
+    address: 'Blok Desa RT. 014 RW. 004, Desa Pawidean, Kec. Jatibarang, Kab. Indramayu, Jawa Barat 45273',
+    addressDetail: {
+      provinsi: 'JAWA BARAT',
+      kabupaten: 'KAB. INDRAMAYU',
+      kecamatan: 'JATIBARANG',
+      desa: 'PAWIDEAN',
+      kodePos: '45273',
+      lengkap: 'Blok Desa RT. 014 RW. 004'
+    },
+    kemendagriCode: '32.12.13.2008',
+    coords: { lat: -6.43667, lng: 108.29250 },
+    hours: 'Senin–Sabtu, 08.00–16.00 WIB',
+    waDisplay: '[Nomor WA Admin KDMP Desa Pawidean]',
+    waDigits: '6280000000001',
+    qrisLabel: '[QRIS Resmi — KDMP Desa Pawidean]',
+    managerRole: 'Pengurus Operasional KDMP Desa Pawidean',
+    formation: 'Musyawarah Desa Khusus (Musdesus) Mei 2025 — dihadiri Kuwu Desa Pawidean (H. Warsono), Camat Jatibarang (Rory Firmansyah), serta unsur Koramil.',
+    digitalSystem: 'Terintegrasi platform digital Simkopdes',
+    financing: 'Dukungan pembiayaan Bank Himbara (BRI, BNI, Mandiri, BSI) bunga 6% per tahun',
+    nikKoperasi: '3212130140003',
+    legalNib: '1507250125545',
+    legalNpwp: '1000000003774766',
+    legalSkAhu: 'AHU-0068189.AH.01.29.TAHUN 2025',
+    legalSkDate: '24 Juni 2025',
+    legalAkta: 'Akta No. 18 Tanggal 16 Juni 2025',
+    deedNumber: '18',
+    legalNotary: 'Kusni Triharto S.H., M.Kn.',
+    legalSigner: 'a.n. Menteri Hukum RI — Dirjen AHU (Widodo)',
+    legalSkPdfUrl: 'dokumen/sk-ahu-kdmp-pawidean.pdf',
+    legalSkPdfFilename: 'sk-ahu-kdmp-pawidean.pdf',
+    pengurus: [
+      { id: 'off-1', officerGroup: 'Pengurus', name: 'Yahya S Tp', role: 'KETUA', sortOrder: 1 },
+      { id: 'off-2', officerGroup: 'Pengurus', name: 'Torih', role: 'WAKIL KETUA BIDANG USAHA', sortOrder: 2 },
+      { id: 'off-3', officerGroup: 'Pengurus', name: 'Ulwiyah', role: 'WAKIL KETUA BIDANG ANGGOTA', sortOrder: 3 },
+      { id: 'off-4', officerGroup: 'Pengurus', name: 'Lutfi Anwar', role: 'SEKRETARIS', sortOrder: 4 },
+      { id: 'off-5', officerGroup: 'Pengurus', name: 'Nurismo M Pd', role: 'BENDAHARA', sortOrder: 5 }
+    ],
+    pengawas: [
+      { id: 'off-6', officerGroup: 'Pengawas', name: 'Warsono', role: 'KETUA PENGAWAS', sortOrder: 6 },
+      { id: 'off-7', officerGroup: 'Pengawas', name: 'Agus Apriliatno', role: 'ANGGOTA PENGAWAS', sortOrder: 7 },
+      { id: 'off-8', officerGroup: 'Pengawas', name: 'Wartono', role: 'ANGGOTA PENGAWAS', sortOrder: 8 }
+    ],
+    documents: {
+      akta_pendirian: [
+        {
+          id: 'doc-akta-1', entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
+          number: '18', tag: 'PEMBENTUKAN', effectiveDate: '2025-06-16', expiryDate: '',
+          note: 'Notaris Kusni Triharto S.H., M.Kn. (Kab. Indramayu)',
+          fileName: 'Akta_Pendirian_KDMP_Pawidean.pdf', fileUrl: 'dokumen/sk-ahu-kdmp-pawidean.pdf', isCurrent: true
+        }
+      ],
+      nib: [
+        {
+          id: 'doc-nib-1', entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
+          number: '1507250125545', tag: 'TERBIT OSS', effectiveDate: '2025-07-15', expiryDate: '',
+          note: 'Lembaga OSS — Kementerian Investasi/BKPM',
+          fileName: 'NIB_KDMP_Pawidean.pdf', fileUrl: 'dokumen/sk-ahu-kdmp-pawidean.pdf', isCurrent: true
+        }
+      ],
+      npwp: [
+        {
+          id: 'doc-npwp-1', entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
+          number: '1000000003774766', tag: 'TERDAFTAR DJP', effectiveDate: '2025-07-10', expiryDate: '',
+          note: 'KPP Pratama Indramayu — Blok Desa RT. 014 RW. 004, Pawidean, Jatibarang',
+          fileName: 'npwp-kdmp-pawidean.pdf', fileUrl: 'dokumen/npwp-kdmp-pawidean.pdf', isCurrent: true
+        }
+      ],
+      sk_ahu: [
+        {
+          id: 'doc-sk-1', entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
+          number: 'AHU-0068189.AH.01.29.TAHUN 2025', tag: 'PENGESAHAN', effectiveDate: '2025-06-24', expiryDate: '',
+          note: 'Ditetapkan di Jakarta — a.n. Menteri Hukum RI (Dirjen AHU: Widodo)',
+          fileName: 'sk-ahu-kdmp-pawidean.pdf', fileUrl: 'dokumen/sk-ahu-kdmp-pawidean.pdf', isCurrent: true
+        }
+      ]
+    },
+    bankAccounts: [
+      {
+        id: 'bank-1', bank: 'Bank Mandiri', nomor: '1340031434763',
+        atasNama: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
+        cabang: 'Rekening Resmi Koperasi Desa Merah Putih Pawidean',
+        utama: true, isActive: true
+      }
+    ],
+    members: [
+      { id: 'mem-101', nama: 'Yahya S Tp', tanggalTerdaftar: '2025-06-24', jenisKelamin: 'Laki-laki', noHp: 'Belum diisi', status: 'Aktif', peran: 'Ketua Pengurus', alamat: 'Blok Desa Pawidean', custom: {} },
+      { id: 'mem-102', nama: 'Torih', tanggalTerdaftar: '2025-06-24', jenisKelamin: 'Laki-laki', noHp: 'Belum diisi', status: 'Aktif', peran: 'Wakil Ketua Bidang Usaha', alamat: 'Blok Desa Pawidean', custom: {} },
+      { id: 'mem-103', nama: 'Ulwiyah', tanggalTerdaftar: '2025-06-24', jenisKelamin: 'Perempuan', noHp: 'Belum diisi', status: 'Aktif', peran: 'Wakil Ketua Bidang Anggota', alamat: 'Blok Desa Pawidean', custom: {} },
+      { id: 'mem-104', nama: 'Lutfi Anwar', tanggalTerdaftar: '2025-06-24', jenisKelamin: 'Laki-laki', noHp: 'Belum diisi', status: 'Aktif', peran: 'Sekretaris', alamat: 'Blok Desa Pawidean', custom: {} },
+      { id: 'mem-105', nama: 'Nurismo M Pd', tanggalTerdaftar: '2025-06-24', jenisKelamin: 'Laki-laki', noHp: 'Belum diisi', status: 'Aktif', peran: 'Bendahara', alamat: 'Blok Desa Pawidean', custom: {} },
+      { id: 'mem-106', nama: 'Warsono', tanggalTerdaftar: '2025-06-24', jenisKelamin: 'Laki-laki', noHp: 'Belum diisi', status: 'Aktif', peran: 'Ketua Pengawas', alamat: 'Blok Desa Pawidean', custom: {} },
+      { id: 'mem-107', nama: 'Agus Apriliatno', tanggalTerdaftar: '2025-06-24', jenisKelamin: 'Laki-laki', noHp: 'Belum diisi', status: 'Aktif', peran: 'Anggota Pengawas', alamat: 'Blok Desa Pawidean', custom: {} },
+      { id: 'mem-108', nama: 'Wartono', tanggalTerdaftar: '2025-06-24', jenisKelamin: 'Laki-laki', noHp: 'Belum diisi', status: 'Aktif', peran: 'Anggota Pengawas', alamat: 'Blok Desa Pawidean', custom: {} }
+    ],
+    memberSettings: {
+      visibleColumns: { nama: true, tanggalTerdaftar: true, jenisKelamin: true, noHp: true, status: true, peran: true, alamat: false },
+      customFields: [],
+      viewMode: 'table',
+      maskHp: false
+    }
+  }
+];
+
+export const CATEGORY_MAP = {
+  bibit: 'Bibit & Usaha Tani',
+  buah: 'Buah & Hasil Panen',
+  olahan: 'Produk UMKM Lokal',
+  sembako: 'Sembako Murah',
+  pupuk_saprotan: 'Pupuk & Saprotan',
+  apotek: 'Apotek Desa'
+};
+
+export const INITIAL_CATALOG = [
+  { id: 'sku-bb-60', sku: 'BB-PWD-60', unitSlug: 'pawidean', name: 'Bibit Okulasi Mangga Gedong Gincu (60 cm)', category: 'Bibit & Usaha Tani', dbCategory: 'bibit', isMangoIG: true, price: 45000, unitLabel: 'polybag', stock: 120, image: ASSETS.bibit, desc: 'Bibit okulasi sehat tinggi ±60 cm dari entres indukan Mangga Gedong Gincu Indramayu untuk program usaha tani Desa Pawidean.' },
+  { id: 'sku-bb-100', sku: 'BB-PWD-100', unitSlug: 'pawidean', name: 'Bibit Okulasi Mangga Gedong Gincu (80–100 cm)', category: 'Bibit & Usaha Tani', dbCategory: 'bibit', isMangoIG: true, price: 75000, unitLabel: 'polybag', stock: 85, image: ASSETS.bibit, desc: 'Bibit okulasi batang kokoh tinggi 80–100 cm, perakaran mapan siap tanam untuk kebun anggota KDMP Desa Pawidean.' },
+  { id: 'sku-bh-gradea', sku: 'BH-PWD-A', unitSlug: 'pawidean', name: 'Buah Segar Mangga Gedong Gincu Grade A', category: 'Buah & Hasil Panen', dbCategory: 'buah', isMangoIG: true, price: 48000, unitLabel: 'kg', stock: 240, image: ASSETS.buah, desc: 'Hasil panen petani pilihan rona merah-jingga khas Indikasi Geografis ID G 000000205, aroma harum manis.' },
+  { id: 'sku-bh-box5', sku: 'BH-PWD-BOX5', unitSlug: 'pawidean', name: 'Hasil Panen Mangga Box Kolektif 5 kg', category: 'Buah & Hasil Panen', dbCategory: 'buah', isMangoIG: true, price: 215000, unitLabel: 'box 5 kg', stock: 60, image: ASSETS.buah, desc: 'Kemasan kardus kolektif 5 kg hasil sortasi unit usaha tani KDMP Desa Pawidean, cocok untuk keluarga & hampers.' },
+  { id: 'sku-bh-gradec10', sku: 'BH-PWD-C10', unitSlug: 'pawidean', name: 'Hasil Panen Mangga Grade C Bahan Jus (Box 10 kg)', category: 'Buah & Hasil Panen', dbCategory: 'buah', isMangoIG: true, price: 260000, unitLabel: 'box 10 kg', stock: 45, image: ASSETS.buah, desc: 'Mangga matang pohon ukuran variatif khusus bahan baku jus, katering, dan UMKM minuman binaan desa.' },
+  { id: 'sku-ol-dodol', sku: 'UMKM-PWD-DS', unitSlug: 'pawidean', name: 'Dodol & Selai Mangga UMKM Desa Pawidean', category: 'Produk UMKM Lokal', dbCategory: 'olahan', isMangoIG: true, price: 35000, unitLabel: 'paket', stock: 90, image: ASSETS.olahan, desc: 'Produk olahan UMKM lokal Desa Pawidean: dodol legit dan selai buah asli Mangga Gedong Gincu tanpa pemanis buatan.' },
+  { id: 'sku-ol-frozen', sku: 'UMKM-PWD-FRZ', unitSlug: 'pawidean', name: 'Jus / Frozen Mangga Gedong Gincu (500 g)', category: 'Produk UMKM Lokal', dbCategory: 'olahan', isMangoIG: true, price: 32000, unitLabel: 'pouch 500 g', stock: 75, image: ASSETS.olahan, desc: 'Puree dan potongan daging buah beku higienis 500 g hasil kurasi produk UMKM KDMP Desa Pawidean.' },
+  { id: 'sku-ol-manisan', sku: 'UMKM-PWD-MK', unitSlug: 'pawidean', name: 'Manisan Kering & Keripik Mangga UMKM Pawidean', category: 'Produk UMKM Lokal', dbCategory: 'olahan', isMangoIG: true, price: 28000, unitLabel: 'kemasan 150 g', stock: 110, image: ASSETS.olahan, desc: 'Camilan renyah dan manisan kering olahan UMKM warga Desa Pawidean, tersedia di gerai area Lapangan Bola.' },
+  { id: 'sku-sb-paket', sku: 'SB-PWD-01', unitSlug: 'pawidean', name: 'Paket Sembako Murah Tanpa Tengkulak (Beras 5 kg, Minyak 1 L, Gula 1 kg)', category: 'Sembako Murah', dbCategory: 'sembako', isMangoIG: false, price: 98000, unitLabel: 'paket', stock: 150, image: ASSETS.sembako, desc: 'Paket kebutuhan pokok murah langsung dari distributor mitra KDMP Desa Pawidean tanpa tengkulak di gerai sekitar Lapangan Bola.' },
+  { id: 'sku-sp-het', sku: 'SP-PWD-01', unitSlug: 'pawidean', name: 'Pupuk & Saprotan Bersubsidi Sesuai HET Resmi', category: 'Pupuk & Saprotan', dbCategory: 'pupuk_saprotan', isMangoIG: false, price: 112500, unitLabel: 'sak 50 kg (acuan HET)', stock: 200, image: ASSETS.sembako, desc: 'Penyaluran pupuk bersubsidi dan sarana produksi pertanian sesuai ketentuan HET dan alokasi resmi kelompok tani Desa Pawidean.' }
+];
+
+export const INITIAL_QR_BATCHES = [
+  { code: 'BB-PWD-2026-001', unitSlug: 'pawidean', commodity: 'Bibit & Usaha Tani', productName: 'Bibit Okulasi Mangga Gedong Gincu 80–100 cm', date: '2026-11-18', grade: 'Bibit Unggul Indramayu', ig: 'IG ID G 000000205 (DJKI Kemenkum RI, 6 Agt 2025)', steps: ['Seleksi entres pohon induk oleh tim usaha tani KDMP Desa Pawidean', 'Okulasi & karantina media polybag terdata pada sistem Simkopdes', 'Verifikasi kesehatan daun & siap distribusi di area Lapangan Bola Desa Pawidean'] },
+  { code: 'BH-PWD-2026-014', unitSlug: 'pawidean', commodity: 'Buah & Hasil Panen', productName: 'Buah Segar Mangga Gedong Gincu Grade A', date: '2026-12-10', grade: 'Grade A (Rona Merah-Jingga >50%)', ig: 'IG ID G 000000205 (DJKI Kemenkum RI, 6 Agt 2025)', steps: ['Panen petik matang pohon dari petani anggota Desa Pawidean, Kec. Jatibarang', 'Sortasi mutu, pencucian getah, dan penimbangan di titik pengelolaan hasil panen KDMP Pawidean', 'Pengemasan ventilasi & label QR Traceability resmi'] },
+  { code: 'UMKM-PWD-2026-008', unitSlug: 'pawidean', commodity: 'Produk UMKM Lokal', productName: 'Dodol, Selai & Manisan Kering UMKM Desa Pawidean', date: '2026-12-14', grade: 'Standar Kurasi UMKM KDMP Desa Pawidean', ig: 'Bahan baku IG ID G 000000205 & UMKM Lokal', steps: ['Penerimaan bahan baku lokal dari petani anggota Desa Pawidean', 'Pengolahan higienis & kurasi kemasan oleh pengelola UMKM KDMP Desa Pawidean', 'Distribusi di gerai sekitar area Lapangan Bola Desa Pawidean & pemasaran daring'] },
+  { code: 'SB-PWD-2026-021', unitSlug: 'pawidean', commodity: 'Sembako Murah Tanpa Tengkulak', productName: 'Beras Medium, Minyak Goreng & Gula Pasir', date: '2026-12-16', grade: 'Pangan Pokok Langsung Distributor', ig: 'Distribusi Resmi KDMP Desa Pawidean', steps: ['Pengadaan langsung dari distributor mitra tanpa tengkulak', 'Pengecekan berat bersih, mutu, dan pencatatan stok digital Simkopdes', 'Siap ditebus warga di gerai sekitar area Lapangan Bola Desa Pawidean'] },
+  { code: 'HP-PWD-2026-009', unitSlug: 'pawidean', commodity: 'Pengelolaan Hasil Panen', productName: 'Konsolidasi Hasil Pertanian Desa Pawidean', date: '2026-12-18', grade: 'Lolos Timbang & Sortasi Usaha Tani', ig: 'Unit Usaha Tani KDMP Desa Pawidean', steps: ['Pencatatan hasil panen petani Desa Pawidean pada log koperasi', 'Penimbangan transparan & pencatatan digital terintegrasi Simkopdes', 'Distribusi ke pasar grosir dan mitra penyerapan B2B'] },
+  { code: 'SP-PWD-2026-004', unitSlug: 'pawidean', commodity: 'Pupuk & Saprotan HET', productName: 'Pupuk Bersubsidi Alokasi Kelompok Tani Pawidean', date: '2026-12-12', grade: 'Sesuai Harga Eceran Tertinggi (HET) Resmi', ig: 'Distribusi Saprotan KDMP Desa Pawidean', steps: ['Penerimaan kuota resmi distributor pupuk bersubsidi', 'Pencocokan alokasi e-RDKK petani anggota Desa Pawidean', 'Penyaluran transparan sesuai HET resmi pemerintah'] }
+];
+
+export const GALLERY_ITEMS = [
+  { id: 'g1', cat: 'Musdesus & Kelembagaan', title: 'Musyawarah Desa Khusus (Musdesus) Pembentukan KDMP Desa Pawidean', date: 'Mei 2025', img: ASSETS.hero, caption: 'Pembentukan KDMP Desa Pawidean melalui Musdesus Mei 2025 dihadiri Kuwu Desa Pawidean (H. Warsono), Camat Jatibarang (Rory Firmansyah), serta unsur Koramil.' },
+  { id: 'g2', cat: 'Usaha Tani & Panen', title: 'Pengelolaan Hasil Panen & Sortasi Komoditas Petani Pawidean', date: 'Desember 2026', img: ASSETS.buah, caption: 'Seleksi buah segar dan hasil tani petani Desa Pawidean, termasuk Mangga Gedong Gincu Indramayu (ID G 000000205).' },
+  { id: 'g3', cat: 'Usaha Tani & Panen', title: 'Penguatan Bibit & Sarana Usaha Tani Desa Pawidean', date: 'November 2026', img: ASSETS.bibit, caption: 'Dukungan bibit unggul dan sarana usaha tani bagi anggota koperasi di Desa Pawidean, Kecamatan Jatibarang.' },
+  { id: 'g4', cat: 'UMKM Lokal', title: 'Pengelolaan & Pemasaran Produk UMKM Lokal Desa Pawidean', date: 'Desember 2026', img: ASSETS.olahan, caption: 'Kurasi kemasan dan pemasaran produk UMKM lokal warga Desa Pawidean di gerai sekitar area Lapangan Bola.' },
+  { id: 'g5', cat: 'Sembako & Operasional', title: 'Soft Opening & Gerai Sembako Murah Area Lapangan Bola Pawidean', date: 'Desember 2026', img: ASSETS.sembako, caption: 'Aktivitas operasional gerai kebutuhan pokok murah tanpa tengkulak di sekitar area Lapangan Bola Desa Pawidean.' }
+];
+
+export const INITIAL_ARTICLES = [
+  { id: 'art-1', slug: 'pembentukan-musdesus-dan-soft-opening-kdmp-pawidean', category: 'Profil & Kelembagaan', date: 'Mei 2025', title: 'KDMP Desa Pawidean Resmi Dibentuk Melalui Musdesus Mei 2025 dan Beroperasi di Area Lapangan Bola', image: ASSETS.hero, summary: 'Dibentuk lewat Musyawarah Desa Khusus (Musdesus) Mei 2025 bersama Kuwu H. Warsono, Camat Jatibarang Rory Firmansyah, dan unsur Koramil untuk memperkuat ekonomi Desa Pawidean.', body: 'Koperasi Desa Merah Putih (KDMP) Desa Pawidean merupakan bagian dari program koperasi nasional yang dibentuk di Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu untuk memperkuat ekonomi desa. Pembentukannya dilaksanakan melalui Musyawarah Desa Khusus (Musdesus) pada Mei 2025 yang dihadiri oleh Kuwu Desa Pawidean (H. Warsono), Camat Jatibarang (Rory Firmansyah), serta unsur Koramil. Aktivitas operasional dan soft opening KDMP Pawidean berlokasi di sekitar area Lapangan Bola Desa Pawidean.' },
+  { id: 'art-2', slug: 'integrasi-simkopdes-dan-pembiayaan-bank-himbara-6-persen', category: 'Pembiayaan & Digital', date: '15 Desember 2026', title: 'Integrasi Platform Digital Simkopdes & Dukungan Pembiayaan Bank Himbara (BRI, BNI, Mandiri, BSI) Bunga 6%/Tahun', image: ASSETS.sembako, summary: 'KDMP Desa Pawidean terhubung dengan platform digital Simkopdes dan memperoleh dukungan akses pembiayaan Bank Himbara dengan bunga ringan 6% per tahun.', body: 'Untuk memastikan tata kelola koperasi desa yang modern, transparan, dan akuntabel, KDMP Desa Pawidean terintegrasi dengan platform digital Simkopdes. Di sisi permodalan dan penguatan usaha warga, koperasi ini juga mendapat dukungan pembiayaan melalui Bank Himbara (BRI, BNI, Mandiri, dan BSI) dengan tingkat bunga 6% per tahun guna mendukung simpan pinjam, usaha tani, dan pengembangan UMKM lokal.' },
+  { id: 'art-3', slug: 'bidang-usaha-tani-sembako-murah-dan-umkm-pawidean', category: 'Bidang Usaha', date: '20 Desember 2026', title: 'Sinergi Usaha Tani, Sembako Murah Tanpa Tengkulak & Pengelolaan Produk UMKM Lokal Desa Pawidean', image: ASSETS.buah, summary: 'Empat sektor penggerak ekonomi KDMP Desa Pawidean menyatukan pengelolaan hasil panen, kebutuhan pokok terjangkau, dan pemasaran produk UMKM warga.', body: 'KDMP Desa Pawidean bergerak aktif di sektor simpan pinjam, usaha tani (pengelolaan hasil panen termasuk komoditas unggulan Indramayu seperti Mangga Gedong Gincu IG ID G 000000205), penyediaan kebutuhan pokok murah tanpa tengkulak, serta pengelolaan produk UMKM lokal. Melalui portal PWA ini, warga dan mitra pembeli dapat memeriksa katalog, menelusuri QR Traceability batch, hingga mengajukan kemitraan B2B secara langsung.' }
+];
+
+export const TESTIMONIALS = [
+  { role: 'Petani Anggota Usaha Tani — Desa Pawidean', rating: 5, quote: 'Pengelolaan hasil panen melalui KDMP Desa Pawidean membuat sortasi lebih transparan dan memutus rantai tengkulak saat musim panen.' },
+  { role: 'Warga Pembeli Gerai Sembako — Area Lapangan Bola Pawidean', rating: 5, quote: 'Belanja beras, minyak goreng, dan gula di gerai KDMP Pawidean lebih hemat karena kebutuhan pokok disalurkan langsung tanpa tengkulak.' },
+  { role: 'Pelaku UMKM Lokal — Desa Pawidean', rating: 5, quote: 'Produk olahan UMKM kami dibantu pengemasan dan pemasarannya melalui KDMP Desa Pawidean serta didukung akses pembiayaan bunga 6% per tahun.' }
+];
+
+export function safeLoad(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+export function safeSave(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (_) { /* ignore */ }
+}
+
+export const state = {
+  lang: safeLoad('kdmp_pawidean_lang', 'id'),
+  route: window.location.hash.replace(/^#/, '') || '/',
+  supabaseConfig: {
+    url: window.KDMP_SUPABASE_URL || safeLoad('kdmp_sb_url', ''),
+    anonKey: window.KDMP_SUPABASE_ANON_KEY || safeLoad('kdmp_sb_key', '')
+  },
+  supabaseConnected: false,
+  services: JSON.parse(JSON.stringify(INITIAL_SERVICES)),
+  units: JSON.parse(JSON.stringify(INITIAL_UNITS)),
+  catalog: safeLoad('kdmp_pawidean_catalog', INITIAL_CATALOG),
+  qrBatches: safeLoad('kdmp_pawidean_qr', INITIAL_QR_BATCHES),
+  articles: safeLoad('kdmp_pawidean_articles', INITIAL_ARTICLES),
+  cart: safeLoad('kdmp_pawidean_cart', []),
+  shippingZone: 'indramayu',
+  needsWoodCrate: false,
+  orders: safeLoad('kdmp_pawidean_orders', [
+    { orderCode: 'ORD-PWD-2026-001', unitSlug: 'pawidean', customerName: 'Pembeli Kolektif (Sampel Sistem)', customerWa: '[Nomor WA Pembeli]', itemsSummary: 'Paket Sembako Murah Tanpa Tengkulak x1 paket', total: 98000, status: 'pending_payment', createdAt: '2026-12-20 10:15' }
+  ]),
+  inbox: safeLoad('kdmp_pawidean_inbox', [
+    { id: 'inq-1', type: 'kemitraan_ekspor', sender: 'Mitra Distributor Pangan (Sampel Sistem)', org: 'Distributor Pangan Regional', contact: '[Kontak Mitra]', topic: 'Hasil Panen Mangga & Produk UMKM Desa Pawidean', volume: '500 kg / minggu', message: 'Mohon penawaran harga grosir dan jadwal pasokan musim panen dari KDMP Desa Pawidean.', status: 'new', createdAt: '2026-12-19 14:20' }
+  ]),
+  syncLogs: safeLoad('kdmp_pawidean_sync_logs', [
+    { time: '2026-12-22 10:00', direction: 'scheduled_10m', table: 'units, unit_documents, unit_bank_accounts, unit_officers, members', rows: 16, status: 'success', note: 'Skema kdmp_pawidean_schema.sql siap sinkronisasi' }
+  ]),
+  session: safeLoad('kdmp_pawidean_session', null),
+  pendingRedirect: null,
+  catalogFilter: { cat: 'Semua', unit: 'Semua', query: '' },
+  galleryFilter: 'Semua',
+  unitMainTab: 'profil',
+  unitDocTab: 'akta_pendirian',
+  adminTab: 'anggota',
+  adminDocTab: 'akta_pendirian',
+  memberFilter: { query: '', gender: 'ALL', status: 'ALL', sort: 'date_desc' },
+  deferredInstallPrompt: null
+};
+
+export function persistState() {
+  safeSave('kdmp_pawidean_lang', state.lang);
+  safeSave('kdmp_pawidean_catalog', state.catalog);
+  safeSave('kdmp_pawidean_qr', state.qrBatches);
+  safeSave('kdmp_pawidean_articles', state.articles);
+  safeSave('kdmp_pawidean_cart', state.cart);
+  safeSave('kdmp_pawidean_orders', state.orders);
+  safeSave('kdmp_pawidean_inbox', state.inbox);
+  safeSave('kdmp_pawidean_sync_logs', state.syncLogs);
+  safeSave('kdmp_pawidean_session', state.session);
+}
+
+// ============================================================================
+// HELPERS
+// ============================================================================
+export function t(key) {
+  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.id[key] || key;
+}
+
+export function formatRp(num) {
+  return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+}
+
+export function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+export function getUnit(slug) {
+  return state.units.find((u) => u.slug === slug) || state.units[0];
+}
+
+export function getCartUnitSlug() {
+  if (state.cart.length === 0) return null;
+  const first = state.catalog.find((c) => c.id === state.cart[0].id);
+  return first ? first.unitSlug : null;
+}
+
+export function formatIndoDate(dateStr) {
+  if (!dateStr) return '-';
+  const parts = String(dateStr).split('-');
+  if (parts.length !== 3) return dateStr;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const m = parseInt(parts[1], 10) - 1;
+  const d = parseInt(parts[2], 10);
+  if (isNaN(m) || isNaN(d) || !months[m]) return dateStr;
+  return `${d} ${months[m]} ${parts[0]}`;
+}
+
+export function formatPhoneDisplay(hp, mask) {
+  const clean = String(hp || '').trim();
+  if (!clean || clean.toLowerCase() === 'belum diisi') return 'Belum diisi';
+  if (!mask || clean.length < 7) return clean;
+  return clean.slice(0, 4) + '••••' + clean.slice(-3);
+}
+
+export function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+  const el = document.createElement('div');
+  const colors = type === 'error'
+    ? 'bg-red-900 text-white border-red-700'
+    : type === 'success'
+    ? 'bg-emerald-800 text-white border-emerald-600'
+    : 'bg-slate-900 text-white border-slate-700';
+  el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium fade-in ${colors}`;
+  el.textContent = message;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.25s ease';
+    setTimeout(() => el.remove(), 260);
+  }, 3000);
+}
+
+export async function copyText(text, toastMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  showToast(toastMsg || 'Disalin ke clipboard!', 'success');
+}
+
+export function openModal(title, htmlContent, options = {}) {
+  const dialog = document.getElementById('app-modal-dialog');
+  if (dialog) {
+    dialog.classList.toggle('max-w-4xl', Boolean(options.wide));
+    dialog.classList.toggle('max-w-lg', !options.wide);
+  }
+  document.getElementById('app-modal-title').textContent = title;
+  document.getElementById('app-modal-body').innerHTML = htmlContent;
+  document.getElementById('app-modal').classList.remove('hidden');
+  if (window.lucide) lucide.createIcons();
+}
+
+export function closeModal() {
+  document.getElementById('app-modal').classList.add('hidden');
+  document.getElementById('app-modal-body').innerHTML = '';
+}
+
+export function updateCartBadge() {
+  const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+  const badge = document.getElementById('cart-badge');
+  if (!badge) return;
+  if (totalQty > 0) {
+    badge.textContent = String(totalQty);
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+export function renderQrisSvg(unitName, qrisLabel) {
+  return `
+    <div class="bg-white border border-slate-200 rounded-xl p-3 text-center">
+      <svg viewBox="0 0 160 160" width="144" height="144" class="w-36 h-36 mx-auto mb-2" role="img" aria-label="Slot QRIS Resmi ${escapeHtml(unitName)}">
+        <rect width="160" height="160" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+        <rect x="14" y="14" width="38" height="38" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+        <rect x="25" y="25" width="16" height="16" fill="#991B1B"/>
+        <rect x="108" y="14" width="38" height="38" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+        <rect x="119" y="25" width="16" height="16" fill="#0F172A"/>
+        <rect x="14" y="108" width="38" height="38" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+        <rect x="25" y="119" width="16" height="16" fill="#0F172A"/>
+        <rect x="64" y="18" width="10" height="10" fill="#0F172A"/>
+        <rect x="82" y="18" width="10" height="10" fill="#0F172A"/>
+        <rect x="64" y="36" width="28" height="10" fill="#991B1B"/>
+        <rect x="18" y="64" width="16" height="10" fill="#0F172A"/>
+        <rect x="44" y="64" width="14" height="28" fill="#0F172A"/>
+        <rect x="68" y="64" width="24" height="24" rx="4" fill="#991B1B"/>
+        <rect x="102" y="64" width="16" height="12" fill="#0F172A"/>
+        <rect x="128" y="64" width="16" height="26" fill="#0F172A"/>
+        <rect x="68" y="98" width="14" height="14" fill="#0F172A"/>
+        <rect x="92" y="98" width="24" height="12" fill="#0F172A"/>
+        <rect x="68" y="124" width="30" height="16" fill="#0F172A"/>
+        <rect x="110" y="122" width="34" height="18" fill="#991B1B"/>
+      </svg>
+      <div class="text-xs font-bold text-kdmp-ink">${escapeHtml(qrisLabel)}</div>
+      <div class="text-[11px] text-kdmp-muted mt-0.5">Unggah PNG/SVG QRIS resmi unit di Panel Admin</div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// SUPABASE CLIENT — ALIGNED 100% TO kdmp_pawidean_schema.sql
+// Tables: units, users, unit_documents, unit_bank_accounts, unit_officers,
+//         unit_services, members, products, orders, order_items, payments,
+//         traceability_batches, inquiries, posts
+// ============================================================================
+export const supabaseApi = {
+  isConfigured() {
+    return Boolean(state.supabaseConfig.url && state.supabaseConfig.anonKey);
+  },
+  headers(extra = {}) {
+    const token = (state.session && state.session.accessToken) || state.supabaseConfig.anonKey;
+    return Object.assign({
+      apikey: state.supabaseConfig.anonKey,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    }, extra);
+  },
+  async request(path, method = 'GET', body, extraHeaders = {}) {
+    if (!this.isConfigured()) return null;
+    const base = state.supabaseConfig.url.replace(/\/+$/, '');
+    const res = await fetch(`${base}/rest/v1/${path}`, {
+      method,
+      headers: this.headers(extraHeaders),
+      body: body !== undefined ? JSON.stringify(body) : undefined
+    });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      throw new Error(`Supabase HTTP ${res.status}: ${txt}`);
+    }
+    if (res.status === 204) return [];
+    const txt = await res.text();
+    return txt ? JSON.parse(txt) : [];
+  },
+  async signIn(email, password) {
+    const base = state.supabaseConfig.url.replace(/\/+$/, '');
+    const res = await fetch(`${base}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { apikey: state.supabaseConfig.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error_description || data.msg || 'Login Supabase gagal');
+    // Fetch RBAC role from public.users
+    let profile = null;
+    try {
+      const profRes = await fetch(`${base}/rest/v1/users?id=eq.${encodeURIComponent(data.user.id)}&select=role,unit_id,full_name&limit=1`, {
+        headers: { apikey: state.supabaseConfig.anonKey, Authorization: `Bearer ${data.access_token}` }
+      });
+      if (profRes.ok) {
+        const arr = await profRes.json();
+        profile = arr[0] || null;
+      }
+    } catch (_) { /* ignore */ }
+    return { accessToken: data.access_token, user: data.user, profile };
+  },
+  async syncUnitFromSupabase(slug = 'pawidean') {
+    if (!this.isConfigured()) {
+      state.supabaseConnected = false;
+      return false;
+    }
+    try {
+      const units = await this.request(`units?slug=eq.${encodeURIComponent(slug)}&select=*&limit=1`);
+      if (!units || !units.length) return false;
+      const u = units[0];
+      const unit = getUnit(slug);
+      unit.id = u.id;
+      unit.code = u.code || unit.code;
+      unit.name = u.name || unit.name;
+      if (u.about) unit.about = u.about;
+      if (u.nik) unit.nikKoperasi = u.nik;
+      if (u.nib) unit.legalNib = u.nib;
+      if (u.npwp) unit.legalNpwp = u.npwp;
+      if (u.sk_ahu_number) unit.legalSkAhu = u.sk_ahu_number;
+      if (u.deed_number) unit.deedNumber = u.deed_number;
+      if (u.address) unit.address = u.address;
+      if (u.postal_code && unit.addressDetail) unit.addressDetail.kodePos = u.postal_code;
+      if (u.province && unit.addressDetail) unit.addressDetail.provinsi = u.province;
+      if (u.regency && unit.addressDetail) unit.addressDetail.kabupaten = u.regency;
+      if (u.district && unit.addressDetail) unit.addressDetail.kecamatan = u.district;
+      if (u.village && unit.addressDetail) unit.addressDetail.desa = u.village;
+      if (u.latitude && u.longitude) unit.coords = { lat: Number(u.latitude), lng: Number(u.longitude) };
+      if (u.kemendagri_code) unit.kemendagriCode = u.kemendagri_code;
+
+      // Parallel fetch public unit relations from kdmp_pawidean_schema.sql
+      const [docs, banks, officers, services, products, batches, posts] = await Promise.all([
+        this.request(`unit_documents?unit_id=eq.${u.id}&order=is_current.desc,created_at.desc`).catch(() => []),
+        this.request(`unit_bank_accounts?unit_id=eq.${u.id}&is_active=eq.true&order=is_primary.desc,created_at.asc`).catch(() => []),
+        this.request(`unit_officers?unit_id=eq.${u.id}&is_active=eq.true&order=sort_order.asc`).catch(() => []),
+        this.request(`unit_services?unit_id=eq.${u.id}&is_active=eq.true&order=sort_order.asc`).catch(() => []),
+        this.request(`products?unit_id=eq.${u.id}&is_active=eq.true&order=created_at.desc`).catch(() => []),
+        this.request(`traceability_batches?unit_id=eq.${u.id}&order=harvest_or_prod_date.desc`).catch(() => []),
+        this.request(`posts?is_published=eq.true&order=published_at.desc`).catch(() => [])
+      ]);
+
+      if (Array.isArray(docs) && docs.length) {
+        const grouped = { akta_pendirian: [], nib: [], npwp: [], sk_ahu: [] };
+        docs.forEach((d) => {
+          if (!grouped[d.doc_type]) return;
+          grouped[d.doc_type].push({
+            id: d.id, entityName: d.entity_name, number: d.doc_number || '',
+            tag: d.tag || 'TERKINI', effectiveDate: d.effective_date || '', expiryDate: d.expiry_date || '',
+            note: d.issuer_notes || '-', fileName: d.file_name || '', fileUrl: d.file_url || '', isCurrent: Boolean(d.is_current)
+          });
+        });
+        Object.keys(grouped).forEach((k) => { if (grouped[k].length) unit.documents[k] = grouped[k]; });
+      }
+
+      if (Array.isArray(banks) && banks.length) {
+        unit.bankAccounts = banks.map((b) => ({
+          id: b.id, bank: b.bank_name, nomor: b.account_number, atasNama: b.account_holder,
+          cabang: b.branch_notes || '', utama: Boolean(b.is_primary), isActive: Boolean(b.is_active)
+        }));
+      }
+
+      if (Array.isArray(officers) && officers.length) {
+        unit.pengurus = officers.filter((o) => o.officer_group === 'Pengurus').map((o) => ({
+          id: o.id, officerGroup: 'Pengurus', name: o.full_name, role: o.position, sortOrder: o.sort_order
+        }));
+        unit.pengawas = officers.filter((o) => o.officer_group === 'Pengawas').map((o) => ({
+          id: o.id, officerGroup: 'Pengawas', name: o.full_name, role: o.position, sortOrder: o.sort_order
+        }));
+      }
+
+      if (Array.isArray(services) && services.length) {
+        services.forEach((sv) => {
+          const found = state.services.find((s) => s.slug === sv.slug);
+          if (found) {
+            found.title = sv.title || found.title;
+            found.short = sv.description || found.short;
+            if (sv.service_hours) found.hours = sv.service_hours;
+          }
+        });
+      }
+
+      if (Array.isArray(products) && products.length) {
+        state.catalog = products.map((p) => ({
+          id: p.id, sku: p.sku || p.slug, unitSlug: slug, name: p.name,
+          category: CATEGORY_MAP[p.category] || 'Buah & Hasil Panen', dbCategory: p.category,
+          isMangoIG: ['bibit', 'buah', 'olahan'].includes(p.category),
+          price: Number(p.price), unitLabel: p.unit_label, stock: Number(p.stock_qty || 0),
+          image: p.image_url || ASSETS.buah, desc: p.description || ''
+        }));
+      }
+
+      if (Array.isArray(batches) && batches.length) {
+        state.qrBatches = batches.map((b) => ({
+          code: b.batch_code, unitSlug: slug, commodity: CATEGORY_MAP[b.category] || b.category,
+          productName: b.quantity_label || b.batch_code, date: b.harvest_or_prod_date,
+          grade: b.status === 'verified' ? 'Terverifikasi Resmi KDMP' : b.status,
+          ig: `IG ${b.ig_certificate_no}`, steps: [b.origin_location || 'Desa Pawidean', b.notes || 'Tercatat di sistem Supabase KDMP']
+        }));
+      }
+
+      if (Array.isArray(posts) && posts.length) {
+        const arts = posts.filter((p) => p.type === 'article');
+        if (arts.length) {
+          state.articles = arts.map((a) => ({
+            id: a.id, slug: a.slug, category: a.location_label || 'Berita KDMP',
+            date: formatIndoDate((a.published_at || a.created_at || '').slice(0, 10)),
+            title: a.title, image: a.cover_image_url || ASSETS.hero,
+            summary: a.excerpt || '', body: a.content || a.excerpt || ''
+          }));
+        }
+      }
+
+      // STRICT RLS: Fetch members ONLY when authenticated as unit_admin / super_admin
+      if (state.session && state.session.accessToken && ['super_admin', 'unit_admin'].includes(state.session.role)) {
+        const mems = await this.request(`members?unit_id=eq.${u.id}&order=registered_at.desc,created_at.desc`).catch(() => null);
+        if (Array.isArray(mems)) {
+          unit.members = mems.map((m) => ({
+            id: m.id, nama: m.full_name, tanggalTerdaftar: m.registered_at,
+            jenisKelamin: m.gender, noHp: m.phone || 'Belum diisi',
+            status: m.status || 'Aktif', peran: m.role_label || 'Anggota',
+            alamat: m.address || 'Blok Desa Pawidean', custom: m.custom_fields || {}
+          }));
+        }
+      }
+
+      state.supabaseConnected = true;
+      return true;
+    } catch (_) {
+      state.supabaseConnected = false;
+      return false;
+    }
+  },
+  async saveUnitMeta(unit) {
+    if (!this.isConfigured() || !unit.id) return;
+    await this.request(`units?id=eq.${unit.id}`, 'PATCH', {
+      nik: unit.nikKoperasi,
+      nib: unit.legalNib,
+      npwp: unit.legalNpwp,
+      sk_ahu_number: unit.legalSkAhu,
+      deed_number: unit.deedNumber || '18',
+      postal_code: unit.addressDetail ? unit.addressDetail.kodePos : '45273',
+      address: unit.address
+    });
+  },
+  async saveDocument(unit, docType, entry, isNew) {
+    if (!this.isConfigured() || !unit.id) return;
+    const isIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(entry.effectiveDate || '');
+    const isIsoExp = /^\d{4}-\d{2}-\d{2}$/.test(entry.expiryDate || '');
+    const payload = {
+      unit_id: unit.id, doc_type: docType, entity_name: entry.entityName,
+      doc_number: entry.number, tag: entry.tag,
+      effective_date: isIsoDate ? entry.effectiveDate : null,
+      expiry_date: isIsoExp ? entry.expiryDate : null,
+      issuer_notes: entry.note, file_name: entry.fileName || null,
+      file_url: entry.fileUrl || null, is_current: Boolean(entry.isCurrent)
+    };
+    if (isNew) {
+      await this.request(`unit_documents?unit_id=eq.${unit.id}&doc_type=eq.${docType}`, 'PATCH', { is_current: false });
+      const created = await this.request('unit_documents', 'POST', [payload], { Prefer: 'return=representation' });
+      if (created && created[0]) entry.id = created[0].id;
+    } else if (entry.id && /^[0-9a-f-]{36}$/i.test(entry.id)) {
+      await this.request(`unit_documents?id=eq.${entry.id}`, 'PATCH', payload);
+    }
+  },
+  async saveBankAccount(unit, acc, isNew) {
+    if (!this.isConfigured() || !unit.id) return;
+    if (acc.utama) await this.request(`unit_bank_accounts?unit_id=eq.${unit.id}`, 'PATCH', { is_primary: false });
+    const payload = {
+      unit_id: unit.id, bank_name: acc.bank, account_number: acc.nomor,
+      account_holder: acc.atasNama, branch_notes: acc.cabang,
+      is_primary: Boolean(acc.utama), is_active: true
+    };
+    if (isNew) {
+      const created = await this.request('unit_bank_accounts', 'POST', [payload], { Prefer: 'return=representation' });
+      if (created && created[0]) acc.id = created[0].id;
+    } else if (acc.id && /^[0-9a-f-]{36}$/i.test(acc.id)) {
+      await this.request(`unit_bank_accounts?id=eq.${acc.id}`, 'PATCH', payload);
+    }
+  },
+  async deleteBankAccount(accId) {
+    if (!this.isConfigured() || !accId || !/^[0-9a-f-]{36}$/i.test(accId)) return;
+    await this.request(`unit_bank_accounts?id=eq.${accId}`, 'DELETE');
+  },
+  async saveOfficer(unit, officer, isNew) {
+    if (!this.isConfigured() || !unit.id) return;
+    const payload = {
+      unit_id: unit.id, officer_group: officer.officerGroup,
+      full_name: officer.name, position: officer.role,
+      sort_order: officer.sortOrder || 0, is_active: true
+    };
+    if (isNew) {
+      const created = await this.request('unit_officers', 'POST', [payload], { Prefer: 'return=representation' });
+      if (created && created[0]) officer.id = created[0].id;
+    } else if (officer.id && /^[0-9a-f-]{36}$/i.test(officer.id)) {
+      await this.request(`unit_officers?id=eq.${officer.id}`, 'PATCH', payload);
+    }
+  },
+  async saveMember(unit, member, isNew) {
+    if (!this.isConfigured() || !unit.id) return;
+    const payload = {
+      unit_id: unit.id, full_name: member.nama, registered_at: member.tanggalTerdaftar,
+      gender: member.jenisKelamin, phone: member.noHp, status: member.status,
+      role_label: member.peran, address: member.alamat, custom_fields: member.custom || {}
+    };
+    if (isNew) {
+      const created = await this.request('members', 'POST', [payload], { Prefer: 'return=representation' });
+      if (created && created[0]) member.id = created[0].id;
+    } else if (member.id && /^[0-9a-f-]{36}$/i.test(member.id)) {
+      await this.request(`members?id=eq.${member.id}`, 'PATCH', payload);
+    }
+  },
+  async deleteMember(memberId) {
+    if (!this.isConfigured() || !memberId || !/^[0-9a-f-]{36}$/i.test(memberId)) return;
+    await this.request(`members?id=eq.${memberId}`, 'DELETE');
+  },
+  async submitInquiry(unit, payload) {
+    if (!this.isConfigured()) return;
+    await this.request('inquiries', 'POST', [{
+      unit_id: unit && unit.id ? unit.id : null,
+      topic: payload.topic || 'pendaftaran_anggota',
+      is_export_rfq: Boolean(payload.isExportRfq),
+      sender_name: payload.sender,
+      sender_phone: payload.contact,
+      company_name: payload.org || null,
+      product_interest: payload.interest || null,
+      estimated_volume: payload.volume || null,
+      message: payload.message
+    }], { Prefer: 'return=minimal' });
+  },
+  async createOrder(unit, order, items) {
+    if (!this.isConfigured() || !unit.id) return;
+    const created = await this.request('orders', 'POST', [{
+      order_code: order.orderCode, unit_id: unit.id,
+      customer_name: order.customerName, customer_phone: order.customerWa,
+      destination_city: order.destinationCity || 'Indramayu',
+      needs_wood_crate: Boolean(order.needsWoodCrate),
+      subtotal_amount: order.subtotal, shipping_fee: order.shippingFee,
+      packing_fee: order.packingFee, total_amount: order.total,
+      payment_scheme: 'full', order_status: 'pending_payment'
+    }], { Prefer: 'return=representation' });
+    if (created && created[0] && items.length) {
+      const orderId = created[0].id;
+      const validItems = items.filter((it) => /^[0-9a-f-]{36}$/i.test(it.productId));
+      if (validItems.length) {
+        await this.request('order_items', 'POST', validItems.map((it) => ({
+          order_id: orderId, product_id: it.productId,
+          product_name_snapshot: it.name, unit_snapshot: it.unitLabel,
+          unit_price_snapshot: it.price, quantity: it.qty
+        })), { Prefer: 'return=minimal' });
+      }
+      await this.request('payments', 'POST', [{
+        order_id: orderId, unit_id: unit.id, stage: 'full',
+        method: 'qris_unit', amount: order.total, status: 'pending'
+      }], { Prefer: 'return=minimal' });
+    }
+  }
+};

@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 type MainTab = 'profil' | 'dokumen' | 'bank' | 'gerai' | 'potensi';
-type DocTab = 'akta' | 'nib' | 'npwp' | 'sk_ahu';
+type DocTab = 'akta_pendirian' | 'nib' | 'npwp' | 'sk_ahu';
 
 interface Person {
   name: string;
@@ -76,7 +76,7 @@ const KDMP_PAWIDEAN = {
     }
   ],
   documents: {
-    akta: {
+    akta_pendirian: {
       title: 'Akta Pendirian',
       desc: 'Akta notaris pendirian koperasi beserta riwayat perubahannya.',
       rows: [
@@ -149,7 +149,7 @@ const KDMP_PAWIDEAN = {
 
 export default function ProfilKdmpPawidean() {
   const [activeTab, setActiveTab] = useState<MainTab>('profil');
-  const [activeDocTab, setActiveDocTab] = useState<DocTab>('akta');
+  const [activeDocTab, setActiveDocTab] = useState<DocTab>('akta_pendirian');
   const [copied, setCopied] = useState(false);
   const [copiedBank, setCopiedBank] = useState(false);
   const [showKlasifikasi, setShowKlasifikasi] = useState(false);
@@ -415,6 +415,7 @@ export default function ProfilKdmpPawidean() {
                       width={883}
                       height={900}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-auto rounded-xl shadow-xs border border-slate-200 bg-white hover:opacity-95 transition"
                     />
                   </button>
@@ -439,7 +440,7 @@ export default function ProfilKdmpPawidean() {
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                { id: 'akta', label: 'Akta Pendirian', count: KDMP_PAWIDEAN.documents.akta.rows.length },
+                { id: 'akta_pendirian', label: 'Akta Pendirian', count: KDMP_PAWIDEAN.documents.akta_pendirian.rows.length },
                 { id: 'nib', label: 'NIB', count: KDMP_PAWIDEAN.documents.nib.rows.length },
                 { id: 'npwp', label: 'NPWP', count: KDMP_PAWIDEAN.documents.npwp.rows.length },
                 { id: 'sk_ahu', label: 'SK AHU', count: KDMP_PAWIDEAN.documents.sk_ahu.rows.length }
@@ -721,6 +722,8 @@ export default function ProfilKdmpPawidean() {
               alt="Struktur Pengawas dan Pengurus Koperasi Desa Merah Putih Pawidean"
               width={883}
               height={900}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto rounded-xl border border-slate-200 bg-white"
             />
           </div>

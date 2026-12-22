@@ -1,0 +1,968 @@
+// ============================================================================
+// LAZY CHUNK: Protected Members (#/anggota), Login (#/login) & Admin (#/admin)
+// Connected to Supabase tables: members, unit_documents, unit_bank_accounts,
+// unit_officers, units, products, orders, traceability_batches, inquiries
+// ============================================================================
+import {
+  state, persistState, safeSave, ASSETS, DOC_CATEGORIES, INITIAL_UNITS,
+  escapeHtml, formatRp, formatIndoDate, formatPhoneDisplay, getUnit,
+  showToast, copyText, openModal, closeModal, supabaseApi
+} from './store-supabase.js';
+import { openConfirmDeleteModal } from './chunk-cart-modals.js';
+
+export function openDocModal(unitSlug, docTypeId, idx, renderApp) {
+  if (!state.session) {
+    showToast('Masuk sebagai pengurus/admin untuk mengubah dokumen.', 'error');
+    return;
+  }
+  const unit = getUnit(unitSlug || 'pawidean');
+  const cat = DOC_CATEGORIES.find((d) => d.id === docTypeId) || DOC_CATEGORIES[0];
+  const list = (unit.documents && unit.documents[docTypeId]) || [];
+  const isEdit = idx >= 0 && idx < list.length;
+  const item = isEdit ? list[idx] : null;
+
+  openModal(`${isEdit ? 'Ubah' : 'Tambah Perubahan'} ${cat.label}`, `
+    <form id="modal-doc-form" class="space-y-3.5 text-xs">
+      <div>
+        <label for="m-doc-nama" class="block font-bold text-kdmp-ink mb-1">Nama Tertera pada Dokumen</label>
+        <input id="m-doc-nama" required type="text" value="${escapeHtml(item ? item.entityName : unit.legalEntityName)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="m-doc-nomor" class="block font-bold text-kdmp-ink mb-1">Nomor Dokumen</label>
+          <input id="m-doc-nomor" required type="text" placeholder="Masukkan nomor resmi" value="${escapeHtml(item ? item.number : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
+        </div>
+        <div>
+          <label for="m-doc-tag" class="block font-bold text-kdmp-ink mb-1">Tag / Kategori</label>
+          <input id="m-doc-tag" type="text" value="${escapeHtml(item ? item.tag : 'PERUBAHAN')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 uppercase" />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="m-doc-tgl1" class="block font-bold text-kdmp-ink mb-1">Tanggal Berlaku (YYYY-MM-DD)</label>
+          <input id="m-doc-tgl1" type="date" value="${escapeHtml(item && /^\d{4}-\d{2}-\d{2}$/.test(item.effectiveDate || '') ? item.effectiveDate : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+        </div>
+        <div>
+          <label for="m-doc-tgl2" class="block font-bold text-kdmp-ink mb-1">Tanggal Berakhir (opsional)</label>
+          <input id="m-doc-tgl2" type="date" value="${escapeHtml(item && /^\d{4}-\d{2}-\d{2}$/.test(item.expiryDate || '') ? item.expiryDate : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+        </div>
+      </div>
+      <div>
+        <label for="m-doc-ket" class="block font-bold text-kdmp-ink mb-1">Keterangan / Instansi Penerbit</label>
+        <input id="m-doc-ket" type="text" value="${escapeHtml(item ? item.note : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+      </div>
+      <div>
+        <label for="m-doc-file" class="block font-bold text-kdmp-ink mb-1">Unggah Lampiran (PDF / Gambar — opsional)</label>
+        <input id="m-doc-file" type="file" accept=".pdf,image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-red-50 file:text-kdmp-primary hover:file:bg-red-100" />
+        <p class="text-[11px] text-kdmp-muted mt-1">${item && item.fileName ? `File saat ini: ${escapeHtml(item.fileName)}` : 'Belum ada lampiran file'}</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="m-doc-cancel" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-kdmp-ink hover:bg-slate-100">Batal</button>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold">Simpan Dokumen</button>
+      </div>
+    </form>
+  `);
+  document.getElementById('m-doc-cancel').addEventListener('click', closeModal);
+  document.getElementById('modal-doc-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const picked = document.getElementById('m-doc-file').files?.[0];
+    const entry = {
+      id: isEdit ? item.id : `doc-${docTypeId}-${Date.now()}`,
+      entityName: document.getElementById('m-doc-nama').value.trim(),
+      number: document.getElementById('m-doc-nomor').value.trim(),
+      tag: document.getElementById('m-doc-tag').value.trim().toUpperCase() || 'TERKINI',
+      effectiveDate: document.getElementById('m-doc-tgl1').value || '',
+      expiryDate: document.getElementById('m-doc-tgl2').value || '',
+      note: document.getElementById('m-doc-ket').value.trim() || '-',
+      fileName: picked ? picked.name : (item ? item.fileName : ''),
+      fileUrl: picked ? URL.createObjectURL(picked) : (item ? item.fileUrl : ''),
+      isCurrent: true
+    };
+    if (!unit.documents[docTypeId]) unit.documents[docTypeId] = [];
+    if (isEdit) unit.documents[docTypeId][idx] = entry;
+    else {
+      unit.documents[docTypeId].forEach((d) => { d.isCurrent = false; });
+      unit.documents[docTypeId].unshift(entry);
+    }
+    if (docTypeId === 'nib' && entry.number) unit.legalNib = entry.number;
+    if (docTypeId === 'npwp' && entry.number) unit.legalNpwp = entry.number;
+    if (docTypeId === 'sk_ahu' && entry.number) unit.legalSkAhu = entry.number;
+    if (docTypeId === 'akta_pendirian' && entry.number) unit.deedNumber = entry.number;
+    try {
+      await supabaseApi.saveDocument(unit, docTypeId, entry, !isEdit);
+      await supabaseApi.saveUnitMeta(unit);
+    } catch (err) {
+      showToast('Tersimpan lokal (Supabase: ' + err.message + ')', 'error');
+    }
+    closeModal();
+    showToast(`${cat.label} berhasil disimpan!`, 'success');
+    renderApp(true);
+  });
+}
+
+export function openBankModal(unitSlug, idx, renderApp) {
+  if (!state.session) return;
+  const unit = getUnit(unitSlug || 'pawidean');
+  const list = unit.bankAccounts || [];
+  const isEdit = idx >= 0 && idx < list.length;
+  const acc = isEdit ? list[idx] : null;
+  openModal(isEdit ? 'Ubah Rekening Bank' : 'Tambah Rekening Bank', `
+    <form id="modal-bank-form" class="space-y-3.5 text-xs">
+      <div><label for="m-bank-name" class="block font-bold text-kdmp-ink mb-1">Nama Bank</label><input id="m-bank-name" required type="text" placeholder="Bank Mandiri" value="${escapeHtml(acc ? acc.bank : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+      <div><label for="m-bank-num" class="block font-bold text-kdmp-ink mb-1">Nomor Rekening</label><input id="m-bank-num" required type="text" placeholder="1340031434763" value="${escapeHtml(acc ? acc.nomor : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+      <div><label for="m-bank-holder" class="block font-bold text-kdmp-ink mb-1">Atas Nama</label><input id="m-bank-holder" required type="text" value="${escapeHtml(acc ? acc.atasNama : unit.legalEntityName)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 uppercase" /></div>
+      <div><label for="m-bank-branch" class="block font-bold text-kdmp-ink mb-1">Cabang / Keterangan</label><input id="m-bank-branch" type="text" value="${escapeHtml(acc ? acc.cabang : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+      <label class="inline-flex items-center gap-2 cursor-pointer pt-1">
+        <input id="m-bank-primary" type="checkbox" ${acc ? (acc.utama ? 'checked' : '') : (list.length === 0 ? 'checked' : '')} class="rounded border-slate-300 text-kdmp-primary" />
+        <span class="font-semibold text-kdmp-ink">Jadikan Rekening Utama</span>
+      </label>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="m-bank-cancel" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-kdmp-ink hover:bg-slate-100">Batal</button>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold">Simpan Rekening</button>
+      </div>
+    </form>
+  `);
+  document.getElementById('m-bank-cancel').addEventListener('click', closeModal);
+  document.getElementById('modal-bank-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const isPrimary = document.getElementById('m-bank-primary').checked;
+    const payload = {
+      id: isEdit ? acc.id : `bank-${Date.now()}`,
+      bank: document.getElementById('m-bank-name').value.trim(),
+      nomor: document.getElementById('m-bank-num').value.trim(),
+      atasNama: document.getElementById('m-bank-holder').value.trim().toUpperCase(),
+      cabang: document.getElementById('m-bank-branch').value.trim() || 'Rekening Resmi Koperasi',
+      utama: isPrimary, isActive: true
+    };
+    if (isPrimary) list.forEach((b) => { b.utama = false; });
+    if (isEdit) list[idx] = payload;
+    else list.push(payload);
+    if (!list.some((b) => b.utama) && list.length) list[0].utama = true;
+    await supabaseApi.saveBankAccount(unit, payload, !isEdit).catch(() => {});
+    closeModal();
+    showToast(isEdit ? 'Rekening bank diperbarui!' : 'Rekening bank ditambahkan!', 'success');
+    renderApp(true);
+  });
+}
+
+export function confirmDeleteBank(unitSlug, idx, renderApp) {
+  const unit = getUnit(unitSlug || 'pawidean');
+  const b = unit.bankAccounts[idx];
+  if (!b) return;
+  openConfirmDeleteModal('Hapus Rekening Bank?', `Hapus rekening ${b.bank} (${b.nomor})?`, async () => {
+    unit.bankAccounts.splice(idx, 1);
+    if (unit.bankAccounts.length && !unit.bankAccounts.some((x) => x.utama)) unit.bankAccounts[0].utama = true;
+    await supabaseApi.deleteBankAccount(b.id).catch(() => {});
+    showToast('Rekening bank dihapus.', 'info');
+    renderApp(true);
+  });
+}
+
+function openAnggotaModal(unitSlug, memberId, renderApp) {
+  if (!state.session) return;
+  const unit = getUnit(unitSlug || 'pawidean');
+  const existing = memberId ? unit.members.find((m) => String(m.id) === String(memberId)) : null;
+  const customFields = (unit.memberSettings && unit.memberSettings.customFields) || [];
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  openModal(existing ? 'Edit Data Anggota' : 'Tambah Anggota Baru', `
+    <form id="modal-anggota-form" class="space-y-3.5 text-xs">
+      <div><label for="m-mem-nama" class="block font-bold text-kdmp-ink mb-1">Nama Lengkap <span class="text-red-600">*</span></label><input id="m-mem-nama" required type="text" placeholder="Masukkan nama lengkap anggota" value="${escapeHtml(existing ? existing.nama : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label for="m-mem-tgl" class="block font-bold text-kdmp-ink mb-1">Tanggal Terdaftar <span class="text-red-600">*</span></label><input id="m-mem-tgl" required type="date" value="${escapeHtml(existing ? existing.tanggalTerdaftar : todayIso)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+        <div><label for="m-mem-gender" class="block font-bold text-kdmp-ink mb-1">Jenis Kelamin <span class="text-red-600">*</span></label>
+          <select id="m-mem-gender" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            <option value="Laki-laki" ${!existing || existing.jenisKelamin === 'Laki-laki' ? 'selected' : ''}>Laki-laki</option>
+            <option value="Perempuan" ${existing && existing.jenisKelamin === 'Perempuan' ? 'selected' : ''}>Perempuan</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label for="m-mem-hp" class="block font-bold text-kdmp-ink mb-1">No. HP / WhatsApp <span class="text-red-600">*</span></label><input id="m-mem-hp" required type="tel" placeholder="Contoh: 081234567890" value="${escapeHtml(existing && existing.noHp !== 'Belum diisi' ? existing.noHp : '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+        <div><label for="m-mem-status" class="block font-bold text-kdmp-ink mb-1">Status Keanggotaan</label>
+          <select id="m-mem-status" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            <option value="Aktif" ${!existing || existing.status === 'Aktif' ? 'selected' : ''}>Aktif</option>
+            <option value="Non-Aktif" ${existing && existing.status === 'Non-Aktif' ? 'selected' : ''}>Non-Aktif</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label for="m-mem-peran" class="block font-bold text-kdmp-ink mb-1">Peran / Keterangan</label><input id="m-mem-peran" type="text" value="${escapeHtml(existing ? existing.peran : 'Anggota')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+        <div><label for="m-mem-alamat" class="block font-bold text-kdmp-ink mb-1">Alamat / Blok</label><input id="m-mem-alamat" type="text" value="${escapeHtml(existing ? existing.alamat : 'Blok Desa Pawidean')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+      </div>
+      ${customFields.length ? `
+        <div class="pt-3 border-t border-slate-200 space-y-2.5">
+          <p class="font-extrabold text-kdmp-primary uppercase text-[11px]">Field Identitas Kustom (JSONB <code>custom_fields</code>)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${customFields.map((cf) => `
+              <div><label for="m-cf-${escapeHtml(cf.id)}" class="block font-bold text-kdmp-ink mb-1">${escapeHtml(cf.label)}</label><input id="m-cf-${escapeHtml(cf.id)}" data-custom-field-id="${escapeHtml(cf.id)}" type="text" value="${escapeHtml((existing && existing.custom && existing.custom[cf.id]) || '')}" placeholder="Isi ${escapeHtml(cf.label)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="m-mem-cancel" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-kdmp-ink hover:bg-slate-100">Batal</button>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold">Simpan Anggota</button>
+      </div>
+    </form>
+  `);
+  document.getElementById('m-mem-cancel').addEventListener('click', closeModal);
+  document.getElementById('modal-anggota-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const customVals = {};
+    document.querySelectorAll('#modal-anggota-form input[data-custom-field-id]').forEach((inp) => {
+      customVals[inp.dataset.customFieldId] = inp.value.trim();
+    });
+    const payload = {
+      id: existing ? existing.id : `mem-${Date.now()}`,
+      nama: document.getElementById('m-mem-nama').value.trim(),
+      tanggalTerdaftar: document.getElementById('m-mem-tgl').value,
+      jenisKelamin: document.getElementById('m-mem-gender').value,
+      noHp: document.getElementById('m-mem-hp').value.trim() || 'Belum diisi',
+      status: document.getElementById('m-mem-status').value,
+      peran: document.getElementById('m-mem-peran').value.trim() || 'Anggota',
+      alamat: document.getElementById('m-mem-alamat').value.trim() || 'Blok Desa Pawidean',
+      custom: customVals
+    };
+    if (existing) {
+      const i = unit.members.findIndex((m) => String(m.id) === String(existing.id));
+      if (i >= 0) unit.members[i] = payload;
+    } else unit.members.unshift(payload);
+    try {
+      await supabaseApi.saveMember(unit, payload, !existing);
+    } catch (err) {
+      showToast('Tersimpan lokal (Supabase: ' + err.message + ')', 'error');
+    }
+    closeModal();
+    showToast(existing ? 'Data anggota berhasil diperbarui!' : 'Anggota baru berhasil ditambahkan!', 'success');
+    renderApp(true);
+  });
+}
+
+function openCustomizeAnggotaModal(unitSlug, renderApp) {
+  if (!state.session) return;
+  const unit = getUnit(unitSlug || 'pawidean');
+  const settings = unit.memberSettings;
+  const cols = settings.visibleColumns;
+  const customFields = settings.customFields || [];
+  const standardCols = [
+    { key: 'nama', label: 'Nama Lengkap', locked: true },
+    { key: 'tanggalTerdaftar', label: 'Tanggal Terdaftar' },
+    { key: 'jenisKelamin', label: 'Jenis Kelamin' },
+    { key: 'noHp', label: 'No. HP / WhatsApp' },
+    { key: 'peran', label: 'Peran / Keterangan' },
+    { key: 'alamat', label: 'Alamat / Blok' },
+    { key: 'status', label: 'Status Keanggotaan' }
+  ];
+
+  openModal('Kustomisasi Tabel & Field Identitas Anggota', `
+    <div class="space-y-4 text-xs">
+      <div>
+        <p class="font-extrabold text-kdmp-ink mb-2">Tampilkan / Sembunyikan Kolom</p>
+        <div class="space-y-2">
+          ${standardCols.map((c) => `
+            <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <span class="font-semibold text-kdmp-ink">${escapeHtml(c.label)}</span>
+              <input type="checkbox" data-col-toggle="${c.key}" ${cols[c.key] !== false ? 'checked' : ''} ${c.locked ? 'disabled' : ''} class="rounded text-kdmp-primary" />
+            </label>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-200 space-y-2.5">
+        <p class="font-extrabold text-kdmp-ink">Tambah Field Identitas Kustom Baru (<code>custom_fields</code>)</p>
+        <p class="text-[11px] text-kdmp-muted">Contoh: No. Anggota, RT/RW, Komoditas Utama, Simpanan Pokok.</p>
+        <div class="flex gap-2">
+          <input id="new-cf-input" type="text" placeholder="Nama field identitas baru..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          <button type="button" id="btn-add-cf" class="px-3.5 py-2 rounded-lg bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold shrink-0">Tambah</button>
+        </div>
+        <div class="space-y-1.5 pt-1">
+          ${customFields.length === 0 ? '<p class="text-[11px] text-slate-400 italic">Belum ada field kustom tambahan.</p>' : customFields.map((cf) => `
+            <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-red-50 border border-red-200">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" data-cf-toggle="${escapeHtml(cf.id)}" ${cols['cf_' + cf.id] !== false ? 'checked' : ''} class="rounded text-kdmp-primary" />
+                <span class="font-bold text-kdmp-ink">${escapeHtml(cf.label)}</span>
+              </label>
+              <button type="button" data-del-cf="${escapeHtml(cf.id)}" class="text-rose-700 hover:underline font-bold text-[11px]">Hapus</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="flex justify-end pt-2 border-t border-slate-100">
+        <button type="button" id="btn-done-cust" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white font-bold">Selesai</button>
+      </div>
+    </div>
+  `);
+
+  document.querySelectorAll('[data-col-toggle]').forEach((cb) => {
+    cb.addEventListener('change', () => { settings.visibleColumns[cb.dataset.colToggle] = cb.checked; renderApp(true); });
+  });
+  document.querySelectorAll('[data-cf-toggle]').forEach((cb) => {
+    cb.addEventListener('change', () => { settings.visibleColumns['cf_' + cb.dataset.cfToggle] = cb.checked; renderApp(true); });
+  });
+  document.querySelectorAll('[data-del-cf]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cfId = btn.dataset.delCf;
+      settings.customFields = settings.customFields.filter((x) => x.id !== cfId);
+      delete settings.visibleColumns['cf_' + cfId];
+      showToast('Field kustom dihapus.', 'info');
+      openCustomizeAnggotaModal(unit.slug, renderApp);
+      renderApp(true);
+    });
+  });
+  document.getElementById('btn-add-cf').addEventListener('click', () => {
+    const label = document.getElementById('new-cf-input').value.trim();
+    if (!label) return;
+    const id = 'field_' + Date.now();
+    settings.customFields.push({ id, label });
+    settings.visibleColumns['cf_' + id] = true;
+    showToast(`Field "${label}" ditambahkan!`, 'success');
+    openCustomizeAnggotaModal(unit.slug, renderApp);
+    renderApp(true);
+  });
+  document.getElementById('btn-done-cust').addEventListener('click', closeModal);
+}
+
+function exportAnggotaCsv(unitSlug) {
+  const unit = getUnit(unitSlug || 'pawidean');
+  const customFields = (unit.memberSettings && unit.memberSettings.customFields) || [];
+  const headers = ['No', 'Nama', 'Tanggal Terdaftar', 'Jenis Kelamin', 'No HP', 'Status', 'Peran', 'Alamat'].concat(customFields.map((cf) => cf.label));
+  const rows = (unit.members || []).map((a, i) => {
+    const base = [i + 1, a.nama, a.tanggalTerdaftar, a.jenisKelamin, a.noHp, a.status, a.peran || '', a.alamat || ''];
+    const extras = customFields.map((cf) => (a.custom && a.custom[cf.id]) ? a.custom[cf.id] : '');
+    return base.concat(extras).map((v) => '"' + String(v || '').replace(/"/g, '""') + '"').join(',');
+  });
+  const blob = new Blob([[headers.join(',')].concat(rows).join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'Data_Anggota_KDMP_Pawidean.csv';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+  showToast('Data anggota berhasil diekspor ke CSV!', 'success');
+}
+
+function renderAnggotaWorkspace(unit) {
+  const members = unit.members || [];
+  const settings = unit.memberSettings || INITIAL_UNITS[0].memberSettings;
+  const cols = settings.visibleColumns || {};
+  const customFields = settings.customFields || [];
+  const f = state.memberFilter;
+  const q = (f.query || '').trim().toLowerCase();
+
+  let filtered = members.filter((a) => {
+    if (f.gender !== 'ALL' && a.jenisKelamin !== f.gender) return false;
+    if (f.status !== 'ALL' && a.status !== f.status) return false;
+    if (q) {
+      const customVals = a.custom ? Object.values(a.custom).join(' ') : '';
+      const hay = [a.nama, a.noHp, a.peran, a.alamat, a.tanggalTerdaftar, customVals].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  filtered.sort((a, b) => {
+    if (f.sort === 'date_desc') return String(b.tanggalTerdaftar || '').localeCompare(String(a.tanggalTerdaftar || ''));
+    if (f.sort === 'date_asc') return String(a.tanggalTerdaftar || '').localeCompare(String(b.tanggalTerdaftar || ''));
+    if (f.sort === 'name_asc') return String(a.nama || '').localeCompare(String(b.nama || ''));
+    if (f.sort === 'name_desc') return String(b.nama || '').localeCompare(String(a.nama || ''));
+    return 0;
+  });
+
+  const total = members.length;
+  const laki = members.filter((a) => a.jenisKelamin === 'Laki-laki').length;
+  const perempuan = members.filter((a) => a.jenisKelamin === 'Perempuan').length;
+  const aktif = members.filter((a) => a.status === 'Aktif').length;
+  const lakiPct = total ? Math.round((laki / total) * 100) : 0;
+  const perPct = total ? Math.round((perempuan / total) * 100) : 0;
+
+  const listHtml = filtered.length === 0 ? `
+    <div class="text-center py-10 px-4 border border-dashed border-slate-300 rounded-2xl bg-[#F8FAFC]">
+      <p class="text-sm font-extrabold text-[#0F172A]">Tidak ada anggota yang cocok</p>
+      <p class="text-xs text-[#475569] mt-1">Ubah kata kunci pencarian/filter atau tambahkan anggota baru.</p>
+    </div>
+  ` : settings.viewMode === 'cards' ? `
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${filtered.map((a) => {
+        const isFemale = a.jenisKelamin === 'Perempuan';
+        const hpDisp = formatPhoneDisplay(a.noHp, settings.maskHp);
+        return `
+          <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-red-300 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-sm shrink-0 ${isFemale ? 'bg-rose-100 text-rose-700' : 'bg-red-100 text-[#991B1B]'}">${escapeHtml((a.nama || 'A').charAt(0).toUpperCase())}</div>
+                <div class="min-w-0"><p class="text-sm font-extrabold text-[#0F172A] truncate">${escapeHtml(a.nama)}</p><p class="text-[11px] text-[#475569] truncate">${escapeHtml(a.peran || 'Anggota Koperasi')}</p></div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${a.status === 'Aktif' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">${escapeHtml(a.status)}</span>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200/80 p-3 space-y-1.5 text-[11px]">
+              <div class="flex justify-between"><span class="text-slate-500">Tanggal Terdaftar</span><span class="font-semibold text-[#0F172A]">${escapeHtml(formatIndoDate(a.tanggalTerdaftar))}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Jenis Kelamin</span><span class="font-semibold text-[#0F172A]">${escapeHtml(a.jenisKelamin)}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">No. HP</span><span class="font-mono font-semibold text-[#0F172A]">${escapeHtml(hpDisp)}</span></div>
+              ${cols.alamat ? `<div class="flex justify-between"><span class="text-slate-500">Alamat</span><span class="font-semibold text-[#0F172A]">${escapeHtml(a.alamat || '-')}</span></div>` : ''}
+              ${customFields.filter((cf) => cols['cf_' + cf.id] !== false && a.custom && a.custom[cf.id]).map((cf) => `<div class="flex justify-between"><span class="text-slate-500">${escapeHtml(cf.label)}</span><span class="font-semibold text-[#0F172A]">${escapeHtml(a.custom[cf.id])}</span></div>`).join('')}
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="button" data-edit-member="${escapeHtml(a.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-[#991B1B] hover:bg-red-50">Edit</button>
+              <button type="button" data-del-member="${escapeHtml(a.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-rose-700 hover:bg-rose-50">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : `
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-left text-xs border-collapse">
+        <thead class="bg-[#991B1B] text-white">
+          <tr>
+            <th class="py-3 px-3.5 font-bold w-10">No</th>
+            ${cols.nama !== false ? '<th class="py-3 px-3.5 font-bold">Nama</th>' : ''}
+            ${cols.tanggalTerdaftar !== false ? '<th class="py-3 px-3.5 font-bold whitespace-nowrap">Tanggal Terdaftar</th>' : ''}
+            ${cols.jenisKelamin !== false ? '<th class="py-3 px-3.5 font-bold whitespace-nowrap">Jenis Kelamin</th>' : ''}
+            ${cols.noHp !== false ? '<th class="py-3 px-3.5 font-bold whitespace-nowrap">No. HP</th>' : ''}
+            ${cols.peran ? '<th class="py-3 px-3.5 font-bold">Peran</th>' : ''}
+            ${cols.alamat ? '<th class="py-3 px-3.5 font-bold">Alamat / Blok</th>' : ''}
+            ${cols.status ? '<th class="py-3 px-3.5 font-bold">Status</th>' : ''}
+            ${customFields.filter((cf) => cols['cf_' + cf.id] !== false).map((cf) => `<th class="py-3 px-3.5 font-bold whitespace-nowrap">${escapeHtml(cf.label)}</th>`).join('')}
+            <th class="py-3 px-3.5 font-bold text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 bg-white">
+          ${filtered.map((a, idx) => {
+            const isFemale = a.jenisKelamin === 'Perempuan';
+            const hpDisp = formatPhoneDisplay(a.noHp, settings.maskHp);
+            const hasRealHp = a.noHp && a.noHp.toLowerCase() !== 'belum diisi';
+            return `
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3.5 text-slate-500 font-semibold">${idx + 1}</td>
+                ${cols.nama !== false ? `<td class="py-3 px-3.5 font-extrabold text-[#0F172A]">${escapeHtml(a.nama)}</td>` : ''}
+                ${cols.tanggalTerdaftar !== false ? `<td class="py-3 px-3.5 text-[#475569] whitespace-nowrap">${escapeHtml(formatIndoDate(a.tanggalTerdaftar))}</td>` : ''}
+                ${cols.jenisKelamin !== false ? `<td class="py-3 px-3.5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${isFemale ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-sky-50 text-sky-700 border-sky-200'}">${escapeHtml(a.jenisKelamin)}</span></td>` : ''}
+                ${cols.noHp !== false ? `<td class="py-3 px-3.5 whitespace-nowrap font-mono ${hasRealHp ? 'text-[#0F172A]' : 'text-slate-400 italic font-sans'}"><div class="flex items-center gap-1.5"><span>${escapeHtml(hpDisp)}</span>${hasRealHp ? `<button type="button" data-copy-member-hp="${escapeHtml(a.noHp)}" title="Salin No HP" class="text-slate-400 hover:text-[#991B1B]"><i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i></button>` : ''}</div></td>` : ''}
+                ${cols.peran ? `<td class="py-3 px-3.5 text-[#475569]">${escapeHtml(a.peran || '-')}</td>` : ''}
+                ${cols.alamat ? `<td class="py-3 px-3.5 text-[#475569]">${escapeHtml(a.alamat || '-')}</td>` : ''}
+                ${cols.status ? `<td class="py-3 px-3.5 whitespace-nowrap"><span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full border ${a.status === 'Aktif' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}">${escapeHtml(a.status)}</span></td>` : ''}
+                ${customFields.filter((cf) => cols['cf_' + cf.id] !== false).map((cf) => `<td class="py-3 px-3.5 text-[#475569]">${escapeHtml((a.custom && a.custom[cf.id]) || '-')}</td>`).join('')}
+                <td class="py-3 px-3.5 text-right whitespace-nowrap">
+                  <button type="button" data-edit-member="${escapeHtml(a.id)}" class="text-[#991B1B] hover:underline font-bold mr-3">Edit</button>
+                  <button type="button" data-del-member="${escapeHtml(a.id)}" class="text-rose-700 hover:underline font-bold">Hapus</button>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  return `
+    <div class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-[#991B1B] text-[10.5px] font-extrabold uppercase">Tabel Supabase: members (RLS Privat)</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold ${state.supabaseConnected ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
+              ${state.supabaseConnected ? 'Supabase Live Terhubung' : 'Mode Preview Lokal (Hubungkan Supabase di Admin)'}
+            </span>
+          </div>
+          <h2 class="text-xl font-extrabold text-[#0F172A] mt-1">Manajemen Data Anggota — ${escapeHtml(unit.name)}</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-export-members-csv" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0F172A] inline-flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4 text-[#991B1B]" aria-hidden="true"></i> Ekspor CSV</button>
+          <button type="button" id="btn-customize-members" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0F172A] inline-flex items-center gap-1.5"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#991B1B]" aria-hidden="true"></i> Kustomisasi Kolom &amp; Field</button>
+          <button type="button" id="btn-add-member" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i> Tambah Anggota</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"><div class="text-xs font-semibold text-[#475569]">Total Anggota</div><div class="text-2xl font-extrabold text-[#991B1B] mt-0.5">${total}</div></div>
+        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"><div class="text-xs font-semibold text-[#475569]">Laki-laki</div><div class="text-2xl font-extrabold text-[#0F172A] mt-0.5">${laki} <span class="text-xs font-semibold text-sky-700">(${lakiPct}%)</span></div></div>
+        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"><div class="text-xs font-semibold text-[#475569]">Perempuan</div><div class="text-2xl font-extrabold text-[#0F172A] mt-0.5">${perempuan} <span class="text-xs font-semibold text-rose-700">(${perPct}%)</span></div></div>
+        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"><div class="text-xs font-semibold text-[#475569]">Anggota Aktif</div><div class="text-2xl font-extrabold text-emerald-700 mt-0.5">${aktif}</div></div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-wrap items-center gap-2.5">
+        <input id="mem-search" type="search" value="${escapeHtml(f.query)}" placeholder="Cari nama, No. HP, peran, alamat, field kustom..." aria-label="Cari anggota" class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#991B1B]/30" />
+        <select id="mem-gender" aria-label="Filter jenis kelamin" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+          <option value="ALL" ${f.gender === 'ALL' ? 'selected' : ''}>Semua Gender</option>
+          <option value="Laki-laki" ${f.gender === 'Laki-laki' ? 'selected' : ''}>Laki-laki</option>
+          <option value="Perempuan" ${f.gender === 'Perempuan' ? 'selected' : ''}>Perempuan</option>
+        </select>
+        <select id="mem-status" aria-label="Filter status keanggotaan" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+          <option value="ALL" ${f.status === 'ALL' ? 'selected' : ''}>Semua Status</option>
+          <option value="Aktif" ${f.status === 'Aktif' ? 'selected' : ''}>Aktif</option>
+          <option value="Non-Aktif" ${f.status === 'Non-Aktif' ? 'selected' : ''}>Non-Aktif</option>
+        </select>
+        <select id="mem-sort" aria-label="Urutkan anggota" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+          <option value="date_desc" ${f.sort === 'date_desc' ? 'selected' : ''}>Terbaru Terdaftar</option>
+          <option value="date_asc" ${f.sort === 'date_asc' ? 'selected' : ''}>Terlama Terdaftar</option>
+          <option value="name_asc" ${f.sort === 'name_asc' ? 'selected' : ''}>Nama A–Z</option>
+          <option value="name_desc" ${f.sort === 'name_desc' ? 'selected' : ''}>Nama Z–A</option>
+        </select>
+        <button type="button" id="btn-toggle-mask-hp" class="px-3 py-2 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 transition ${settings.maskHp ? 'bg-amber-100 border-amber-300 text-amber-900' : 'bg-white border-slate-300 text-[#0F172A] hover:bg-slate-50'}">
+          <i data-lucide="${settings.maskHp ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5" aria-hidden="true"></i> Privasi HP: ${settings.maskHp ? 'On' : 'Off'}
+        </button>
+        <div class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5">
+          <button type="button" data-mem-view="table" class="px-2.5 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 ${settings.viewMode !== 'cards' ? 'bg-[#991B1B] text-white' : 'text-slate-600 hover:text-[#991B1B]'}"><i data-lucide="table" class="w-3.5 h-3.5" aria-hidden="true"></i> Tabel</button>
+          <button type="button" data-mem-view="cards" class="px-2.5 py-1.5 rounded-md text-xs font-bold inline-flex items-center gap-1 ${settings.viewMode === 'cards' ? 'bg-[#991B1B] text-white' : 'text-slate-600 hover:text-[#991B1B]'}"><i data-lucide="layout-grid" class="w-3.5 h-3.5" aria-hidden="true"></i> Kartu</button>
+        </div>
+      </div>
+
+      ${listHtml}
+    </div>
+  `;
+}
+
+export function renderAnggota() {
+  if (!state.session) {
+    return `
+      <div class="max-w-lg mx-auto px-4 py-14 fade-in">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
+          <span class="w-14 h-14 rounded-2xl bg-red-50 text-[#991B1B] mx-auto flex items-center justify-center"><i data-lucide="lock" class="w-7 h-7" aria-hidden="true"></i></span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Halaman Data Anggota Dilindungi</h1>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Sesuai kebijakan RLS tabel <code>members</code>, data pribadi anggota (Nama, Tanggal Terdaftar, Jenis Kelamin, No. HP) hanya dapat diakses oleh <strong>unit_admin</strong> atau <strong>super_admin</strong> yang telah login.
+          </p>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <button type="button" id="btn-login-to-anggota" class="px-5 py-2.5 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i> Masuk Pengurus / Admin</button>
+            <a href="#/unit/pawidean" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-[#0F172A] hover:bg-slate-50">Kembali ke Profil Unit</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  const unit = getUnit(state.session.unitSlug || 'pawidean');
+  return `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in"><div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs">${renderAnggotaWorkspace(unit)}</div></div>`;
+}
+
+export function renderLogin(navigate) {
+  if (state.session) {
+    const dest = state.pendingRedirect || '/admin';
+    state.pendingRedirect = null;
+    setTimeout(() => navigate(dest), 0);
+    return '';
+  }
+  const hasSb = supabaseApi.isConfigured();
+  return `
+    <div class="max-w-md mx-auto px-4 py-14 fade-in">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+        <div class="text-center">
+          <img src="${ASSETS.logo}" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" decoding="async" class="h-14 w-auto object-contain mx-auto mb-3" />
+          <h1 class="text-2xl font-extrabold text-kdmp-ink">Masuk Pengurus &amp; Admin KDMP</h1>
+          <p class="text-xs text-kdmp-muted mt-1">Akses aman RBAC (<code>super_admin</code> / <code>unit_admin</code>) sesuai skema <code>kdmp_pawidean_schema.sql</code>.</p>
+        </div>
+        ${hasSb ? `
+          <form id="supabase-login-form" class="space-y-3.5">
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-900 text-center">Supabase Auth Aktif — Masuk dengan akun pengurus</div>
+            <div><label for="sb-email" class="block text-xs font-bold text-kdmp-ink mb-1">Email Pengurus</label><input id="sb-email" type="email" required placeholder="pengurus@kdmp-pawidean.id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" /></div>
+            <div><label for="sb-pass" class="block text-xs font-bold text-kdmp-ink mb-1">Kata Sandi</label><input id="sb-pass" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" /></div>
+            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Masuk via Supabase Auth</button>
+          </form>
+          <div class="relative text-center my-2"><span class="px-2 bg-white text-[11px] text-slate-400">atau mode simulasi lokal</span></div>
+        ` : ''}
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-role" class="block text-xs font-bold text-kdmp-ink mb-1">Pilih Peran Pengurus</label>
+            <select id="login-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+              <option value="super_admin">Super Admin — Pengurus Inti KDMP Desa Pawidean</option>
+              <option value="unit_admin:pawidean">Unit Admin — KDMP Desa Pawidean</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Masuk Dashboard Admin</button>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+export function renderAdmin(navigate) {
+  if (!state.session) {
+    setTimeout(() => navigate('/login'), 0);
+    return '';
+  }
+  const isSuper = state.session.role === 'super_admin';
+  const targetUnit = getUnit(state.session.unitSlug || 'pawidean');
+  const scopedCatalog = isSuper ? state.catalog : state.catalog.filter((c) => c.unitSlug === state.session.unitSlug);
+  const scopedOrders = isSuper ? state.orders : state.orders.filter((o) => o.unitSlug === state.session.unitSlug);
+  const scopedQr = isSuper ? state.qrBatches : state.qrBatches.filter((q) => q.unitSlug === state.session.unitSlug);
+
+  const tabs = [
+    { id: 'anggota', label: `Anggota (${(targetUnit.members || []).length})` },
+    { id: 'dokumen', label: 'Dokumen (4)' },
+    { id: 'bank', label: `Rekening Bank (${(targetUnit.bankAccounts || []).length})` },
+    { id: 'legal', label: 'Profil & Legalitas' },
+    { id: 'catalog', label: `Produk (${scopedCatalog.length})` },
+    { id: 'orders', label: `Pesanan (${scopedOrders.length})` },
+    { id: 'qr', label: `Traceability (${scopedQr.length})` },
+    ...(isSuper ? [{ id: 'inbox', label: `Inquiries (${state.inbox.length})` }, { id: 'sync', label: 'Supabase & Sync' }] : [])
+  ];
+  if (!tabs.some((tb) => tb.id === state.adminTab)) state.adminTab = 'anggota';
+
+  let panelHtml = '';
+  if (state.adminTab === 'anggota') {
+    panelHtml = renderAnggotaWorkspace(targetUnit);
+  } else if (state.adminTab === 'dokumen') {
+    const activeDocKey = DOC_CATEGORIES.some((d) => d.id === state.adminDocTab) ? state.adminDocTab : 'akta_pendirian';
+    const activeDocMeta = DOC_CATEGORIES.find((d) => d.id === activeDocKey) || DOC_CATEGORIES[0];
+    const rows = (targetUnit.documents && targetUnit.documents[activeDocKey]) || [];
+    panelHtml = `
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-kdmp-ink">Manajemen 4 Dokumen Resmi — ${escapeHtml(targetUnit.name)}</h2>
+            <p class="text-xs text-kdmp-muted">Tersinkron ke tabel Supabase <code>unit_documents</code> (ENUM: <code>akta_pendirian</code>, <code>nib</code>, <code>npwp</code>, <code>sk_ahu</code>).</p>
+          </div>
+          <button type="button" data-add-doc="${activeDocKey}" class="px-3.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Perubahan</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${DOC_CATEGORIES.map((dc) => {
+            const act = dc.id === activeDocKey;
+            const cnt = ((targetUnit.documents && targetUnit.documents[dc.id]) || []).length;
+            return `<button type="button" data-admin-doctab="${dc.id}" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${act ? 'bg-red-50 border-kdmp-primary text-kdmp-primary' : 'bg-white border-slate-200 text-kdmp-muted'}">${escapeHtml(dc.label)} (${cnt})</button>`;
+          }).join('')}
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-[#991B1B] text-white"><tr><th class="py-2.5 px-3">No</th><th class="py-2.5 px-3">Nama Tertera</th><th class="py-2.5 px-3">Nomor</th><th class="py-2.5 px-3">Berlaku</th><th class="py-2.5 px-3">Keterangan</th><th class="py-2.5 px-3 text-right">Aksi</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              ${rows.map((r, rIdx) => `
+                <tr>
+                  <td class="py-3 px-3 font-bold">${rIdx + 1}</td>
+                  <td class="py-3 px-3 font-bold text-kdmp-ink">${escapeHtml(r.entityName)} <span class="ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-[10px]">${escapeHtml(r.tag)}</span></td>
+                  <td class="py-3 px-3 font-mono font-bold">${escapeHtml(r.number || 'Belum diisi')}</td>
+                  <td class="py-3 px-3">${escapeHtml(formatIndoDate(r.effectiveDate))}</td>
+                  <td class="py-3 px-3 text-kdmp-muted">${escapeHtml(r.note || '-')}</td>
+                  <td class="py-3 px-3 text-right whitespace-nowrap space-x-2">
+                    ${r.fileUrl ? `<button type="button" data-open-doc-pdf="${escapeHtml(r.fileUrl)}" data-doc-title="${escapeHtml(activeDocMeta.label)}" data-doc-number="${escapeHtml(r.number)}" data-doc-date="${escapeHtml(formatIndoDate(r.effectiveDate))}" data-doc-note="${escapeHtml(r.note)}" class="text-kdmp-ink hover:underline font-bold">Lihat File</button>` : ''}
+                    <button type="button" data-edit-doc="${activeDocKey}:${rIdx}" class="px-2.5 py-1 rounded-lg bg-[#991B1B] text-white font-bold">Ubah</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } else if (state.adminTab === 'bank') {
+    const bankList = targetUnit.bankAccounts || [];
+    panelHtml = `
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><h2 class="text-sm font-extrabold text-kdmp-ink">Rekening Bank Resmi — ${escapeHtml(targetUnit.name)}</h2><p class="text-xs text-kdmp-muted">Tersinkron ke tabel Supabase <code>unit_bank_accounts</code>.</p></div>
+          <button type="button" data-add-bank="${escapeHtml(targetUnit.slug)}" class="px-3.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Rekening Bank</button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          ${bankList.map((b, bIdx) => `
+            <div class="${b.utama ? 'bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C] text-white shadow-md' : 'bg-slate-50 text-kdmp-ink border border-slate-200'} rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div><div class="flex items-center gap-2"><strong class="text-base">${escapeHtml(b.bank)}</strong>${b.utama ? '<span class="px-2 py-0.5 rounded-full bg-[#D97706] text-white text-[10px] font-extrabold">Rekening Utama</span>' : ''}</div><div class="text-xs ${b.utama ? 'text-red-100' : 'text-kdmp-muted'} mt-0.5">${escapeHtml(b.cabang || '')}</div></div>
+              <div>
+                <div class="flex items-center justify-between gap-2"><span class="text-xl font-mono font-extrabold tracking-wider">${escapeHtml(b.nomor)}</span><button type="button" data-copy-bank-num="${escapeHtml(b.nomor)}" data-copy-bank-name="${escapeHtml(b.bank)}" class="px-3 py-1.5 rounded-lg text-xs font-bold ${b.utama ? 'bg-white text-[#991B1B]' : 'bg-[#991B1B] text-white'}">Salin</button></div>
+                <div class="text-xs font-bold mt-1 ${b.utama ? 'text-amber-200' : 'text-[#991B1B]'}">A.N. ${escapeHtml(b.atasNama)}</div>
+              </div>
+              <div class="pt-3 border-t ${b.utama ? 'border-white/15' : 'border-slate-200'} flex justify-end gap-3 text-xs">
+                <button type="button" data-edit-bank="${bIdx}" class="font-bold hover:underline">Edit</button>
+                ${bankList.length > 1 ? `<button type="button" data-del-bank="${bIdx}" class="font-bold hover:underline ${b.utama ? 'text-red-200' : 'text-rose-700'}">Hapus</button>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else if (state.adminTab === 'legal') {
+    panelHtml = `
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><h2 class="text-sm font-extrabold text-kdmp-ink">Ubah Profil &amp; Legalitas Unit — ${escapeHtml(targetUnit.name)}</h2><p class="text-xs text-kdmp-muted">Kolom tabel Supabase <code>units</code>: <code>nik</code>, <code>nib</code>, <code>npwp</code>, <code>sk_ahu_number</code>, <code>deed_number</code>, <code>postal_code</code>.</p></div>
+          <button type="button" data-open-sk-modal="${escapeHtml(targetUnit.slug)}" class="px-3.5 py-2 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="file-check-2" class="w-4 h-4" aria-hidden="true"></i> Lihat SK Kemenkum</button>
+        </div>
+        <form id="admin-legal-form" data-unit-slug="${escapeHtml(targetUnit.slug)}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div><label for="leg-nik" class="block text-xs font-bold text-kdmp-ink mb-1">NIK Koperasi (<code>nik</code>)</label><input id="leg-nik" required type="text" value="${escapeHtml(targetUnit.nikKoperasi)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
+          <div><label for="leg-nib" class="block text-xs font-bold text-kdmp-ink mb-1">NIB OSS (<code>nib</code>)</label><input id="leg-nib" required type="text" value="${escapeHtml(targetUnit.legalNib)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
+          <div><label for="leg-npwp" class="block text-xs font-bold text-kdmp-ink mb-1">NPWP Badan (<code>npwp</code>)</label><input id="leg-npwp" type="text" value="${escapeHtml(targetUnit.legalNpwp || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
+          <div><label for="leg-sk" class="block text-xs font-bold text-kdmp-ink mb-1">SK Kemenkum RI (<code>sk_ahu_number</code>)</label><input id="leg-sk" required type="text" value="${escapeHtml(targetUnit.legalSkAhu)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
+          <div><label for="leg-akta" class="block text-xs font-bold text-kdmp-ink mb-1">No. Akta (<code>deed_number</code>)</label><input id="leg-akta" required type="text" value="${escapeHtml(targetUnit.deedNumber || '18')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
+          <div><label for="leg-postal" class="block text-xs font-bold text-kdmp-ink mb-1">Kode Pos (<code>postal_code</code>)</label><input id="leg-postal" required type="text" value="${escapeHtml(targetUnit.addressDetail.kodePos)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
+          <div class="sm:col-span-2 lg:col-span-3 flex justify-end"><button type="submit" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold">Ubah Informasi</button></div>
+        </form>
+      </div>
+    `;
+  } else if (state.adminTab === 'catalog') {
+    panelHtml = `
+      <div class="space-y-5">
+        <form id="admin-add-sku" class="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input id="sku-name" required placeholder="Nama Produk Baru" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white lg:col-span-2" />
+          <select id="sku-cat" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white"><option>Bibit &amp; Usaha Tani</option><option>Buah &amp; Hasil Panen</option><option>Produk UMKM Lokal</option><option>Sembako Murah</option><option>Pupuk &amp; Saprotan</option></select>
+          <input id="sku-price" required type="number" min="1000" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+          <button type="submit" class="px-3 py-2 rounded-lg bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">+ Tambah SKU</button>
+        </form>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead><tr class="border-b border-slate-200 text-kdmp-muted"><th class="py-2.5 pr-3">SKU</th><th class="py-2.5 pr-3">Produk</th><th class="py-2.5 pr-3">Kategori</th><th class="py-2.5 pr-3 text-right">Harga</th><th class="py-2.5 text-right">Aksi</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">
+              ${scopedCatalog.map((item) => `<tr><td class="py-2.5 pr-3 font-mono font-bold">${escapeHtml(item.sku)}</td><td class="py-2.5 pr-3 font-semibold text-kdmp-ink">${escapeHtml(item.name)}</td><td class="py-2.5 pr-3">${escapeHtml(item.category)}</td><td class="py-2.5 pr-3 text-right font-bold">${formatRp(item.price)}</td><td class="py-2.5 text-right"><button type="button" data-del-sku="${item.id}" class="text-red-700 hover:underline font-bold">Hapus</button></td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } else if (state.adminTab === 'orders') {
+    const statuses = ['pending_payment', 'awaiting_verification', 'processing', 'packing', 'shipped', 'completed', 'cancelled'];
+    panelHtml = `
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead><tr class="border-b border-slate-200 text-kdmp-muted"><th class="py-2.5 pr-3">Kode</th><th class="py-2.5 pr-3">Pemesan &amp; Item</th><th class="py-2.5 pr-3 text-right">Total</th><th class="py-2.5">Status (<code>order_status</code>)</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            ${scopedOrders.map((ord) => `
+              <tr>
+                <td class="py-3 pr-3 font-mono font-bold">${escapeHtml(ord.orderCode)}<div class="text-[10px] text-kdmp-muted font-sans">${escapeHtml(ord.createdAt)}</div></td>
+                <td class="py-3 pr-3"><strong>${escapeHtml(ord.customerName)}</strong><div class="text-kdmp-muted">${escapeHtml(ord.itemsSummary)}</div></td>
+                <td class="py-3 pr-3 text-right font-bold">${formatRp(ord.total)}</td>
+                <td class="py-3"><select data-order-status="${ord.orderCode}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-xs">${statuses.map((st) => `<option value="${st}" ${ord.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (state.adminTab === 'qr') {
+    panelHtml = `
+      <div class="space-y-4">
+        <form id="admin-add-qr" class="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="qr-new-code" required placeholder="Kode (mis. BH-PWD-2026-099)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white" />
+          <input id="qr-new-name" required placeholder="Nama Produk Batch" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white sm:col-span-2" />
+          <button type="submit" class="px-3 py-2 rounded-lg bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">+ Terbitkan Batch</button>
+        </form>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${scopedQr.map((b) => `<div class="p-4 rounded-xl border border-slate-200 bg-white text-xs"><div class="flex justify-between font-mono font-bold text-kdmp-primary"><span>${escapeHtml(b.code)}</span><span>${escapeHtml(b.date)}</span></div><div class="font-bold text-kdmp-ink mt-1">${escapeHtml(b.productName)}</div><div class="text-kdmp-muted mt-0.5">${escapeHtml(b.grade)}</div></div>`).join('')}
+        </div>
+      </div>
+    `;
+  } else if (state.adminTab === 'inbox') {
+    panelHtml = `<div class="space-y-3">${state.inbox.map((m) => `<div class="p-4 rounded-xl border border-slate-200 bg-white text-xs space-y-1"><div class="flex justify-between"><span class="px-2 py-0.5 rounded-full bg-red-50 text-kdmp-primary font-bold uppercase">${escapeHtml(m.type)}</span><span class="text-kdmp-muted">${escapeHtml(m.createdAt)}</span></div><div class="font-bold text-kdmp-ink text-sm">${escapeHtml(m.sender)} ${m.org ? `(${escapeHtml(m.org)})` : ''}</div><div class="text-kdmp-muted">Kontak: ${escapeHtml(m.contact)} • Topik: <strong>${escapeHtml(m.topic)}</strong></div><p class="text-kdmp-ink pt-1">${escapeHtml(m.message)}</p></div>`).join('')}</div>`;
+  } else if (state.adminTab === 'sync') {
+    panelHtml = `
+      <div class="space-y-6">
+        <form id="admin-supabase-form" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-kdmp-ink">Koneksi Database Supabase (<code>kdmp_pawidean_schema.sql</code>)</h2>
+              <p class="text-xs text-kdmp-muted">Menghubungkan 13 tabel inti (<code>units</code>, <code>unit_documents</code>, <code>unit_bank_accounts</code>, <code>unit_officers</code>, <code>unit_services</code>, <code>members</code>, <code>products</code>, <code>orders</code>, <code>order_items</code>, <code>payments</code>, <code>traceability_batches</code>, <code>inquiries</code>, <code>posts</code>).</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${state.supabaseConnected ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${state.supabaseConnected ? 'Terhubung Live' : 'Belum Terhubung'}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div><label for="sb-cfg-url" class="block text-xs font-bold text-kdmp-ink mb-1">Supabase Project URL</label><input id="sb-cfg-url" type="url" placeholder="https://xxxx.supabase.co" value="${escapeHtml(state.supabaseConfig.url || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
+            <div><label for="sb-cfg-key" class="block text-xs font-bold text-kdmp-ink mb-1">Supabase Anon Key</label><input id="sb-cfg-key" type="password" placeholder="eyJhbGciOi..." value="${escapeHtml(state.supabaseConfig.anonKey || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold">Simpan &amp; Sinkronkan Supabase</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 fade-in">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-kdmp-primary text-[11px] font-extrabold uppercase">${escapeHtml(state.session.role)}</span>
+          <h1 class="text-2xl font-extrabold text-kdmp-ink mt-1">Dashboard Admin — ${escapeHtml(state.session.label)}</h1>
+        </div>
+        <button type="button" id="btn-logout" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100">Keluar</button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        ${tabs.map((tb) => `<button type="button" data-admin-tab="${tb.id}" class="px-4 py-2 rounded-xl text-xs font-bold border transition ${state.adminTab === tb.id ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${escapeHtml(tb.label)}</button>`).join('')}
+      </div>
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">${panelHtml}</div>
+    </div>
+  `;
+}
+
+export function bindAdminAndMemberEvents(renderApp, navigate) {
+  document.getElementById('btn-login-to-anggota')?.addEventListener('click', () => {
+    state.pendingRedirect = '/anggota';
+    navigate('/login');
+  });
+
+  document.getElementById('supabase-login-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const authData = await supabaseApi.signIn(document.getElementById('sb-email').value.trim(), document.getElementById('sb-pass').value);
+      state.session = {
+        role: (authData.profile && authData.profile.role) || 'unit_admin',
+        unitSlug: 'pawidean',
+        label: (authData.profile && authData.profile.full_name) || authData.user?.email || 'Pengurus Supabase',
+        accessToken: authData.accessToken
+      };
+      persistState();
+      await supabaseApi.syncUnitFromSupabase('pawidean');
+      showToast('Login Supabase berhasil!', 'success');
+      const dest = state.pendingRedirect || '/admin';
+      state.pendingRedirect = null;
+      navigate(dest);
+    } catch (err) {
+      showToast(err.message || 'Gagal login Supabase Auth.', 'error');
+    }
+  });
+
+  document.getElementById('login-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = document.getElementById('login-role').value;
+    if (val === 'super_admin') state.session = { role: 'super_admin', unitSlug: null, label: 'Pengurus Inti KDMP Desa Pawidean' };
+    else state.session = { role: 'unit_admin', unitSlug: val.split(':')[1] || 'pawidean', label: 'Unit Admin KDMP Desa Pawidean' };
+    persistState();
+    showToast(`Masuk sebagai ${state.session.label}`, 'success');
+    const dest = state.pendingRedirect || '/admin';
+    state.pendingRedirect = null;
+    navigate(dest);
+  });
+
+  document.getElementById('btn-logout')?.addEventListener('click', () => {
+    state.session = null;
+    persistState();
+    navigate('/login');
+  });
+
+  document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => { state.adminTab = btn.dataset.adminTab; renderApp(true); });
+  });
+  document.querySelectorAll('[data-admin-doctab]').forEach((btn) => {
+    btn.addEventListener('click', () => { state.adminDocTab = btn.dataset.adminDoctab; renderApp(true); });
+  });
+  document.querySelectorAll('[data-add-doc]').forEach((btn) => {
+    btn.addEventListener('click', () => openDocModal('pawidean', btn.dataset.addDoc, -1, renderApp));
+  });
+  document.querySelectorAll('[data-edit-doc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [docType, idxStr] = btn.dataset.editDoc.split(':');
+      openDocModal('pawidean', docType, parseInt(idxStr, 10), renderApp);
+    });
+  });
+  document.querySelectorAll('[data-add-bank]').forEach((btn) => {
+    btn.addEventListener('click', () => openBankModal(btn.dataset.addBank, -1, renderApp));
+  });
+  document.querySelectorAll('[data-edit-bank]').forEach((btn) => {
+    btn.addEventListener('click', () => openBankModal('pawidean', parseInt(btn.dataset.editBank, 10), renderApp));
+  });
+  document.querySelectorAll('[data-del-bank]').forEach((btn) => {
+    btn.addEventListener('click', () => confirmDeleteBank('pawidean', parseInt(btn.dataset.delBank, 10), renderApp));
+  });
+  document.querySelectorAll('[data-copy-bank-num]').forEach((btn) => {
+    btn.addEventListener('click', () => copyText(btn.dataset.copyBankNum, `No. Rekening ${btn.dataset.copyBankName} disalin!`));
+  });
+
+  // Member workspace bindings
+  const activeUnit = getUnit((state.session && state.session.unitSlug) || 'pawidean');
+  document.getElementById('btn-add-member')?.addEventListener('click', () => openAnggotaModal(activeUnit.slug, null, renderApp));
+  document.getElementById('btn-customize-members')?.addEventListener('click', () => openCustomizeAnggotaModal(activeUnit.slug, renderApp));
+  document.getElementById('btn-export-members-csv')?.addEventListener('click', () => exportAnggotaCsv(activeUnit.slug));
+  document.getElementById('btn-toggle-mask-hp')?.addEventListener('click', () => {
+    activeUnit.memberSettings.maskHp = !activeUnit.memberSettings.maskHp;
+    showToast(activeUnit.memberSettings.maskHp ? 'Privasi No. HP aktif' : 'Privasi No. HP nonaktif', 'info');
+    renderApp(true);
+  });
+  document.querySelectorAll('[data-mem-view]').forEach((btn) => {
+    btn.addEventListener('click', () => { activeUnit.memberSettings.viewMode = btn.dataset.memView; renderApp(true); });
+  });
+  document.getElementById('mem-search')?.addEventListener('input', (e) => {
+    state.memberFilter.query = e.target.value;
+    renderApp(true);
+    const ref = document.getElementById('mem-search');
+    if (ref) { ref.focus(); ref.setSelectionRange(ref.value.length, ref.value.length); }
+  });
+  document.getElementById('mem-gender')?.addEventListener('change', (e) => { state.memberFilter.gender = e.target.value; renderApp(true); });
+  document.getElementById('mem-status')?.addEventListener('change', (e) => { state.memberFilter.status = e.target.value; renderApp(true); });
+  document.getElementById('mem-sort')?.addEventListener('change', (e) => { state.memberFilter.sort = e.target.value; renderApp(true); });
+
+  document.querySelectorAll('[data-edit-member]').forEach((btn) => {
+    btn.addEventListener('click', () => openAnggotaModal(activeUnit.slug, btn.dataset.editMember, renderApp));
+  });
+  document.querySelectorAll('[data-del-member]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.delMember;
+      const mem = (activeUnit.members || []).find((m) => String(m.id) === String(id));
+      if (!mem) return;
+      openConfirmDeleteModal('Hapus Data Anggota?', `Hapus "${mem.nama}" dari tabel members?`, async () => {
+        activeUnit.members = activeUnit.members.filter((m) => String(m.id) !== String(id));
+        await supabaseApi.deleteMember(mem.id).catch(() => {});
+        showToast(`Anggota "${mem.nama}" dihapus.`, 'info');
+        renderApp(true);
+      });
+    });
+  });
+  document.querySelectorAll('[data-copy-member-hp]').forEach((btn) => {
+    btn.addEventListener('click', () => copyText(btn.dataset.copyMemberHp, 'No. HP anggota disalin!'));
+  });
+
+  document.getElementById('admin-legal-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const unit = getUnit(e.currentTarget.dataset.unitSlug || 'pawidean');
+    unit.nikKoperasi = document.getElementById('leg-nik').value.trim();
+    unit.legalNib = document.getElementById('leg-nib').value.trim();
+    unit.legalNpwp = document.getElementById('leg-npwp').value.trim();
+    unit.legalSkAhu = document.getElementById('leg-sk').value.trim();
+    unit.deedNumber = document.getElementById('leg-akta').value.trim();
+    unit.addressDetail.kodePos = document.getElementById('leg-postal').value.trim() || '45273';
+    if (unit.documents.sk_ahu?.[0]) unit.documents.sk_ahu[0].number = unit.legalSkAhu;
+    if (unit.documents.nib?.[0]) unit.documents.nib[0].number = unit.legalNib;
+    if (unit.documents.npwp?.[0]) unit.documents.npwp[0].number = unit.legalNpwp;
+    await supabaseApi.saveUnitMeta(unit).catch(() => {});
+    showToast(`Informasi & legalitas ${unit.name} diperbarui!`, 'success');
+    renderApp(true);
+  });
+
+  document.getElementById('admin-add-sku')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cat = document.getElementById('sku-cat').value;
+    const imgMap = { 'Bibit & Usaha Tani': ASSETS.bibit, 'Buah & Hasil Panen': ASSETS.buah, 'Produk UMKM Lokal': ASSETS.olahan, 'Sembako Murah': ASSETS.sembako, 'Pupuk & Saprotan': ASSETS.sembako };
+    state.catalog.unshift({
+      id: 'sku-' + Date.now(), sku: 'PWD-' + String(Date.now()).slice(-4), unitSlug: 'pawidean',
+      name: document.getElementById('sku-name').value.trim(), category: cat,
+      isMangoIG: cat === 'Bibit & Usaha Tani' || cat === 'Buah & Hasil Panen',
+      price: Number(document.getElementById('sku-price').value) || 25000, unitLabel: 'unit', stock: 50,
+      image: imgMap[cat] || ASSETS.buah, desc: `Produk ditambahkan oleh ${state.session.label}.`
+    });
+    persistState();
+    showToast('SKU baru ditambahkan!', 'success');
+    renderApp(true);
+  });
+  document.querySelectorAll('[data-del-sku]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.catalog = state.catalog.filter((c) => c.id !== btn.dataset.delSku);
+      persistState();
+      renderApp(true);
+    });
+  });
+  document.querySelectorAll('[data-order-status]').forEach((sel) => {
+    sel.addEventListener('change', () => {
+      const ord = state.orders.find((o) => o.orderCode === sel.dataset.orderStatus);
+      if (ord) { ord.status = sel.value; persistState(); showToast(`Status ${ord.orderCode} diperbarui`, 'success'); }
+    });
+  });
+  document.getElementById('admin-add-qr')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = document.getElementById('qr-new-code').value.trim().toUpperCase();
+    state.qrBatches.unshift({
+      code, unitSlug: 'pawidean', commodity: 'Komoditas KDMP Desa Pawidean',
+      productName: document.getElementById('qr-new-name').value.trim(),
+      date: new Date().toISOString().slice(0, 10), grade: 'Terverifikasi Pengurus KDMP Pawidean',
+      ig: 'KDMP Desa Pawidean • Kec. Jatibarang', steps: ['Tercatat di sistem Traceability Supabase KDMP']
+    });
+    persistState();
+    showToast(`Batch QR ${code} diterbitkan!`, 'success');
+    renderApp(true);
+  });
+
+  document.getElementById('admin-supabase-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    state.supabaseConfig.url = document.getElementById('sb-cfg-url').value.trim();
+    state.supabaseConfig.anonKey = document.getElementById('sb-cfg-key').value.trim();
+    safeSave('kdmp_sb_url', state.supabaseConfig.url);
+    safeSave('kdmp_sb_key', state.supabaseConfig.anonKey);
+    const ok = await supabaseApi.syncUnitFromSupabase('pawidean');
+    showToast(ok ? 'Terhubung & 13 tabel Supabase tersinkronisasi!' : 'Konfigurasi disimpan, koneksi Supabase belum merespons.', ok ? 'success' : 'error');
+    renderApp(true);
+  });
+}

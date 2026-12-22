@@ -1,14 +1,16 @@
-const STATIC_CACHE = 'kdmp-pawidean-static-v1.4';
-const DATA_CACHE = 'kdmp-pawidean-data-v1.4';
+const STATIC_CACHE = 'kdmp-pawidean-static-v1.5';
+const DATA_CACHE = 'kdmp-pawidean-data-v1.5';
 const OFFLINE_URL = '/offline.html';
 
+// Precache only critical shell & core images (lazy chunks & PDFs are loaded on-demand)
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/offline.html',
   '/manifest.webmanifest',
+  '/js/store-supabase.js',
+  '/js/app-core.js',
   '/Logo_Koperasi_Desa_Merah_Putih.webp',
-  '/Stuktur%20Kepengurusan.webp',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
   '/icons/icon-maskable-512x512.png',
@@ -39,6 +41,17 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+function isSensitiveRequest(url, request) {
+  if (request.headers.get('Authorization')) return true;
+  return (
+    url.pathname.includes('/auth/v1/') ||
+    url.pathname.includes('/rest/v1/members') ||
+    url.pathname.includes('/rest/v1/users') ||
+    url.pathname.includes('/rest/v1/orders') ||
+    url.pathname.includes('/rest/v1/payments')
+  );
+}
+
 function isDataRequest(url) {
   return (
     url.pathname.startsWith('/api/') ||
@@ -47,15 +60,24 @@ function isDataRequest(url) {
   );
 }
 
-function isStaticAsset(url) {
-  return /\.(?:css|js|webp|png|jpg|jpeg|svg|ico|woff2?|webmanifest)$/i.test(url.pathname);
+function isJsModule(url) {
+  return url.origin === self.location.origin && url.pathname.startsWith('/js/') && url.pathname.endsWith('.js');
+}
+
+function isStaticMedia(url) {
+  return /\.(?:css|webp|png|jpg|jpeg|svg|ico|woff2?|webmanifest)$/i.test(url.pathname);
 }
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Network-First with cache fallback for catalog, services, units, articles, and QR batch verification
+  // Never cache authenticated or PII endpoints (members, users, auth tokens)
+  if (isSensitiveRequest(url, event.request)) {
+    return;
+  }
+
+  // Network-First with cache fallback for public Supabase read endpoints
   if (isDataRequest(url)) {
     event.respondWith(
       fetch(event.request)
@@ -71,8 +93,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First for static assets (CSS, JS, icons, fonts, WebP images)
-  if (isStaticAsset(url)) {
+  // Network-First for code-split ES modules so updates deploy cleanly while supporting offline fallback
+  if (isJsModule(url)) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(STATIC_CACHE).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Cache-First for immutable static assets (CSS, icons, fonts, WebP images)
+  if (isStaticMedia(url)) {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
