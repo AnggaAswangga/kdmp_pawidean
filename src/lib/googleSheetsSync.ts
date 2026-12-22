@@ -81,13 +81,16 @@ export async function logSyncEvent(entry: {
  * Helper server-side non-blocking: push perubahan Admin -> Google Sheets (doPost)
  * dengan mekanisme retry (maks 3x backoff) dan pencatatan status ke tabel sync_logs.
  */
+const DEFAULT_GOOGLE_APPS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbx1piGcZ4R-j6VvOS3ZLpzeoLNrTDSu9tFdGl2Xv6J4KR_bNiCy_e7DB181sPZpkbCXhQ/exec';
+
 export async function pushToGoogleSheets(
   sheetName: Exclude<SyncSheetName, 'sync_logs'>,
   action: SyncAction,
   rowData: Record<string, unknown>,
   options: { maxRetries?: number; unitId?: string | null } = {}
 ): Promise<{ ok: boolean; attempts: number; httpStatus?: number; error?: string }> {
-  const gasUrl = process.env.GOOGLE_APPS_SCRIPT_URL || '';
+  const gasUrl = process.env.GOOGLE_APPS_SCRIPT_URL || DEFAULT_GOOGLE_APPS_SCRIPT_URL;
   const syncSecret = process.env.SHEETS_SYNC_SECRET || '';
   const maxRetries = options.maxRetries ?? 3;
   const updatedAt = typeof rowData.updated_at === 'string' ? rowData.updated_at : new Date().toISOString();

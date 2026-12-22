@@ -1,0 +1,11 @@
+# Environment & Secrets (JANGAN pernah di-commit ke Git)
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Build Artifacts
+node_modules/
+.next/
+.vercel/
+.DS_Store
+Thumbs.db

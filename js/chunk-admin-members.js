@@ -1169,6 +1169,13 @@ export function renderAdmin(navigate) {
             <div><label for="sb-cfg-url" class="block text-xs font-bold text-kdmp-ink mb-1">Supabase Project URL</label><input id="sb-cfg-url" type="url" placeholder="https://xxxx.supabase.co" value="${escapeHtml(state.supabaseConfig.url || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
             <div><label for="sb-cfg-key" class="block text-xs font-bold text-kdmp-ink mb-1">Supabase Anon Key</label><input id="sb-cfg-key" type="password" placeholder="eyJhbGciOi..." value="${escapeHtml(state.supabaseConfig.anonKey || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono" /></div>
           </div>
+          <div class="p-3 rounded-lg bg-white border border-slate-200 text-[11px] space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-kdmp-ink">Google Apps Script Web App Terdaftar:</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Aktif</span>
+            </div>
+            <div class="font-mono text-kdmp-muted break-all">https://script.google.com/macros/s/AKfycbx1piGcZ4R-j6VvOS3ZLpzeoLNrTDSu9tFdGl2Xv6J4KR_bNiCy_e7DB181sPZpkbCXhQ/exec</div>
+          </div>
           <div class="flex flex-wrap gap-2">
             <button type="submit" class="px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold">Simpan &amp; Aktifkan Realtime</button>
             <button type="button" id="btn-push-all-sheets" class="px-4 py-2 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center gap-1.5">

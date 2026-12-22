@@ -219,8 +219,11 @@ function mapSheetRowToSupabase(sheetName, row, defaultUnitId) {
  * Push satu baris perubahan dari Dashboard Admin -> Google Apps Script (doPost)
  * Dilengkapi retry backoff (maks 3 percobaan) & pencatatan otomatis ke tabel sync_logs.
  */
+const DEFAULT_GOOGLE_APPS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbx1piGcZ4R-j6VvOS3ZLpzeoLNrTDSu9tFdGl2Xv6J4KR_bNiCy_e7DB181sPZpkbCXhQ/exec';
+
 async function pushToGoogleSheets(sheetName, action, rowData, options = {}) {
-  const webhookUrl = process.env.GOOGLE_APPS_SCRIPT_URL || '';
+  const webhookUrl = process.env.GOOGLE_APPS_SCRIPT_URL || DEFAULT_GOOGLE_APPS_SCRIPT_URL;
   const syncSecret = process.env.SHEETS_SYNC_SECRET || '';
   const maxRetries = options.maxRetries || 3;
   const nowIso = rowData.updated_at || new Date().toISOString();
