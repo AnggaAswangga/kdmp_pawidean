@@ -1,9 +1,4 @@
-// ============================================================================
-// Next.js App Router Edge/ISR Cache Layer (High Concurrency: 1.000+ Visitors)
-// Semua halaman publik (Beranda, Layanan, Katalog, Kemitraan) membaca dari
-// Vercel Edge CDN cache via unstable_cache + On-Demand revalidateTag().
-// TIDAK PERNAH query langsung ke Google Sheets pada render halaman publik!
-// ============================================================================
+// Reads public data from Supabase behind Next.js cache tags; never queries Google Sheets.
 import { unstable_cache } from 'next/cache';
 import { fetchUnitProfileBundle } from './supabaseKdmp';
 

@@ -42,7 +42,7 @@ async function ensureAdminRealtime(renderApp) {
         const badge = document.getElementById('realtime-status-badge');
         if (badge) {
           badge.className = 'inline-flex items-center gap-2 text-emerald-700';
-          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Realtime Aktif (2-Arah)';
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Realtime Aktif (2-Arah)';
         }
       } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
         state.realtimeStatus = 'offline';
@@ -714,14 +714,14 @@ function renderAnggotaWorkspace(unit) {
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
             <span>Tabel Supabase: members (RLS Privat)</span>
             <span class="text-slate-300" aria-hidden="true">·</span>
-            <span class="${state.supabaseConnected ? 'text-emerald-700' : 'text-amber-700'}">
+            <span class="inline-flex items-center gap-2 ${state.supabaseConnected ? 'text-emerald-700' : 'text-amber-800'}">
+              <span class="w-1.5 h-1.5 rounded-full ${state.supabaseConnected ? 'bg-emerald-600' : 'bg-amber-600'}"></span>
               ${state.supabaseConnected ? 'Supabase Live Terhubung' : 'Mode Preview Lokal'}
             </span>
           </div>
-          <h2 class="text-xl font-extrabold text-[#0F172A]">Manajemen Data Anggota — ${escapeHtml(unit.name)}</h2>
+          <h2 class="text-xl font-extrabold text-[#0F172A]">Manajemen Data Anggota: ${escapeHtml(unit.name)}</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="btn-export-members-csv" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-[#0F172A] inline-flex items-center gap-2"><i data-lucide="download" class="w-4 h-4 text-[#991B1B]" aria-hidden="true"></i> Ekspor CSV</button>
@@ -801,30 +801,45 @@ export function renderLogin(navigate) {
   const hasSb = supabaseApi.isConfigured();
   return `
     <div class="max-w-md mx-auto px-4 py-12 fade-in">
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-        <div class="text-center">
-          <img src="${ASSETS.logo}" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" decoding="async" class="h-14 w-auto object-contain mx-auto mb-4" />
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6">
+        <div class="text-center space-y-2">
+          <img src="${ASSETS.logo}" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" decoding="async" class="h-14 w-auto object-contain mx-auto" />
           <h1 class="text-2xl font-extrabold text-kdmp-ink">Masuk Pengurus &amp; Admin KDMP</h1>
-          <p class="text-xs text-kdmp-muted mt-1">Akses aman RBAC (<code>super_admin</code> / <code>unit_admin</code>) sesuai skema <code>kdmp_pawidean_schema.sql</code>.</p>
+          <p class="text-xs text-slate-600">Akses berbasis peran (<code>super_admin</code> / <code>unit_admin</code>) sesuai skema database KDMP Pawidean.</p>
+        </div>
+        <div id="login-error-alert" role="alert" aria-live="assertive" class="hidden p-4 rounded-xl bg-slate-50 border border-[#991B1B] text-xs font-semibold text-[#991B1B] flex items-start gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5 stroke-[1.75]" aria-hidden="true"></i>
+          <span id="login-error-text"></span>
         </div>
         ${hasSb ? `
-          <form id="supabase-login-form" class="space-y-4">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-600 flex items-center justify-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span><span>Supabase Auth Aktif · Masuk dengan akun pengurus</span></div>
-            <div><label for="sb-email" class="block text-xs font-bold text-kdmp-ink mb-1">Email Pengurus</label><input id="sb-email" type="email" required placeholder="pengurus@kdmp-pawidean.id" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
-            <div><label for="sb-pass" class="block text-xs font-bold text-kdmp-ink mb-1">Kata Sandi</label><input id="sb-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm" /></div>
-            <button type="submit" class="w-full py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Masuk via Supabase Auth</button>
+          <form id="supabase-login-form" class="space-y-4" novalidate>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700 flex items-center justify-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span><span>Supabase Auth Aktif · Masuk dengan akun pengurus</span></div>
+            <div class="space-y-2">
+              <label for="sb-email" class="block text-xs font-bold text-kdmp-ink">Email Pengurus</label>
+              <input id="sb-email" name="email" type="email" autocomplete="username" required placeholder="pengurus@kdmp-pawidean.id" class="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-500 text-sm text-kdmp-ink placeholder:text-slate-500 bg-white" />
+            </div>
+            <div class="space-y-2">
+              <label for="sb-pass" class="block text-xs font-bold text-kdmp-ink">Kata Sandi</label>
+              <div class="relative flex items-center">
+                <input id="sb-pass" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi" class="w-full min-h-[44px] pl-4 pr-12 py-2 rounded-xl border border-slate-500 text-sm text-kdmp-ink placeholder:text-slate-500 bg-white" />
+                <button type="button" id="btn-toggle-sb-pass" aria-label="Tampilkan kata sandi" aria-pressed="false" class="absolute right-1 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-600 hover:text-kdmp-ink">
+                  <i data-lucide="eye" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" id="btn-sb-login-submit" class="w-full min-h-[44px] py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary disabled:opacity-60 text-white font-bold text-sm transition">Masuk via Supabase Auth</button>
           </form>
-          <div class="relative text-center my-2"><span class="px-2 bg-white text-[11px] text-slate-400">atau mode simulasi lokal</span></div>
+          <div class="relative text-center py-2"><span class="px-2 bg-white text-xs font-medium text-slate-600">atau mode simulasi lokal</span></div>
         ` : ''}
         <form id="login-form" class="space-y-4">
-          <div>
-            <label for="login-role" class="block text-xs font-bold text-kdmp-ink mb-1">Pilih Peran Pengurus</label>
-            <select id="login-role" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
-              <option value="super_admin">Super Admin — Pengurus Inti KDMP Desa Pawidean</option>
-              <option value="unit_admin:pawidean">Unit Admin — KDMP Desa Pawidean</option>
+          <div class="space-y-2">
+            <label for="login-role" class="block text-xs font-bold text-kdmp-ink">Pilih Peran Pengurus</label>
+            <select id="login-role" class="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-500 text-sm text-kdmp-ink bg-white font-semibold">
+              <option value="super_admin">Super Admin (Pengurus Inti KDMP Desa Pawidean)</option>
+              <option value="unit_admin:pawidean">Unit Admin (KDMP Desa Pawidean)</option>
             </select>
           </div>
-          <button type="submit" class="w-full py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Masuk Dashboard Admin</button>
+          <button type="submit" class="w-full min-h-[44px] py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white font-bold text-sm transition">Masuk Dashboard Admin</button>
         </form>
       </div>
     </div>
@@ -1106,7 +1121,7 @@ export function renderAdmin(navigate) {
                       </div>
                     </div>
                   </td>
-                  <td class="py-2 px-4"><span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span>${escapeHtml(p.category)}</span></td>
+                  <td class="py-2 px-4"><span class="text-[11px] font-semibold uppercase tracking-wider text-slate-600">${escapeHtml(p.category)}</span></td>
                   <td class="py-2 px-4">${p.websiteUrl ? `<a href="${escapeHtml(p.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="text-kdmp-primary hover:underline truncate max-w-[160px] inline-block">${escapeHtml(p.websiteUrl)}</a>` : '<span class="text-slate-400">-</span>'}</td>
                   <td class="py-2 px-4 text-center">
                     <button type="button" data-toggle-prt="${escapeHtml(p.id)}" class="px-2 py-1 rounded-full text-[10.5px] font-bold border ${p.isActive !== false ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-300'}">${p.isActive !== false ? 'Aktif' : 'Disembunyikan'}</button>
@@ -1124,17 +1139,22 @@ export function renderAdmin(navigate) {
     `;
   } else if (state.adminTab === 'orders') {
     const statuses = ['pending_payment', 'awaiting_verification', 'processing', 'packing', 'shipped', 'completed', 'cancelled'];
-    panelHtml = `
+    panelHtml = scopedOrders.length === 0 ? `
+      <div class="p-6 rounded-xl border border-dashed border-slate-300 text-center space-y-2">
+        <p class="text-sm font-bold text-kdmp-ink">Belum ada pesanan masuk</p>
+        <p class="text-xs text-slate-600">Pesanan dari halaman Katalog akan otomatis muncul di sini dan tersinkron ke Google Sheets tab <code>orders</code>.</p>
+      </div>
+    ` : `
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs border-collapse">
           <thead><tr class="border-b border-slate-200 text-kdmp-muted"><th class="py-2 pr-4">Kode</th><th class="py-2 pr-4">Pemesan &amp; Item</th><th class="py-2 pr-4 text-right">Total</th><th class="py-2">Status (<code>order_status</code>)</th></tr></thead>
           <tbody class="divide-y divide-slate-100">
             ${scopedOrders.map((ord) => `
               <tr>
-                <td class="py-2 pr-4 font-mono font-bold">${escapeHtml(ord.orderCode)}<div class="text-[10px] text-kdmp-muted font-sans">${escapeHtml(ord.createdAt)}</div></td>
+                <td class="py-2 pr-4 font-mono font-bold">${escapeHtml(ord.orderCode)}<div class="text-[11px] text-kdmp-muted font-sans">${escapeHtml(ord.createdAt)}</div></td>
                 <td class="py-2 pr-4"><strong>${escapeHtml(ord.customerName)}</strong><div class="text-kdmp-muted">${escapeHtml(ord.itemsSummary)}</div></td>
                 <td class="py-2 pr-4 text-right font-bold">${formatRp(ord.total)}</td>
-                <td class="py-2"><select data-order-status="${ord.orderCode}" class="px-2 py-2 rounded-lg border border-slate-300 bg-white font-semibold text-xs">${statuses.map((st) => `<option value="${st}" ${ord.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select></td>
+                <td class="py-2"><select data-order-status="${ord.orderCode}" aria-label="Status pesanan ${escapeHtml(ord.orderCode)}" class="min-h-[40px] px-2 py-2 rounded-lg border border-slate-500 bg-white font-semibold text-xs">${statuses.map((st) => `<option value="${st}" ${ord.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select></td>
               </tr>
             `).join('')}
           </tbody>
@@ -1155,7 +1175,12 @@ export function renderAdmin(navigate) {
       </div>
     `;
   } else if (state.adminTab === 'inbox') {
-    panelHtml = `<div class="space-y-4">${state.inbox.map((m) => `<div class="p-4 rounded-xl border border-slate-200/80 bg-white text-xs space-y-2"><div class="flex items-center justify-between gap-2"><span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span>${escapeHtml(m.type)}</span><span class="text-kdmp-muted">${escapeHtml(m.createdAt)}</span></div><div class="font-bold text-kdmp-ink text-sm">${escapeHtml(m.sender)} ${m.org ? `(${escapeHtml(m.org)})` : ''}</div><div class="text-kdmp-muted">Kontak: ${escapeHtml(m.contact)} · Topik: <strong>${escapeHtml(m.topic)}</strong></div><p class="text-kdmp-ink pt-1">${escapeHtml(m.message)}</p></div>`).join('')}</div>`;
+    panelHtml = state.inbox.length === 0 ? `
+      <div class="p-6 rounded-xl border border-dashed border-slate-300 text-center space-y-2">
+        <p class="text-sm font-bold text-kdmp-ink">Kotak masuk inquiries masih kosong</p>
+        <p class="text-xs text-slate-600">Permintaan RFQ B2B dan minat anggota dari halaman Kontak akan muncul di sini.</p>
+      </div>
+    ` : `<div class="space-y-4">${state.inbox.map((m) => `<div class="p-4 rounded-xl border border-slate-200/80 bg-white text-xs space-y-2"><div class="flex items-center justify-between gap-2"><span class="text-[11px] font-semibold uppercase tracking-wider text-slate-600">${escapeHtml(m.type)}</span><span class="text-kdmp-muted">${escapeHtml(m.createdAt)}</span></div><div class="font-bold text-kdmp-ink text-sm">${escapeHtml(m.sender)} ${m.org ? `(${escapeHtml(m.org)})` : ''}</div><div class="text-kdmp-muted">Kontak: ${escapeHtml(m.contact)} · Topik: <strong>${escapeHtml(m.topic)}</strong></div><p class="text-kdmp-ink pt-1">${escapeHtml(m.message)}</p></div>`).join('')}</div>`;
   } else if (state.adminTab === 'sync') {
     panelHtml = `
       <div class="space-y-6">
@@ -1224,23 +1249,22 @@ export function renderAdmin(navigate) {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
       <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
-          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
             <span>${escapeHtml(state.session.role)}</span>
             <span class="text-slate-300" aria-hidden="true">·</span>
-            <span id="realtime-status-badge" class="inline-flex items-center gap-2 ${state.realtimeStatus === 'connected' ? 'text-emerald-700' : 'text-slate-500'}">
-              <span class="w-1.5 h-1.5 rounded-full ${state.realtimeStatus === 'connected' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}"></span>
+            <span id="realtime-status-badge" class="inline-flex items-center gap-2 ${state.realtimeStatus === 'connected' ? 'text-emerald-700' : 'text-slate-600'}">
+              <span class="w-1.5 h-1.5 rounded-full ${state.realtimeStatus === 'connected' ? 'bg-emerald-600' : 'bg-slate-400'}"></span>
               ${state.realtimeStatus === 'connected' ? 'Realtime Aktif (2-Arah)' : 'Realtime Standby'}
             </span>
           </div>
-          <h1 class="text-2xl font-extrabold text-kdmp-ink">Dashboard Admin CMS — ${escapeHtml(state.session.label)}</h1>
+          <h1 class="text-2xl font-extrabold text-kdmp-ink">Dashboard Admin CMS: ${escapeHtml(state.session.label)}</h1>
         </div>
-        <button type="button" id="btn-logout" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100">Keluar</button>
+        <button type="button" id="btn-logout" class="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-kdmp-ink hover:bg-slate-100">Keluar</button>
       </div>
-      <div class="flex flex-wrap gap-2">
-        ${tabs.map((tb) => `<button type="button" data-admin-tab="${tb.id}" class="px-4 py-2 rounded-xl text-xs font-bold border transition ${state.adminTab === tb.id ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${escapeHtml(tb.label)}</button>`).join('')}
+      <div role="tablist" aria-label="Menu Dashboard Admin" class="flex flex-wrap gap-2">
+        ${tabs.map((tb) => `<button type="button" role="tab" aria-selected="${state.adminTab === tb.id}" data-admin-tab="${tb.id}" class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border transition ${state.adminTab === tb.id ? 'bg-kdmp-primary text-white border-kdmp-primary' : 'bg-white text-kdmp-ink border-slate-300 hover:border-kdmp-primary'}">${escapeHtml(tb.label)}</button>`).join('')}
       </div>
-      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200">${panelHtml}</div>
+      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80">${panelHtml}</div>
     </div>
   `;
 }
@@ -1251,10 +1275,37 @@ export function bindAdminAndMemberEvents(renderApp, navigate) {
     navigate('/login');
   });
 
+  document.getElementById('btn-toggle-sb-pass')?.addEventListener('click', (e) => {
+    const inp = document.getElementById('sb-pass');
+    if (!inp) return;
+    const isHidden = inp.type === 'password';
+    inp.type = isHidden ? 'text' : 'password';
+    e.currentTarget.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+    e.currentTarget.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+  });
+
   document.getElementById('supabase-login-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const errBox = document.getElementById('login-error-alert');
+    const errText = document.getElementById('login-error-text');
+    const submitBtn = document.getElementById('btn-sb-login-submit');
+    const emailEl = document.getElementById('sb-email');
+    const passEl = document.getElementById('sb-pass');
+    const email = (emailEl?.value || '').trim();
+    const pass = passEl?.value || '';
+    if (!email || !pass) {
+      if (errBox && errText) {
+        errText.textContent = 'Email pengurus dan kata sandi wajib diisi.';
+        errBox.classList.remove('hidden');
+      }
+      if (!email && emailEl) emailEl.focus();
+      else if (passEl) passEl.focus();
+      return;
+    }
+    if (errBox) errBox.classList.add('hidden');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Memverifikasi akun...'; }
     try {
-      const authData = await supabaseApi.signIn(document.getElementById('sb-email').value.trim(), document.getElementById('sb-pass').value);
+      const authData = await supabaseApi.signIn(email, pass);
       state.session = {
         role: (authData.profile && authData.profile.role) || 'unit_admin',
         unitSlug: 'pawidean',
@@ -1268,7 +1319,14 @@ export function bindAdminAndMemberEvents(renderApp, navigate) {
       state.pendingRedirect = null;
       navigate(dest);
     } catch (err) {
-      showToast(err.message || 'Gagal login Supabase Auth.', 'error');
+      const msg = err.message || 'Email atau kata sandi tidak valid. Periksa kembali akun pengurus Anda.';
+      if (errBox && errText) {
+        errText.textContent = msg;
+        errBox.classList.remove('hidden');
+      }
+      showToast(msg, 'error');
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Masuk via Supabase Auth'; }
     }
   });
 

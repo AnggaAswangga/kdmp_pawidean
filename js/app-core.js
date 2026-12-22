@@ -57,11 +57,8 @@ function renderHome() {
         <div class="absolute inset-0 bg-gradient-to-r from-red-950/95 via-red-900/80 to-slate-900/65"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div class="max-w-3xl space-y-4">
-            <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
-              <span>${escapeHtml(t('hero_badge'))}</span>
-            </div>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">${escapeHtml(t('hero_title'))}</h1>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-200">${escapeHtml(t('hero_badge'))}</p>
+            <h1 class="text-[clamp(1.75rem,4.5vw,3rem)] font-extrabold tracking-tight leading-tight text-white">${escapeHtml(t('hero_title'))}</h1>
             <p class="text-base sm:text-lg text-slate-100 leading-relaxed">${escapeHtml(t('hero_desc'))}</p>
             <div class="pt-2 flex flex-wrap gap-2 sm:gap-4">
               <a href="#/layanan" class="min-h-[44px] px-4 py-2 rounded-xl bg-kdmp-accent hover:bg-red-700 text-white font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
@@ -647,6 +644,17 @@ function initShell() {
 
   document.getElementById('btn-close-modal')?.addEventListener('click', closeModal);
   document.getElementById('app-modal')?.addEventListener('click', (e) => { if (e.target.id === 'app-modal') closeModal(); });
+
+  // Tutup modal/drawer aktif dengan tombol Escape (WCAG keyboard accessibility)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const modal = document.getElementById('app-modal');
+    const cart = document.getElementById('cart-drawer');
+    const more = document.getElementById('more-sheet');
+    if (modal && !modal.classList.contains('hidden')) { closeModal(); return; }
+    if (cart && !cart.classList.contains('hidden')) { cart.classList.add('hidden'); document.getElementById('btn-open-cart')?.focus(); return; }
+    if (more && !more.classList.contains('hidden')) { more.classList.add('hidden'); document.getElementById('btn-mobile-more')?.focus(); }
+  });
 
   document.getElementById('btn-install-pwa')?.addEventListener('click', async () => {
     if (state.deferredInstallPrompt) {

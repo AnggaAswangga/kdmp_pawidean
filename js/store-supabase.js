@@ -18,22 +18,22 @@ export const I18N = {
     nav_home: 'Beranda', nav_about: 'Tentang', nav_services: 'Layanan', nav_catalog: 'Katalog',
     nav_units: 'Gerai Desa', nav_trace: 'Trace QR', nav_b2b: 'B2B', nav_gallery: 'Galeri',
     nav_news: 'Artikel', nav_contact: 'Kontak', cta_join: 'Gabung / Kemitraan',
-    hero_badge: 'Musdesus Mei 2025 • Desa Pawidean, Kec. Jatibarang, Indramayu',
-    hero_title: 'Portal Resmi Koperasi Desa Merah Putih (KDMP) Desa Pawidean',
-    hero_desc: 'Bagian dari program koperasi nasional (Inpres No. 9 Tahun 2025) di Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu — memperkuat ekonomi desa lewat simpan pinjam Bank Himbara 6%/tahun, usaha tani, sembako murah tanpa tengkulak, produk UMKM lokal, dan integrasi Simkopdes.',
-    btn_services: 'Lihat Bidang Usaha & Layanan',
-    btn_catalog: 'Belanja Katalog Tani & UMKM',
+    hero_badge: 'Musdesus Mei 2025 · Inpres No. 9 Tahun 2025',
+    hero_title: 'Koperasi Desa Merah Putih Desa Pawidean',
+    hero_desc: 'Koperasi resmi warga Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu. Kami melayani simpan pinjam Bank Himbara bunga 6% per tahun, pengelolaan hasil panen, sembako murah tanpa tengkulak, dan pemasaran produk UMKM lokal yang terhubung ke Simkopdes.',
+    btn_services: 'Lihat 6 Layanan Koperasi',
+    btn_catalog: 'Belanja Katalog Desa',
     btn_trace: 'Cek QR Traceability'
   },
   en: {
     nav_home: 'Home', nav_about: 'About', nav_services: 'Services', nav_catalog: 'Catalog',
     nav_units: 'Village Outlet', nav_trace: 'QR Trace', nav_b2b: 'B2B', nav_gallery: 'Gallery',
     nav_news: 'News', nav_contact: 'Contact', cta_join: 'Join / Partner',
-    hero_badge: 'Special Village Assembly May 2025 • Pawidean Village, Jatibarang, Indramayu',
-    hero_title: 'Official Portal of Merah Putih Village Cooperative (KDMP) Desa Pawidean',
-    hero_desc: 'Part of Indonesia’s national village cooperative program in Pawidean Village, Jatibarang, Indramayu — strengthening the village economy via 6%/year Himbara financing, agricultural harvest management, direct affordable staples, local MSMEs, and Simkopdes integration.',
-    btn_services: 'Explore Services',
-    btn_catalog: 'Shop Farm & MSME Catalog',
+    hero_badge: 'Special Village Assembly May 2025 · Presidential Instruction No. 9/2025',
+    hero_title: 'Merah Putih Village Cooperative of Pawidean',
+    hero_desc: 'Official village cooperative in Pawidean, Jatibarang, Indramayu. We provide 6% annual Himbara savings and loans, harvest logistics, direct affordable staples without middlemen, and local MSME distribution connected to Simkopdes.',
+    btn_services: 'Explore 6 Services',
+    btn_catalog: 'Shop Village Catalog',
     btn_trace: 'Verify QR Batch'
   }
 };

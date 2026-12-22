@@ -1,5 +1,3 @@
-// Auto-aligned TypeScript definitions for kdmp_pawidean_schema.sql (Supabase / PostgreSQL)
-
 export type UserRole = 'super_admin' | 'unit_admin' | 'export_b2b';
 export type ProductCategory = 'bibit' | 'buah' | 'olahan' | 'sembako' | 'pupuk_saprotan' | 'apotek';
 export type DocumentType = 'akta_pendirian' | 'nib' | 'npwp' | 'sk_ahu';

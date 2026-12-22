@@ -86,7 +86,7 @@ export async function fetchUnitProfileBundle(conn: SupabaseConnection, slug = 'p
   return { unit, documents, bankAccounts, officers, services, partnerships, products, batches, posts };
 }
 
-// STRICTLY PROTECTED BY RLS (requires authenticated unit_admin / super_admin JWT)
+// Requires an authenticated unit_admin or super_admin JWT (RLS enforced).
 export async function fetchMembers(conn: SupabaseConnection, unitId: string) {
   return rest<MemberRow[]>(conn, `members?unit_id=eq.${unitId}&order=registered_at.desc,created_at.desc`);
 }

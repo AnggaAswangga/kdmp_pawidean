@@ -1,7 +1,3 @@
-// ============================================================================
-// Next.js App Router Server Helper: 2-Way Google Sheets <-> Supabase Sync
-// + On-Demand ISR Revalidation (revalidateTag / revalidatePath)
-// ============================================================================
 import crypto from 'crypto';
 import type { SyncAction, SyncSheetName } from '../types/supabase';
 
@@ -73,14 +69,11 @@ export async function logSyncEvent(entry: {
   try {
     await supabaseAdminRest('sync_logs', 'POST', [entry], { Prefer: 'return=minimal' });
   } catch {
-    // Non-blocking audit log
+    // Logging failure must not block the sync response.
   }
 }
 
-/**
- * Helper server-side non-blocking: push perubahan Admin -> Google Sheets (doPost)
- * dengan mekanisme retry (maks 3x backoff) dan pencatatan status ke tabel sync_logs.
- */
+// Retries up to maxRetries times with linear backoff and records status in sync_logs.
 const DEFAULT_GOOGLE_APPS_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbx1piGcZ4R-j6VvOS3ZLpzeoLNrTDSu9tFdGl2Xv6J4KR_bNiCy_e7DB181sPZpkbCXhQ/exec';
 

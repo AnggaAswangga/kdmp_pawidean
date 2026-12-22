@@ -179,7 +179,6 @@ export default function ProfilKdmpPawidean() {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-[#0F172A]">
-      {/* TOP SUB-NAVIGATION TABS (Adopsi Baris Tab Profil) */}
       <div
         role="tablist"
         aria-label="Navigasi Profil KDMP Pawidean"
@@ -215,9 +214,7 @@ export default function ProfilKdmpPawidean() {
       {/* TAB 1: PROFIL (Layout 2 Kolom Asimetris + Kedudukan/Peta + Pengurus/Pengawas) */}
       {activeTab === 'profil' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* KOLOM KIRI (~30%): Kartu Identitas Koperasi */}
           <aside className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-            {/* Banner + Overlapping Avatar */}
             <div className="relative h-36 bg-gradient-to-br from-[#991B1B] via-[#B91C1C] to-slate-900">
               <div className="absolute -bottom-8 left-5 w-16 h-16 rounded-full bg-white p-1 shadow-xs border border-slate-200/80">
                 <div className="w-full h-full rounded-full bg-white text-[#991B1B] flex items-center justify-center">
@@ -265,27 +262,23 @@ export default function ProfilKdmpPawidean() {
                 >
                   Lihat Klasifikasi
                 </button>
-                <div className="w-full py-2 px-4 rounded-xl bg-[#D97706] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs">
-                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                <div className="w-full py-2 px-4 rounded-xl bg-[#92400E] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs">
+                  <CheckCircle2 className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                   Berbadan Hukum
                 </div>
               </div>
             </div>
           </aside>
 
-          {/* KOLOM KANAN (~70%): Tentang + Kedudukan/Peta + Pengurus/Pengawas */}
           <div className="lg:col-span-8 space-y-6">
-            {/* Blok 1: Tentang Koperasi */}
             <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
               <h2 className="text-base font-extrabold text-[#0F172A] mb-2">Tentang Koperasi</h2>
               <p className="text-sm text-[#475569] leading-relaxed">{KDMP_PAWIDEAN.about}</p>
             </div>
 
-            {/* Blok 2: Kedudukan & Peta (Split 2 Kolom) */}
             <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
               <h2 className="text-base font-extrabold text-[#0F172A] mb-4">Kedudukan</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-                {/* Field Administratif + Tombol Salin */}
                 <div className="flex flex-col justify-between gap-4">
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
@@ -323,7 +316,6 @@ export default function ProfilKdmpPawidean() {
                   </button>
                 </div>
 
-                {/* Embed Peta Lazy-Load */}
                 <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[240px] flex flex-col">
                   <iframe
                     title="Peta Lokasi KDMP Desa Pawidean"
@@ -346,7 +338,6 @@ export default function ProfilKdmpPawidean() {
               </div>
             </div>
 
-            {/* Blok 3: Kartu Pengurus & Pengawas */}
             <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-6">
               <div>
                 <h2 className="text-base font-extrabold text-[#0F172A] mb-4">Pengurus</h2>
@@ -426,7 +417,6 @@ export default function ProfilKdmpPawidean() {
         </div>
       )}
 
-      {/* TAB 2: DOKUMEN KOPERASI (Repositori Legalitas Publik Read-Only) */}
       {activeTab === 'dokumen' && (
         <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-6">
           <div>
@@ -436,7 +426,6 @@ export default function ProfilKdmpPawidean() {
             </p>
           </div>
 
-          {/* Sub-Tab Kategori Dokumen dengan Counter & Status Dot */}
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
@@ -467,7 +456,6 @@ export default function ProfilKdmpPawidean() {
             })}
           </div>
 
-          {/* Header Sub-Dokumen */}
           <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50/70 border border-slate-200/80">
             <ShieldCheck className="w-5 h-5 text-[#991B1B] shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
             <div>
@@ -476,7 +464,6 @@ export default function ProfilKdmpPawidean() {
             </div>
           </div>
 
-          {/* Riwayat Dokumen: Tabel Desktop + Kartu Mobile */}
           <div>
             <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-4">
               <History className="w-4 h-4 text-[#991B1B]" strokeWidth={1.75} aria-hidden="true" />
@@ -485,7 +472,6 @@ export default function ProfilKdmpPawidean() {
               <span className="text-[#0F172A] font-bold">{currentDoc.rows.length}</span>
             </div>
 
-            {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-[#991B1B] text-white">
@@ -537,7 +523,6 @@ export default function ProfilKdmpPawidean() {
               </table>
             </div>
 
-            {/* Mobile Cards (<768px) */}
             <div className="md:hidden space-y-4">
               {currentDoc.rows.map((row) => (
                 <div key={row.number} className="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] space-y-2 text-xs">
@@ -567,7 +552,6 @@ export default function ProfilKdmpPawidean() {
         </div>
       )}
 
-      {/* TAB 2B: AKUN BANK RESMI */}
       {activeTab === 'bank' && (
         <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-6">
           <div>
@@ -620,7 +604,6 @@ export default function ProfilKdmpPawidean() {
         </div>
       )}
 
-      {/* TAB 3: GERAI & 6 LAYANAN */}
       {activeTab === 'gerai' && (
         <div className="bg-white rounded-2xl border border-slate-200 p-6 flex items-start gap-4">
           <Store className="w-8 h-8 text-[#991B1B] shrink-0" aria-hidden="true" />
@@ -633,7 +616,6 @@ export default function ProfilKdmpPawidean() {
         </div>
       )}
 
-      {/* TAB 4: POTENSI DESA & KBLI */}
       {activeTab === 'potensi' && (
         <div className="bg-white rounded-2xl border border-slate-200 p-6 flex items-start gap-4">
           <Sprout className="w-8 h-8 text-[#D97706] shrink-0" aria-hidden="true" />
@@ -646,7 +628,6 @@ export default function ProfilKdmpPawidean() {
         </div>
       )}
 
-      {/* MODAL LIHAT KLASIFIKASI */}
       {showKlasifikasi && (
         <div
           className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4"
@@ -684,7 +665,6 @@ export default function ProfilKdmpPawidean() {
         </div>
       )}
 
-      {/* MODAL ZOOM BAGAN STRUKTUR */}
       {showStrukturZoom && (
         <div
           className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4"
@@ -723,7 +703,6 @@ export default function ProfilKdmpPawidean() {
         </div>
       )}
 
-      {/* MODAL PRATINJAU PDF ON-DEMAND */}
       {previewDoc && (
         <div
           className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4"

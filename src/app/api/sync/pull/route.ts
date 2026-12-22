@@ -1,5 +1,3 @@
-// Next.js App Router Endpoint: GET /api/sync/pull
-// Snapshot seluruh tab dari Supabase untuk fitur "Pull dari Website" di Google Sheets.
 import { NextRequest, NextResponse } from 'next/server';
 import {
   SHEET_TO_TABLE,

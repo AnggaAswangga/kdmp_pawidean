@@ -1,6 +1,3 @@
-// Next.js App Router Endpoint: POST /api/sync/sheets-webhook
-// Memverifikasi X-Sync-Secret, mencegah infinite-loop (sync_source='admin' & updated_at lama),
-// upsert/soft-delete ke Supabase, lalu memanggil revalidateTag() & revalidatePath() instan.
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import {
@@ -42,7 +39,7 @@ export async function POST(req: NextRequest) {
       const action = String(body.action || 'upsert').toLowerCase() as 'upsert' | 'delete' | 'soft_delete';
       const incomingSource = String(body.sync_source || row.sync_source || 'sheets').toLowerCase();
 
-      // Anti Infinite-Loop Guard 1: Abaikan echo yang berasal dari admin
+      // Ignore echo events originating from admin writes.
       if (incomingSource === 'admin') {
         await logSyncEvent({
           unit_id: defaultUnitId,
@@ -64,7 +61,7 @@ export async function POST(req: NextRequest) {
         ? new Date(String(row.updated_at)).toISOString()
         : new Date().toISOString();
 
-      // Anti Infinite-Loop Guard 2: Abaikan jika timestamp lebih lama / sama
+      // Ignore stale sheet edits older than or equal to the stored row.
       const existing = await supabaseAdminRest<{ id: string; updated_at: string }[]>(
         `${tableName}?id=eq.${id}&select=id,updated_at&limit=1`
       );
@@ -112,7 +109,6 @@ export async function POST(req: NextRequest) {
       results.push({ id, ok: true, action });
     }
 
-    // On-Demand ISR Revalidation agar halaman publik langsung menampilkan data terbaru
     revalidateForSheet(sheetName);
 
     return NextResponse.json({ ok: true, sheet_name: sheetName, table: tableName, results });

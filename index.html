@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#991B1B" />
-  <meta name="description" content="Portal Resmi Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu — Simpan Pinjam Bank Himbara 6%/tahun, Usaha Tani, Sembako Murah Tanpa Tengkulak, UMKM Lokal &amp; Integrasi Simkopdes." />
-  <title>KDMP Desa Pawidean — Portal Koperasi Desa Merah Putih Kec. Jatibarang, Indramayu</title>
+  <meta name="description" content="Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu. Melayani simpan pinjam Bank Himbara 6% per tahun, usaha tani, sembako murah tanpa tengkulak, produk UMKM lokal, dan integrasi Simkopdes." />
+  <title>KDMP Desa Pawidean | Koperasi Desa Merah Putih Kec. Jatibarang, Indramayu</title>
   <link rel="icon" type="image/webp" href="Logo_Koperasi_Desa_Merah_Putih.webp" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="Logo_Koperasi_Desa_Merah_Putih.webp" />
@@ -46,10 +46,33 @@
       --kdmp-space-section: 24px;
       --kdmp-thumb-min: 44px;
     }
+    html, body {
+      overflow-x: clip;
+      scroll-padding-bottom: 120px;
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background-color: #F8FAFC;
       color: #0F172A;
+    }
+    /* Interaction affordance & keyboard focus (antislop-human R-32, R-39) */
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    select:not(:disabled),
+    summary,
+    label[for] {
+      cursor: pointer;
+    }
+    button:disabled,
+    select:disabled,
+    input:disabled,
+    [aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+    :focus-visible {
+      outline: 2px solid #991B1B;
+      outline-offset: 2px;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -57,6 +80,14 @@
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
     .floating-nav-hidden {
       opacity: 0 !important;
@@ -156,7 +187,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white/15 text-amber-300 shrink-0"><i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i></span>
-        <span><strong>Aplikasi PWA KDMP Desa Pawidean</strong> — Pasang di layar utama ponsel untuk akses cepat layanan koperasi, sembako murah &amp; katalog UMKM.</span>
+        <span><strong>Aplikasi PWA KDMP Desa Pawidean:</strong> pasang di layar utama ponsel untuk akses cepat layanan koperasi, sembako murah, dan katalog UMKM.</span>
       </div>
       <div class="flex items-center gap-2">
         <button type="button" id="btn-install-pwa" class="px-4 py-2 rounded-lg bg-white text-kdmp-primary font-bold text-xs hover:bg-red-50 transition">Pasang Aplikasi KDMP</button>

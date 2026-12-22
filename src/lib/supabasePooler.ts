@@ -1,9 +1,4 @@
-// ============================================================================
-// Supabase Transaction Pooler (Supavisor — Port 6543) Configuration Helper
-// Digunakan untuk rute tulis dinamis (checkout pesanan, inquiry/RFQ, admin CMS)
-// agar koneksi PostgreSQL tidak kehabisan slot saat lonjakan pengunjung.
-// ============================================================================
-
+// Ensures Supavisor transaction pooler params (port 6543, pgbouncer=true) for serverless writes.
 export interface SupavisorPoolerConfig {
   connectionString: string;
   isTransactionPooler: boolean;

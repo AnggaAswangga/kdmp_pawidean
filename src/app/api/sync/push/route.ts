@@ -1,6 +1,3 @@
-// Next.js App Router Endpoint: POST /api/sync/push
-// Dipanggil Dashboard Admin setelah Create/Update/Delete ke Supabase:
-// langsung memicu On-Demand Revalidation + push asinkron ke Google Sheets.
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import {
