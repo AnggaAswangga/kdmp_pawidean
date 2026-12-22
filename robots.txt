@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /anggota
+Disallow: /api/
+
+Sitemap: https://kdmppawidean.vercel.app/sitemap.xml

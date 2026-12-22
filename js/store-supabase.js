@@ -3,14 +3,21 @@
 // 100% aligned with supabase/kdmp_pawidean_schema.sql (13 app tables + RLS)
 // ============================================================================
 
+export function toAbsAsset(path) {
+  if (!path || typeof path !== 'string') return '';
+  if (/^(https?:|data:|blob:|\/)/i.test(path)) return path;
+  return '/' + path.replace(/^\.?\//, '');
+}
+
 export const ASSETS = {
-  hero: 'assets/hero.webp',
-  bibit: 'assets/bibit.webp',
-  buah: 'assets/buah.webp',
-  olahan: 'assets/olahan.webp',
-  sembako: 'assets/sembako.webp',
-  logo: 'Logo_Koperasi_Desa_Merah_Putih.webp',
-  struktur: 'Stuktur%20Kepengurusan.webp'
+  hero: '/assets/hero.webp',
+  heroMobile: '/assets/hero-mobile.webp',
+  bibit: '/assets/bibit.webp',
+  buah: '/assets/buah.webp',
+  olahan: '/assets/olahan.webp',
+  sembako: '/assets/sembako.webp',
+  logo: '/Logo_Koperasi_Desa_Merah_Putih.webp',
+  struktur: '/Stuktur%20Kepengurusan.webp'
 };
 
 export const I18N = {
@@ -161,7 +168,7 @@ export const INITIAL_UNITS = [
     deedNumber: '18',
     legalNotary: 'Kusni Triharto S.H., M.Kn.',
     legalSigner: 'a.n. Menteri Hukum RI — Dirjen AHU (Widodo)',
-    legalSkPdfUrl: 'dokumen/sk-ahu-kdmp-pawidean.pdf',
+    legalSkPdfUrl: '/dokumen/sk-ahu-kdmp-pawidean.pdf',
     legalSkPdfFilename: 'sk-ahu-kdmp-pawidean.pdf',
     pengurus: [
       { id: 'off-1', officerGroup: 'Pengurus', name: 'Yahya S Tp', role: 'KETUA', sortOrder: 1 },
@@ -181,7 +188,7 @@ export const INITIAL_UNITS = [
           id: 'doc-akta-1', entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
           number: '18', tag: 'PEMBENTUKAN', effectiveDate: '2025-06-16', expiryDate: '',
           note: 'Notaris Kusni Triharto S.H., M.Kn. (Kab. Indramayu)',
-          fileName: 'Akta_Pendirian_KDMP_Pawidean.pdf', fileUrl: 'dokumen/sk-ahu-kdmp-pawidean.pdf', isCurrent: true
+          fileName: 'Akta_Pendirian_KDMP_Pawidean.pdf', fileUrl: '/dokumen/sk-ahu-kdmp-pawidean.pdf', isCurrent: true
         }
       ],
       nib: [
@@ -189,7 +196,7 @@ export const INITIAL_UNITS = [
           id: 'doc-nib-1', entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
           number: '1507250125545', tag: 'TERBIT OSS', effectiveDate: '2025-07-15', expiryDate: '',
           note: 'Lembaga OSS — Kementerian Investasi/BKPM',
-          fileName: 'NIB_KDMP_Pawidean.pdf', fileUrl: 'dokumen/sk-ahu-kdmp-pawidean.pdf', isCurrent: true
+          fileName: 'NIB_KDMP_Pawidean.pdf', fileUrl: '/dokumen/sk-ahu-kdmp-pawidean.pdf', isCurrent: true
         }
       ],
       npwp: [
@@ -197,7 +204,7 @@ export const INITIAL_UNITS = [
           id: 'doc-npwp-1', entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
           number: '1000000003774766', tag: 'TERDAFTAR DJP', effectiveDate: '2025-07-10', expiryDate: '',
           note: 'KPP Pratama Indramayu — Blok Desa RT. 014 RW. 004, Pawidean, Jatibarang',
-          fileName: 'npwp-kdmp-pawidean.pdf', fileUrl: 'dokumen/npwp-kdmp-pawidean.pdf', isCurrent: true
+          fileName: 'npwp-kdmp-pawidean.pdf', fileUrl: '/dokumen/npwp-kdmp-pawidean.pdf', isCurrent: true
         }
       ],
       sk_ahu: [
@@ -205,7 +212,7 @@ export const INITIAL_UNITS = [
           id: 'doc-sk-1', entityName: 'KOPERASI DESA MERAH PUTIH PAWIDEAN',
           number: 'AHU-0068189.AH.01.29.TAHUN 2025', tag: 'PENGESAHAN', effectiveDate: '2025-06-24', expiryDate: '',
           note: 'Ditetapkan di Jakarta — a.n. Menteri Hukum RI (Dirjen AHU: Widodo)',
-          fileName: 'sk-ahu-kdmp-pawidean.pdf', fileUrl: 'dokumen/sk-ahu-kdmp-pawidean.pdf', isCurrent: true
+          fileName: 'sk-ahu-kdmp-pawidean.pdf', fileUrl: '/dokumen/sk-ahu-kdmp-pawidean.pdf', isCurrent: true
         }
       ]
     },
@@ -313,7 +320,7 @@ export function safeSave(key, value) {
 
 export const state = {
   lang: safeLoad('kdmp_pawidean_lang', 'id'),
-  route: window.location.hash.replace(/^#/, '') || '/',
+  route: (window.location.pathname || '/').replace(/\/+$/, '') || '/',
   supabaseConfig: {
     url: window.KDMP_SUPABASE_URL || safeLoad('kdmp_sb_url', ''),
     anonKey: window.KDMP_SUPABASE_ANON_KEY || safeLoad('kdmp_sb_key', '')
@@ -321,13 +328,20 @@ export const state = {
   supabaseConnected: false,
   realtimeStatus: 'offline',
   services: safeLoad('kdmp_pawidean_services', JSON.parse(JSON.stringify(INITIAL_SERVICES))),
-  partnerships: safeLoad('kdmp_pawidean_partnerships', JSON.parse(JSON.stringify(INITIAL_PARTNERSHIPS))),
+  partnerships: safeLoad('kdmp_pawidean_partnerships', JSON.parse(JSON.stringify(INITIAL_PARTNERSHIPS))).map((p) => ({
+    ...p,
+    logoUrl: toAbsAsset(p.logoUrl || ASSETS.logo)
+  })),
   units: JSON.parse(JSON.stringify(INITIAL_UNITS)),
   catalog: safeLoad('kdmp_pawidean_catalog', INITIAL_CATALOG).map((c, idx) => ({
-    sortOrder: idx + 1, isActive: true, syncSource: 'admin', ...c
+    sortOrder: idx + 1, isActive: true, syncSource: 'admin', ...c,
+    image: toAbsAsset(c.image || ASSETS.buah)
   })),
   qrBatches: safeLoad('kdmp_pawidean_qr', INITIAL_QR_BATCHES),
-  articles: safeLoad('kdmp_pawidean_articles', INITIAL_ARTICLES),
+  articles: safeLoad('kdmp_pawidean_articles', INITIAL_ARTICLES).map((a) => ({
+    ...a,
+    image: toAbsAsset(a.image || ASSETS.hero)
+  })),
   cart: safeLoad('kdmp_pawidean_cart', []),
   shippingZone: 'indramayu',
   needsWoodCrate: false,
@@ -628,7 +642,7 @@ export const supabaseApi = {
         grouped[d.doc_type].push({
           id: d.id, entityName: d.entity_name, number: d.doc_number || '',
           tag: d.tag || 'TERKINI', effectiveDate: d.effective_date || '', expiryDate: d.expiry_date || '',
-          note: d.issuer_notes || '-', fileName: d.file_name || '', fileUrl: d.file_url || '', isCurrent: Boolean(d.is_current)
+          note: d.issuer_notes || '-', fileName: d.file_name || '', fileUrl: toAbsAsset(d.file_url || ''), isCurrent: Boolean(d.is_current)
         });
       });
       Object.keys(grouped).forEach((k) => { if (grouped[k].length) unit.documents[k] = grouped[k]; });
@@ -668,7 +682,7 @@ export const supabaseApi = {
     if (Array.isArray(partnerships) && partnerships.length) {
       state.partnerships = partnerships.map((p, idx) => ({
         id: p.id, unitSlug: slug, name: p.name, category: p.category || 'B2B',
-        logoUrl: p.logo_url || ASSETS.logo, description: p.description || '',
+        logoUrl: toAbsAsset(p.logo_url || ASSETS.logo), description: p.description || '',
         websiteUrl: p.website_url || '', sortOrder: Number(p.sort_order ?? idx + 1),
         isActive: p.is_active !== false, syncSource: p.sync_source || 'admin',
         updatedAt: p.updated_at || new Date().toISOString()
@@ -683,7 +697,7 @@ export const supabaseApi = {
         price: Number(p.price), unitLabel: p.unit_label, stock: Number(p.stock_qty || 0),
         sortOrder: Number(p.sort_order ?? idx + 1), isActive: p.is_active !== false,
         syncSource: p.sync_source || 'admin', updatedAt: p.updated_at || new Date().toISOString(),
-        image: p.image_url || ASSETS.buah, desc: p.description || ''
+        image: toAbsAsset(p.image_url || ASSETS.buah), desc: p.description || ''
       }));
     }
 

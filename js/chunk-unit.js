@@ -71,7 +71,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
           <div class="relative h-36 bg-gradient-to-br from-[#991B1B] via-[#B91C1C] to-slate-900">
-            <img src="${ASSETS.hero}" alt="Banner ${escapeHtml(unit.name)}" width="1200" height="675" fetchpriority="high" decoding="async" class="w-full h-full object-cover opacity-35" />
+            <img src="${ASSETS.heroMobile}" srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w" sizes="(max-width: 1023px) 100vw, 33vw" alt="Banner ${escapeHtml(unit.name)}" width="1200" height="675" fetchpriority="high" decoding="async" class="w-full h-full object-cover opacity-35" />
             <div class="absolute -bottom-8 left-5 w-16 h-16 rounded-full bg-white p-2 shadow-md border border-slate-200 flex items-center justify-center">
               <img src="${ASSETS.logo}" alt="Logo ${escapeHtml(unit.name)}" width="688" height="512" decoding="async" class="w-full h-full object-contain" />
             </div>
@@ -104,7 +104,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
               <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="w-full py-2 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-[#991B1B] text-xs font-bold flex items-center justify-center gap-2 transition">
                 <i data-lucide="file-check-2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> Lihat SK Kemenkum (PDF)
               </button>
-              <a href="#/anggota" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+              <a href="/anggota" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
                 <i data-lucide="users" class="w-4 h-4 text-amber-300" aria-hidden="true"></i> Kelola Data Anggota (Pengurus)
               </a>
             </div>
@@ -112,13 +112,13 @@ export function renderUnitStorefront(slug, renderProductCard) {
         </aside>
 
         <div class="lg:col-span-8 space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-2">
+          <div data-reveal="fade-up" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-2">
             <h2 class="text-base font-extrabold text-[#0F172A]">Tentang Koperasi</h2>
             <p class="text-sm text-[#475569] leading-relaxed">${escapeHtml(unit.about)}</p>
             <p class="text-xs text-[#475569] leading-relaxed">${escapeHtml(unit.formation)} • ${escapeHtml(unit.digitalSystem)} • ${escapeHtml(unit.financing)}.</p>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
+          <div data-reveal="fade-up" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 class="text-base font-extrabold text-[#0F172A]">Kedudukan</h2>
               <div class="flex items-center gap-2">
@@ -156,7 +156,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-6">
+          <div data-reveal="fade-up" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-6">
             <div>
               <h2 class="text-base font-extrabold text-[#0F172A] mb-4">Pengurus (${pengurus.length})</h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -224,7 +224,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
                 <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Perubahan
               </button>
             ` : `
-              <a href="#/login" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold inline-flex items-center gap-2 transition">
+              <a href="/login" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold inline-flex items-center gap-2 transition">
                 <i data-lucide="shield-check" class="w-4 h-4 text-[#991B1B]" aria-hidden="true"></i> Login Pengurus untuk Ubah
               </a>
             `}
@@ -364,7 +364,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
               <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> Tambah Rekening Bank
             </button>
           ` : `
-            <a href="#/login" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold inline-flex items-center gap-2 transition">
+            <a href="/login" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold inline-flex items-center gap-2 transition">
               <i data-lucide="shield-check" class="w-4 h-4 text-[#991B1B]" aria-hidden="true"></i> Kelola di Panel Admin
             </a>
           `}
@@ -417,7 +417,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               ${state.services.filter((s) => s.isActive !== false).map((svc, i) => `
-                <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
+                <div data-reveal="stagger" style="--reveal-delay:${Math.min(i * 70, 350)}ms" class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
                   <div class="flex items-center gap-2">
                     <i data-lucide="${svc.icon || 'grid-2x2'}" class="w-4 h-4 text-[#991B1B] stroke-[1.75] shrink-0" aria-hidden="true"></i>
                     <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${escapeHtml(svc.badge || `Layanan #${i + 1}`)}</span>
@@ -431,8 +431,8 @@ export function renderUnitStorefront(slug, renderProductCard) {
           <div>${renderQrisSvg(unit.name, unit.qrisLabel)}</div>
         </div>
         <section>
-          <h2 class="text-xl font-extrabold text-kdmp-ink mb-4">Katalog Produk ${escapeHtml(unit.name)} (${unitItems.length} Produk)</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${unitItems.map((item) => renderProductCard(item)).join('')}</div>
+          <h2 data-reveal="fade-up" class="text-xl font-extrabold text-kdmp-ink mb-4">Katalog Produk ${escapeHtml(unit.name)} (${unitItems.length} Produk)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${unitItems.map((item, idx) => renderProductCard(item, idx)).join('')}</div>
         </section>
       </div>
     `;
@@ -455,8 +455,8 @@ export function renderUnitStorefront(slug, renderProductCard) {
           <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200"><strong class="text-sm text-[#0F172A] block mb-1">UMKM Lokal &amp; Simpan Pinjam</strong><p class="text-[#475569] leading-relaxed">Kurasi produk UMKM warga didukung kredit modal usaha Bank Himbara bunga 6%/tahun.</p></div>
         </div>
         <div class="flex flex-wrap gap-4 pt-1">
-          <a href="#/katalog" class="px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold transition">Jelajahi Katalog Produk</a>
-          <a href="#/b2b" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold transition">Ajukan Kemitraan B2B / Grosir</a>
+          <a href="/katalog" class="px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold transition">Jelajahi Katalog Produk</a>
+          <a href="/b2b" class="px-4 py-2 rounded-xl border border-slate-300 hover:border-[#991B1B] text-[#0F172A] text-xs font-bold transition">Ajukan Kemitraan B2B / Grosir</a>
         </div>
       </div>
     `;

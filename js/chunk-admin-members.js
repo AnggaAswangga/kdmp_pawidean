@@ -781,7 +781,7 @@ export function renderAnggota() {
           </p>
           <div class="flex flex-wrap justify-center gap-2 pt-2">
             <button type="button" id="btn-login-to-anggota" class="px-6 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i> Masuk Pengurus / Admin</button>
-            <a href="#/unit/pawidean" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0F172A] hover:bg-slate-50">Kembali ke Profil Unit</a>
+            <a href="/unit/pawidean" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0F172A] hover:bg-slate-50">Kembali ke Profil Unit</a>
           </div>
         </div>
       </div>

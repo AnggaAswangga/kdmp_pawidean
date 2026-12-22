@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'kdmp-pawidean-static-v1.6';
-const DATA_CACHE = 'kdmp-pawidean-data-v1.6';
+const STATIC_CACHE = 'kdmp-pawidean-static-v1.7';
+const DATA_CACHE = 'kdmp-pawidean-data-v1.7';
 const OFFLINE_URL = '/offline.html';
 
 // Precache only critical shell & core images (lazy chunks & PDFs are loaded on-demand)
@@ -14,6 +14,7 @@ const STATIC_ASSETS = [
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
   '/icons/icon-maskable-512x512.png',
+  '/assets/hero-mobile.webp',
   '/assets/hero.webp',
   '/assets/bibit.webp',
   '/assets/buah.webp',

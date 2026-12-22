@@ -39,7 +39,7 @@ export function openConfirmDeleteModal(title, message, onConfirm) {
 
 export function openSkModal(unitSlug, customTitle, customUrl, customNumber, customDate, customNote) {
   const unit = getUnit(unitSlug || 'pawidean');
-  const pdfUrl = customUrl || unit.legalSkPdfUrl || 'dokumen/sk-ahu-kdmp-pawidean.pdf';
+  const pdfUrl = customUrl || unit.legalSkPdfUrl || '/dokumen/sk-ahu-kdmp-pawidean.pdf';
   const pdfFile = customUrl ? customUrl.split('/').pop() : (unit.legalSkPdfFilename || 'sk-ahu-kdmp-pawidean.pdf');
   const title = customTitle ? `${customTitle} — ${unit.name}` : `Salinan Resmi SK Kemenkum RI — ${unit.name}`;
   const skDisplay = customNumber || `${unit.legalSkAhu}${unit.legalSkDate ? ` (${unit.legalSkDate})` : ''}`;

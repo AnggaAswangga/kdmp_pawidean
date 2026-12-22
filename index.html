@@ -4,13 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#991B1B" />
+  <meta name="robots" content="index, follow" />
   <meta name="description" content="Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu. Melayani simpan pinjam Bank Himbara 6% per tahun, usaha tani, sembako murah tanpa tengkulak, produk UMKM lokal, dan integrasi Simkopdes." />
   <title>KDMP Desa Pawidean | Koperasi Desa Merah Putih Kec. Jatibarang, Indramayu</title>
-  <link rel="icon" type="image/webp" href="Logo_Koperasi_Desa_Merah_Putih.webp" />
+  <link rel="canonical" id="canonical-link" href="https://kdmppawidean.vercel.app/" />
+
+  <!-- Open Graph & Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KDMP Desa Pawidean" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="KDMP Desa Pawidean | Koperasi Desa Merah Putih Kec. Jatibarang, Indramayu" />
+  <meta property="og:description" content="Koperasi resmi warga Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu. Melayani simpan pinjam Bank Himbara 6% per tahun, usaha tani, sembako murah tanpa tengkulak, dan pemasaran produk UMKM lokal." />
+  <meta property="og:url" content="https://kdmppawidean.vercel.app/" />
+  <meta property="og:image" content="https://kdmppawidean.vercel.app/assets/hero.webp" />
+  <meta property="og:image:alt" content="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KDMP Desa Pawidean | Koperasi Desa Merah Putih Kec. Jatibarang, Indramayu" />
+  <meta name="twitter:description" content="Simpan pinjam Bank Himbara 6% per tahun, usaha tani, sembako murah tanpa tengkulak, produk UMKM lokal, dan integrasi Simkopdes." />
+  <meta name="twitter:image" content="https://kdmppawidean.vercel.app/assets/hero.webp" />
+
+  <link rel="icon" type="image/webp" href="/Logo_Koperasi_Desa_Merah_Putih.webp" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="Logo_Koperasi_Desa_Merah_Putih.webp" />
-  <!-- LCP Preload & Non-Blocking Inter Font (display=swap, max 1 font family) -->
-  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high" />
+  <link rel="apple-touch-icon" href="/Logo_Koperasi_Desa_Merah_Putih.webp" />
+
+  <!-- Mobile & Desktop Hero LCP Preload (fetchpriority="high") + Non-Blocking Inter Font -->
+  <link rel="preload" as="image" href="/assets/hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/hero.webp" media="(min-width: 768px)" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -55,7 +74,6 @@
       background-color: #F8FAFC;
       color: #0F172A;
     }
-    /* Interaction affordance & keyboard focus (antislop-human R-32, R-39) */
     button:not(:disabled),
     [role="button"]:not([aria-disabled="true"]),
     a[href],
@@ -76,19 +94,23 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .fade-in { animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    /* Synchronized Pure-CSS Scroll Animations (transform & opacity only, never on Hero LCP) */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      will-change: auto;
     }
+
     .floating-nav-hidden {
       opacity: 0 !important;
       transform: translate(-50%, 140%) !important;
@@ -98,6 +120,19 @@
       opacity: 0 !important;
       transform: translateY(140%) !important;
       pointer-events: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
     @media (max-width: 767px) {
       button:not([data-inline-btn]),
@@ -115,39 +150,39 @@
     Lewati ke konten utama
   </a>
 
-  <!-- TOP NAVIGATION (3 Breakpoint | One Margin px-4 | 8-16-24 Scale) -->
+  <!-- TOP NAVIGATION (3 Breakpoint | One Margin px-4 | Clean BrowserRouter URLs) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 md:gap-4">
-      <a href="#/" class="flex items-center gap-2 min-w-0 group" aria-label="Beranda KDMP Desa Pawidean">
-        <img src="Logo_Koperasi_Desa_Merah_Putih.webp" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" decoding="async" class="h-10 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105" />
+      <a href="/" class="flex items-center gap-2 min-w-0 group" aria-label="Beranda KDMP Desa Pawidean">
+        <img src="/Logo_Koperasi_Desa_Merah_Putih.webp" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" decoding="async" class="h-10 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105" />
         <div class="truncate">
           <div class="text-sm sm:text-base font-extrabold tracking-tight text-kdmp-ink leading-tight truncate">KDMP Desa Pawidean</div>
-          <div class="text-[11px] font-medium text-kdmp-muted leading-tight truncate">Kec. Jatibarang • Kab. Indramayu</div>
+          <div class="text-[11px] font-medium text-kdmp-muted leading-tight truncate">Kec. Jatibarang · Kab. Indramayu</div>
         </div>
       </a>
 
       <nav aria-label="Navigasi Tablet" class="hidden md:flex lg:hidden items-center gap-2">
-        <a href="#/" data-nav="/" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Beranda</a>
-        <a href="#/layanan" data-nav="/layanan" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Layanan</a>
-        <a href="#/katalog" data-nav="/katalog" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Katalog</a>
-        <a href="#/unit/pawidean" data-nav="/unit" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Gerai Desa</a>
-        <a href="#/trace" data-nav="/trace" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Trace QR</a>
+        <a href="/" data-nav="/" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Beranda</a>
+        <a href="/layanan" data-nav="/layanan" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Layanan</a>
+        <a href="/katalog" data-nav="/katalog" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Katalog</a>
+        <a href="/unit/pawidean" data-nav="/unit" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Gerai Desa</a>
+        <a href="/trace" data-nav="/trace" class="nav-link px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition">Trace QR</a>
         <button type="button" id="btn-tablet-more" class="px-2 py-2 rounded-lg text-xs font-semibold text-kdmp-ink hover:bg-slate-100 flex items-center gap-2" aria-label="Buka menu halaman lainnya">
           Lainnya <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
         </button>
       </nav>
 
       <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1">
-        <a href="#/" data-nav="/" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_home">Beranda</a>
-        <a href="#/tentang" data-nav="/tentang" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_about">Tentang</a>
-        <a href="#/layanan" data-nav="/layanan" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_services">Layanan</a>
-        <a href="#/katalog" data-nav="/katalog" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_catalog">Katalog</a>
-        <a href="#/unit/pawidean" data-nav="/unit" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_units">Gerai Desa</a>
-        <a href="#/trace" data-nav="/trace" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_trace">Trace QR</a>
-        <a href="#/b2b" data-nav="/b2b" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_b2b">B2B</a>
-        <a href="#/galeri" data-nav="/galeri" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_gallery">Galeri</a>
-        <a href="#/artikel" data-nav="/artikel" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_news">Artikel</a>
-        <a href="#/kontak" data-nav="/kontak" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_contact">Kontak</a>
+        <a href="/" data-nav="/" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_home">Beranda</a>
+        <a href="/tentang" data-nav="/tentang" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_about">Tentang</a>
+        <a href="/layanan" data-nav="/layanan" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_services">Layanan</a>
+        <a href="/katalog" data-nav="/katalog" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_catalog">Katalog</a>
+        <a href="/unit/pawidean" data-nav="/unit" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_units">Gerai Desa</a>
+        <a href="/trace" data-nav="/trace" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_trace">Trace QR</a>
+        <a href="/b2b" data-nav="/b2b" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_b2b">B2B</a>
+        <a href="/galeri" data-nav="/galeri" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_gallery">Galeri</a>
+        <a href="/artikel" data-nav="/artikel" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_news">Artikel</a>
+        <a href="/kontak" data-nav="/kontak" class="nav-link whitespace-nowrap px-2 py-2 rounded-lg text-xs xl:text-sm font-semibold text-kdmp-ink hover:bg-red-50 hover:text-kdmp-primary transition" data-i18n="nav_contact">Kontak</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -165,49 +200,34 @@
           <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-kdmp-accent text-white text-[11px] font-bold flex items-center justify-center">0</span>
         </button>
 
-        <a href="#/anggota" data-nav="/anggota" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-xs font-bold text-kdmp-ink hover:border-slate-300 hover:bg-slate-50 transition" aria-label="Halaman Manajemen Anggota (Khusus Pengurus)">
+        <a href="/anggota" data-nav="/anggota" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-xs font-bold text-kdmp-ink hover:border-slate-300 hover:bg-slate-50 transition" aria-label="Halaman Manajemen Anggota (Khusus Pengurus)">
           <i data-lucide="users" class="w-4 h-4 text-[#991B1B] stroke-[1.75]" aria-hidden="true"></i>
           <span>Anggota</span>
         </a>
 
-        <a href="#/login" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-kdmp-ink hover:border-slate-300 hover:bg-slate-50 transition" aria-label="Masuk Panel Admin KDMP">
+        <a href="/login" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-kdmp-ink hover:border-slate-300 hover:bg-slate-50 transition" aria-label="Masuk Panel Admin KDMP">
           <i data-lucide="shield-check" class="w-4 h-4 text-[#991B1B] stroke-[1.75]" aria-hidden="true"></i>
           <span>Admin</span>
         </a>
 
-        <a href="#/kontak" class="hidden lg:inline-flex whitespace-nowrap items-center gap-2 px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold shadow-sm transition" data-i18n="cta_join">
+        <a href="/kontak" class="hidden lg:inline-flex whitespace-nowrap items-center gap-2 px-4 py-2 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold shadow-sm transition" data-i18n="cta_join">
           Gabung / Kemitraan
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Subtle PWA Install Banner (One Margin px-4, 8px gaps, >=44px mobile thumb room) -->
-  <div id="pwa-install-bar" class="bg-red-950 text-white text-xs sm:text-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white/15 text-amber-300 shrink-0"><i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i></span>
-        <span><strong>Aplikasi PWA KDMP Desa Pawidean:</strong> pasang di layar utama ponsel untuk akses cepat layanan koperasi, sembako murah, dan katalog UMKM.</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" id="btn-install-pwa" class="px-4 py-2 rounded-lg bg-white text-kdmp-primary font-bold text-xs hover:bg-red-50 transition">Pasang Aplikasi KDMP</button>
-        <button type="button" id="btn-ios-guide" class="px-4 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition">Panduan iOS</button>
-        <button type="button" id="btn-dismiss-pwa" class="min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 p-2 rounded-md hover:bg-white/15 text-white/90 inline-flex items-center justify-center" aria-label="Tutup banner pemasangan aplikasi"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN APP VIEWPORT (pb-24 di mobile agar bebas dari Floating Pill Nav) -->
+  <!-- MAIN APP VIEWPORT (Zero top banner above Hero -> CLS = 0 & instant LCP) -->
   <main id="main-content" class="min-h-[70vh] pb-24 md:pb-0"></main>
 
-  <!-- FOOTER (One Margin px-4, 24px section spacing, pb-24 + safe-area di mobile) -->
+  <!-- FOOTER (One Margin px-4, Clean URLs, pb-24 + safe-area di mobile) -->
   <footer class="bg-slate-900 text-slate-200 border-t border-slate-800 mt-12 pb-24 md:pb-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
         <div class="space-y-4">
           <div class="flex items-center gap-2">
             <span class="bg-white rounded-xl p-2 shadow-sm shrink-0 flex items-center justify-center">
-              <img src="Logo_Koperasi_Desa_Merah_Putih.webp" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" loading="lazy" decoding="async" class="h-8 w-auto object-contain" />
+              <img src="/Logo_Koperasi_Desa_Merah_Putih.webp" alt="Logo Koperasi Desa Merah Putih" width="688" height="512" loading="lazy" decoding="async" class="h-8 w-auto object-contain" />
             </span>
             <div>
               <div class="font-bold text-white leading-tight">KDMP Desa Pawidean</div>
@@ -225,22 +245,22 @@
         <div>
           <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Navigasi Portal</h2>
           <ul class="space-y-2 text-sm">
-            <li><a href="#/layanan" class="text-slate-300 hover:text-white transition inline-block py-1">6 Layanan Resmi KDMP</a></li>
-            <li><a href="#/katalog" class="text-slate-300 hover:text-white transition inline-block py-1">Katalog Tani, UMKM &amp; Sembako</a></li>
-            <li><a href="#/unit/pawidean" class="text-slate-300 hover:text-white transition inline-block py-1">Gerai, Profil &amp; Dokumen Pawidean</a></li>
-            <li><a href="#/galeri" class="text-slate-300 hover:text-white transition inline-block py-1">Galeri Kegiatan</a></li>
-            <li><a href="#/artikel" class="text-slate-300 hover:text-white transition inline-block py-1">Artikel &amp; Pengumuman</a></li>
+            <li><a href="/layanan" class="text-slate-300 hover:text-white transition inline-block py-1">6 Layanan Resmi KDMP</a></li>
+            <li><a href="/katalog" class="text-slate-300 hover:text-white transition inline-block py-1">Katalog Tani, UMKM &amp; Sembako</a></li>
+            <li><a href="/unit/pawidean" class="text-slate-300 hover:text-white transition inline-block py-1">Gerai, Profil &amp; Dokumen Pawidean</a></li>
+            <li><a href="/galeri" class="text-slate-300 hover:text-white transition inline-block py-1">Galeri Kegiatan</a></li>
+            <li><a href="/artikel" class="text-slate-300 hover:text-white transition inline-block py-1">Artikel &amp; Pengumuman</a></li>
           </ul>
         </div>
 
         <div>
           <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Ekosistem &amp; Kemitraan</h2>
           <ul class="space-y-2 text-sm">
-            <li><a href="#/tentang" class="text-slate-300 hover:text-white transition inline-block py-1">Profil KDMP Desa Pawidean</a></li>
-            <li><a href="#/trace" class="text-slate-300 hover:text-white transition inline-block py-1">Cek QR Traceability Batch</a></li>
-            <li><a href="#/b2b" class="text-slate-300 hover:text-white transition inline-block py-1">Kemitraan Grosir, Ekspor &amp; RFQ</a></li>
-            <li><a href="#/anggota" class="text-slate-300 hover:text-white transition inline-block py-1">Data Anggota (Khusus Pengurus)</a></li>
-            <li><a href="#/login" class="text-slate-300 hover:text-white transition inline-block py-1">Panel Admin &amp; CMS Pengurus</a></li>
+            <li><a href="/tentang" class="text-slate-300 hover:text-white transition inline-block py-1">Profil KDMP Desa Pawidean</a></li>
+            <li><a href="/trace" class="text-slate-300 hover:text-white transition inline-block py-1">Cek QR Traceability Batch</a></li>
+            <li><a href="/b2b" class="text-slate-300 hover:text-white transition inline-block py-1">Kemitraan Grosir, Ekspor &amp; RFQ</a></li>
+            <li><a href="/anggota" class="text-slate-300 hover:text-white transition inline-block py-1">Data Anggota (Khusus Pengurus)</a></li>
+            <li><a href="/login" class="text-slate-300 hover:text-white transition inline-block py-1">Panel Admin &amp; CMS Pengurus</a></li>
           </ul>
         </div>
 
@@ -264,7 +284,32 @@
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP / BANTUAN KDMP (bottom-24 di mobile: jarak 16px di atas Floating Pill, sejajar margin right-4) -->
+  <!-- FLOATING PWA INSTALL TOAST (Fixed, hidden on initial load -> ZERO CLS, muncul setelah scroll / idle) -->
+  <aside
+    id="pwa-install-bar"
+    role="region"
+    aria-label="Pasang Aplikasi PWA KDMP"
+    class="hidden fixed bottom-24 left-4 right-4 md:bottom-6 md:left-6 md:right-auto md:max-w-md z-30 bg-[#0F172A]/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-xl border border-slate-700/80 transition-all duration-300"
+  >
+    <div class="flex items-start justify-between gap-4">
+      <div class="flex items-start gap-2 min-w-0">
+        <i data-lucide="smartphone" class="w-5 h-5 text-amber-300 stroke-[1.75] shrink-0 mt-0.5" aria-hidden="true"></i>
+        <div class="space-y-1 text-xs">
+          <div class="font-bold text-white">Pasang Aplikasi KDMP Desa Pawidean</div>
+          <p class="text-slate-300 leading-snug">Akses cepat layanan koperasi, sembako murah, dan katalog UMKM langsung dari layar utama HP.</p>
+        </div>
+      </div>
+      <button type="button" id="btn-dismiss-pwa" class="min-w-[44px] min-h-[44px] -mt-2 -mr-2 inline-flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-white/10 shrink-0" aria-label="Tutup pemberitahuan pemasangan aplikasi">
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <button type="button" id="btn-install-pwa" class="min-h-[44px] px-4 py-2 rounded-xl bg-white text-kdmp-primary font-bold text-xs hover:bg-red-50 transition">Pasang Aplikasi</button>
+      <button type="button" id="btn-ios-guide" class="min-h-[44px] px-4 py-2 rounded-xl border border-slate-600 text-white font-semibold text-xs hover:bg-white/10 transition">Panduan iOS</button>
+    </div>
+  </aside>
+
+  <!-- FLOATING WHATSAPP / BANTUAN KDMP -->
   <a
     id="floating-wa-btn"
     href="https://wa.me/6280000000001?text=Halo%20Admin%20KDMP%20Desa%20Pawidean%2C%20saya%20butuh%20bantuan%20informasi%20layanan%20koperasi."
@@ -277,26 +322,26 @@
     <span class="hidden sm:inline">Bantuan WA</span>
   </a>
 
-  <!-- MOBILE FLOATING PILL BOTTOM NAVIGATION (<768px ONLY | One Margin 16px | 5 Slot >=44x48px | 8px gap) -->
+  <!-- MOBILE FLOATING PILL BOTTOM NAVIGATION (<768px ONLY) -->
   <nav
     id="mobile-floating-nav"
     aria-label="Navigasi Cepat Mobile"
     class="md:hidden fixed bottom-[calc(16px+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md rounded-full bg-[#0F172A]/95 backdrop-blur-md shadow-xl border border-slate-700/80 p-2 transition-all duration-200"
   >
     <div class="grid grid-cols-5 items-center gap-2 text-white">
-      <a href="#/" data-mnav="/" class="mnav-link min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition">
+      <a href="/" data-mnav="/" class="mnav-link min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition">
         <i data-lucide="home" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
         <span class="leading-none">Beranda</span>
       </a>
-      <a href="#/layanan" data-mnav="/layanan" class="mnav-link min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition">
+      <a href="/layanan" data-mnav="/layanan" class="mnav-link min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition">
         <i data-lucide="grid-2x2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
         <span class="leading-none">Layanan</span>
       </a>
-      <a href="#/katalog" data-mnav="/katalog" class="mnav-link min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition">
+      <a href="/katalog" data-mnav="/katalog" class="mnav-link min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold text-slate-200 hover:text-white transition">
         <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
         <span class="leading-none">Katalog</span>
       </a>
-      <a href="#/trace" data-mnav="/trace" class="mnav-link mnav-trace min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-bold bg-[#DC2626] text-white shadow-md shadow-red-950/50 hover:bg-[#B91C1C] transition">
+      <a href="/trace" data-mnav="/trace" class="mnav-link mnav-trace min-w-[44px] min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-full text-[10px] font-bold bg-[#DC2626] text-white shadow-md shadow-red-950/50 hover:bg-[#B91C1C] transition">
         <i data-lucide="qr-code" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
         <span class="leading-none">Trace QR</span>
       </a>
@@ -307,7 +352,7 @@
     </div>
   </nav>
 
-  <!-- MORE MENU DRAWER (Equal Padding p-4 sm:p-6, 8px gap, >=44px thumb targets) -->
+  <!-- MORE MENU DRAWER -->
   <div id="more-sheet" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end md:items-start md:justify-end">
     <div role="dialog" aria-modal="true" aria-labelledby="more-sheet-title" class="bg-white w-full md:w-80 md:mt-16 md:mr-4 rounded-t-3xl md:rounded-2xl p-4 sm:p-6 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between gap-2">
@@ -315,20 +360,20 @@
         <button type="button" id="btn-close-more" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-kdmp-muted hover:bg-slate-100" aria-label="Tutup menu lainnya"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
       </div>
       <div class="grid grid-cols-1 gap-2 text-sm font-semibold">
-        <a href="#/tentang" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="info" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Profil KDMP Desa Pawidean</a>
-        <a href="#/unit/pawidean" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="store" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Gerai, Dokumen &amp; Bank Pawidean</a>
-        <a href="#/b2b" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="briefcase" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Kemitraan B2B, Ekspor &amp; RFQ</a>
-        <a href="#/galeri" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="image" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Galeri Kegiatan</a>
-        <a href="#/artikel" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="newspaper" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Berita &amp; Pengumuman</a>
-        <a href="#/kontak" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="phone-call" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Kontak &amp; Daftar Anggota</a>
-        <a href="#/anggota" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-primary"><i data-lucide="users" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Data Anggota (Khusus Pengurus)</a>
-        <a href="#/login" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-slate-100 text-kdmp-ink"><i data-lucide="shield-check" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Panel Admin &amp; CMS</a>
+        <a href="/tentang" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="info" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Profil KDMP Desa Pawidean</a>
+        <a href="/unit/pawidean" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="store" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Gerai, Dokumen &amp; Bank Pawidean</a>
+        <a href="/b2b" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="briefcase" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Kemitraan B2B, Ekspor &amp; RFQ</a>
+        <a href="/galeri" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="image" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Galeri Kegiatan</a>
+        <a href="/artikel" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="newspaper" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Berita &amp; Pengumuman</a>
+        <a href="/kontak" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-ink"><i data-lucide="phone-call" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Kontak &amp; Daftar Anggota</a>
+        <a href="/anggota" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-red-50 text-kdmp-primary"><i data-lucide="users" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Data Anggota (Khusus Pengurus)</a>
+        <a href="/login" class="more-link min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl hover:bg-slate-100 text-kdmp-ink"><i data-lucide="shield-check" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Panel Admin &amp; CMS</a>
         <button type="button" id="btn-more-lang" class="min-h-[44px] flex items-center gap-4 px-4 py-2 rounded-xl bg-slate-100 text-kdmp-ink text-left"><i data-lucide="globe" class="w-4 h-4 text-kdmp-primary shrink-0" aria-hidden="true"></i> Ganti Bahasa (ID / EN)</button>
       </div>
     </div>
   </div>
 
-  <!-- CART DRAWER (Equal Padding p-4, 16px gaps) -->
+  <!-- CART DRAWER -->
   <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex justify-end">
     <div role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
       <div class="p-4 border-b border-slate-200 flex items-center justify-between gap-2">
@@ -343,7 +388,7 @@
     </div>
   </div>
 
-  <!-- UNIVERSAL MODAL (Equal Padding p-4 sm:p-6) -->
+  <!-- UNIVERSAL MODAL -->
   <div id="app-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div id="app-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="app-modal-title" class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
       <div class="p-4 sm:p-6 border-b border-slate-200 flex items-center justify-between gap-4 sticky top-0 bg-white z-10">
@@ -356,8 +401,8 @@
 
   <div id="toast-container" aria-live="polite" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
-  <!-- Deferred Native ES Module Entrypoint (Dynamic Code Splitting) -->
-  <script type="module" src="js/app-core.js"></script>
+  <!-- Deferred Native ES Module Entrypoint (Root-Absolute for BrowserRouter Clean URLs) -->
+  <script type="module" src="/js/app-core.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

@@ -9,8 +9,8 @@ import {
 export function renderAbout() {
   const unit = getUnit('pawidean');
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 fade-in">
-      <div class="max-w-3xl space-y-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <div data-reveal="fade-up" class="max-w-3xl space-y-2">
         <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
           <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
           <span>Profil Lembaga</span>
@@ -20,7 +20,7 @@ export function renderAbout() {
         <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink">Tentang KDMP Desa Pawidean, Kecamatan Jatibarang</h1>
       </div>
 
-      <section class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
+      <section data-reveal="fade-up" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="space-y-2">
             <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -62,7 +62,7 @@ export function renderAbout() {
               <button type="button" data-open-sk-modal="${escapeHtml(unit.slug)}" class="flex-1 py-2 px-4 rounded-xl border border-kdmp-primary text-kdmp-primary hover:bg-red-50 text-xs font-bold inline-flex items-center justify-center gap-2 transition">
                 <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i> Pratinjau Salinan SK (PDF)
               </button>
-              <a href="#/unit/pawidean" class="py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition">
+              <a href="/unit/pawidean" class="py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition">
                 Profil &amp; Dokumen Lengkap
               </a>
             </div>
@@ -82,7 +82,7 @@ export function renderAbout() {
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
+      <section data-reveal="fade-up" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
@@ -102,7 +102,7 @@ export function renderAbout() {
               Dalam ekosistem agribisnis Kabupaten Indramayu, KDMP mendukung pemasaran <strong>Mangga Gedong Gincu Indramayu</strong> bersertifikat <strong>Indikasi Geografis (IG) nomor <code>ID G 000000205</code></strong> (DJKI Kemenkum RI, 6 Agustus 2025).
             </p>
             <div class="pt-2 flex flex-wrap gap-4">
-              <a href="#/katalog" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">Belanja Katalog KDMP Pawidean</a>
+              <a href="/katalog" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">Belanja Katalog KDMP Pawidean</a>
               <a href="https://websitemanggagincuindramayu.vercel.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-amber-500 text-amber-900 bg-amber-50 text-xs font-bold inline-flex items-center gap-2 hover:bg-amber-100">
                 Buka Portal Mangga Gedong Gincu <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
               </a>
@@ -117,8 +117,8 @@ export function renderAbout() {
 export function renderB2B() {
   const partners = getActivePartnerships();
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 fade-in">
-      <div class="max-w-3xl space-y-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <div data-reveal="fade-up" class="max-w-3xl space-y-2">
         <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
           <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
           <span>Kemitraan Pemasaran &amp; Distribusi KDMP Desa Pawidean</span>
@@ -130,13 +130,13 @@ export function renderB2B() {
       </div>
       ${partners.length ? `
         <section class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
+          <div data-reveal="fade-up" class="flex items-center justify-between gap-2">
             <h2 class="text-lg sm:text-xl font-extrabold text-kdmp-ink">Daftar Mitra &amp; Jejaring Resmi (${partners.length})</h2>
             <span class="text-[11px] font-semibold text-kdmp-muted">Dikelola langsung melalui Dashboard Admin CMS</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${partners.map((p) => `
-              <article class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-slate-300 hover:shadow-sm transition flex flex-col justify-between gap-4">
+            ${partners.map((p, idx) => `
+              <article data-reveal="stagger" style="--reveal-delay:${Math.min(idx * 70, 350)}ms" class="bg-white rounded-2xl p-4 border border-slate-200 hover:border-slate-300 hover:shadow-sm transition flex flex-col justify-between gap-4">
                 <div class="space-y-2">
                   <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
@@ -206,8 +206,8 @@ export function renderGallery() {
   const page = paginateList(items, state.galleryPage, ITEMS_PER_PAGE);
   state.galleryPage = page.currentPage;
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div data-reveal="fade-up" class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
@@ -225,8 +225,8 @@ export function renderGallery() {
         `).join('')}
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        ${page.items.map((g) => `
-          <figure class="bg-white rounded-2xl border border-slate-200 overflow-hidden group">
+        ${page.items.map((g, idx) => `
+          <figure data-reveal="stagger" style="--reveal-delay:${Math.min(idx * 70, 350)}ms" class="bg-white rounded-2xl border border-slate-200 overflow-hidden group">
             <button type="button" data-open-lightbox="${g.id}" class="block w-full text-left" aria-label="Perbesar foto ${escapeHtml(g.title)}">
               <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                 <img src="${g.img}" alt="${escapeHtml(g.title)}" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />

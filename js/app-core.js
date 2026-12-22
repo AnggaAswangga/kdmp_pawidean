@@ -11,10 +11,11 @@ import {
 let activeTraceModule = null;
 let activeUnitModule = null;
 
-export function renderProductCard(item) {
+export function renderProductCard(item, staggerIdx = 0) {
   const unit = getUnit(item.unitSlug);
+  const delayMs = Math.min(Math.max(0, staggerIdx) * 70, 350);
   return `
-    <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:border-slate-300 transition flex flex-col">
+    <article data-reveal="stagger" style="--reveal-delay:${delayMs}ms" class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:border-slate-300 transition flex flex-col">
       <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
         <img src="${item.image}" alt="${escapeHtml(item.name)}" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover" />
       </div>
@@ -26,7 +27,7 @@ export function renderProductCard(item) {
             ${item.isMangoIG ? '<span class="text-slate-300" aria-hidden="true">·</span><span class="text-[#991B1B]">IG Mangga</span>' : ''}
           </div>
           <h3 class="text-sm font-extrabold text-kdmp-ink leading-snug">${escapeHtml(item.name)}</h3>
-          <a href="#/unit/${unit.slug}" class="text-[11px] font-medium text-slate-500 hover:text-[#991B1B] transition block">${escapeHtml(unit.name)}</a>
+          <a href="/unit/${unit.slug}" class="text-[11px] font-medium text-slate-500 hover:text-[#991B1B] transition block">${escapeHtml(unit.name)}</a>
           <p class="text-xs text-kdmp-muted line-clamp-2">${escapeHtml(item.desc)}</p>
         </div>
         <div class="pt-4 border-t border-slate-200/80 space-y-2">
@@ -50,10 +51,20 @@ function renderHome() {
   const activePartners = getActivePartnerships();
   const previewCatalog = activeCatalog.slice(0, 4);
   return `
-    <div class="fade-in space-y-6 sm:space-y-8">
-      <!-- HERO (LCP Priority | 8-16-24 Scale) -->
+    <div class="space-y-6 sm:space-y-8">
+      <!-- HERO (LCP Priority — NO scroll animation, instant opacity: 1, mobile <= 80 KB WebP) -->
       <section class="relative bg-slate-900 text-white overflow-hidden">
-        <img src="${ASSETS.hero}" alt="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu" width="1200" height="675" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+        <img
+          src="${ASSETS.heroMobile}"
+          srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w"
+          sizes="100vw"
+          alt="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu"
+          width="1200"
+          height="675"
+          fetchpriority="high"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover opacity-35"
+        />
         <div class="absolute inset-0 bg-gradient-to-r from-red-950/95 via-red-900/80 to-slate-900/65"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div class="max-w-3xl space-y-4">
@@ -61,13 +72,13 @@ function renderHome() {
             <h1 class="text-[clamp(1.75rem,4.5vw,3rem)] font-extrabold tracking-tight leading-tight text-white">${escapeHtml(t('hero_title'))}</h1>
             <p class="text-base sm:text-lg text-slate-100 leading-relaxed">${escapeHtml(t('hero_desc'))}</p>
             <div class="pt-2 flex flex-wrap gap-2 sm:gap-4">
-              <a href="#/layanan" class="min-h-[44px] px-4 py-2 rounded-xl bg-kdmp-accent hover:bg-red-700 text-white font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
+              <a href="/layanan" class="min-h-[44px] px-4 py-2 rounded-xl bg-kdmp-accent hover:bg-red-700 text-white font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
                 <i data-lucide="grid-2x2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> ${escapeHtml(t('btn_services'))}
               </a>
-              <a href="#/katalog" class="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-kdmp-primary font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
+              <a href="/katalog" class="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-kdmp-primary font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
                 <i data-lucide="shopping-bag" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> ${escapeHtml(t('btn_catalog'))}
               </a>
-              <a href="#/unit/pawidean" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-white/30 text-white font-bold text-sm transition inline-flex items-center gap-2">
+              <a href="/unit/pawidean" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-white/30 text-white font-bold text-sm transition inline-flex items-center gap-2">
                 <i data-lucide="map-pin" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> Profil &amp; Dokumen Pawidean
               </a>
             </div>
@@ -75,18 +86,18 @@ function renderHome() {
         </div>
       </section>
 
-      <!-- KPI STRIP (One Margin px-4 | 16px grid gap | Equal Padding p-4) -->
+      <!-- KPI STRIP (Counter 900ms on viewport entry | 8-16-24 Scale) -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">Mei 2025</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Pembentukan via Musdesus</div></div>
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">6% / Th</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Pembiayaan Bank Himbara</div></div>
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary tabular-nums" data-counter-target="2025" data-counter-prefix="Mei ">Mei 2025</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Pembentukan via Musdesus</div></div>
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary tabular-nums" data-counter-target="6" data-counter-suffix="% / Th">6% / Th</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Pembiayaan Bank Himbara</div></div>
           <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-xl sm:text-2xl font-extrabold text-amber-700 leading-snug">Simkopdes</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Platform Digital Terintegrasi</div></div>
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary">${activeCatalog.length} SKU</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Tani, UMKM &amp; Sembako</div></div>
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary tabular-nums" data-counter-target="${activeCatalog.length}" data-counter-suffix=" SKU">${activeCatalog.length} SKU</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Tani, UMKM &amp; Sembako</div></div>
         </div>
       </section>
 
-      <!-- INFORMASI UMUM KDMP PAWIDEAN -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <!-- INFORMASI UMUM KDMP PAWIDEAN (Fade Up) -->
+      <section data-reveal="fade-up" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-2">
@@ -100,7 +111,7 @@ function renderHome() {
               <button type="button" data-open-sk-modal="pawidean" class="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-xs font-bold text-[#991B1B] inline-flex items-center gap-2 transition">
                 <i data-lucide="file-check-2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> Lihat SK Kemenkum
               </button>
-              <a href="#/tentang" class="min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-2">
+              <a href="/tentang" class="min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-2">
                 Baca Profil Lengkap <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
               </a>
             </div>
@@ -126,9 +137,9 @@ function renderHome() {
         </div>
       </section>
 
-      <!-- 6 LAYANAN RESMI -->
+      <!-- 6 LAYANAN RESMI (Header Fade Up + Cards Stagger 70ms max 350ms) -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div data-reveal="fade-up" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-2">
             <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
@@ -138,11 +149,11 @@ function renderHome() {
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink">6 Layanan Resmi KDMP Desa Pawidean</h2>
           </div>
-          <a href="#/layanan" class="min-h-[44px] text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-2">Lihat Detail &amp; Persyaratan <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></a>
+          <a href="/layanan" class="min-h-[44px] text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-2">Lihat Detail &amp; Persyaratan <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           ${activeServices.map((svc, idx) => `
-            <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 hover:border-slate-300 transition flex flex-col justify-between gap-4">
+            <article data-reveal="stagger" style="--reveal-delay:${Math.min(idx * 70, 350)}ms" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 hover:border-slate-300 transition flex flex-col justify-between gap-4">
               <div class="space-y-2">
                 <div class="flex items-center gap-2">
                   <i data-lucide="${svc.icon}" class="w-5 h-5 text-[#991B1B] stroke-[1.75] shrink-0" aria-hidden="true"></i>
@@ -153,16 +164,16 @@ function renderHome() {
               </div>
               <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
                 <span class="text-slate-500 font-medium">${escapeHtml(svc.hours)}</span>
-                <a href="#/layanan" class="font-bold text-[#991B1B] hover:underline py-2 px-2">Detail</a>
+                <a href="/layanan" class="font-bold text-[#991B1B] hover:underline py-2 px-2">Detail</a>
               </div>
             </article>
           `).join('')}
         </div>
       </section>
 
-      <!-- PREVIEW KATALOG -->
+      <!-- PREVIEW KATALOG (Header Fade Up + Cards Stagger 70ms max 350ms) -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div data-reveal="fade-up" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-2">
             <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
@@ -170,17 +181,17 @@ function renderHome() {
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink">Katalog Usaha Tani, UMKM Lokal &amp; Sembako Murah</h2>
           </div>
-          <a href="#/katalog" class="min-h-[44px] text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-2">Buka Semua ${activeCatalog.length} Produk <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></a>
+          <a href="/katalog" class="min-h-[44px] text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-2">Buka Semua ${activeCatalog.length} Produk <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          ${previewCatalog.map((item) => renderProductCard(item)).join('')}
+          ${previewCatalog.map((item, idx) => renderProductCard(item, idx)).join('')}
         </div>
       </section>
 
-      <!-- DAFTAR KEMITRAAN AKTIF (CMS Real-Time) -->
+      <!-- DAFTAR KEMITRAAN AKTIF (Header Fade Up + Cards Stagger 70ms max 350ms) -->
       ${activePartners.length ? `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div data-reveal="fade-up" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="space-y-2">
               <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
@@ -188,11 +199,11 @@ function renderHome() {
               </div>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink">Mitra Strategis KDMP Desa Pawidean</h2>
             </div>
-            <a href="#/b2b" class="min-h-[44px] text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-2">Lihat Kemitraan &amp; RFQ B2B <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></a>
+            <a href="/b2b" class="min-h-[44px] text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-2">Lihat Kemitraan &amp; RFQ B2B <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${activePartners.slice(0, 4).map((p) => `
-              <article class="bg-white rounded-2xl p-4 border border-slate-200/80 hover:border-slate-300 transition flex flex-col justify-between gap-4">
+            ${activePartners.slice(0, 4).map((p, idx) => `
+              <article data-reveal="stagger" style="--reveal-delay:${Math.min(idx * 70, 350)}ms" class="bg-white rounded-2xl p-4 border border-slate-200/80 hover:border-slate-300 transition flex flex-col justify-between gap-4">
                 <div class="space-y-2">
                   <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
@@ -210,12 +221,12 @@ function renderHome() {
         </section>
       ` : ''}
 
-      <!-- BERITA + TESTIMONI + MITRA -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- BERITA + TESTIMONI + MITRA CTA (Fade Up) -->
+      <section data-reveal="fade-up" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-xl font-extrabold text-kdmp-ink">Berita &amp; Pengumuman Terbaru</h2>
-            <a href="#/artikel" class="text-xs font-bold text-kdmp-primary hover:underline py-2 px-2">Semua Artikel</a>
+            <a href="/artikel" class="text-xs font-bold text-kdmp-primary hover:underline py-2 px-2">Semua Artikel</a>
           </div>
           <div class="divide-y divide-slate-200/70">
             ${state.articles.slice(0, 3).map((art) => `
@@ -265,8 +276,8 @@ function renderHome() {
 function renderServices() {
   const activeServices = getActiveServices();
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
-      <div class="max-w-3xl space-y-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div data-reveal="fade-up" class="max-w-3xl space-y-2">
         <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
           <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
           <span>Bidang Usaha &amp; Pembiayaan Resmi KDMP Desa Pawidean</span>
@@ -278,7 +289,7 @@ function renderServices() {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         ${activeServices.map((svc, idx) => `
-          <article class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 hover:border-slate-300 transition flex flex-col justify-between gap-4">
+          <article data-reveal="stagger" style="--reveal-delay:${Math.min(idx * 70, 350)}ms" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 hover:border-slate-300 transition flex flex-col justify-between gap-4">
             <div class="space-y-4">
               <div class="space-y-2">
                 <div class="flex items-center gap-2">
@@ -294,7 +305,7 @@ function renderServices() {
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <a href="#/kontak" class="flex-1 min-h-[44px] py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center text-center transition">Ajukan / Daftar Layanan</a>
+              <a href="/kontak" class="flex-1 min-h-[44px] py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center text-center transition">Ajukan / Daftar Layanan</a>
               <a href="https://wa.me/${escapeHtml(svc.contactWa || '6280000000001')}?text=${encodeURIComponent(svc.waText || `Halo KDMP Pawidean, info ${svc.title}`)}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] py-2 px-4 rounded-xl border border-emerald-600 text-emerald-800 hover:bg-emerald-50 text-xs font-bold inline-flex items-center justify-center gap-2 transition"><i data-lucide="message-circle" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> Tanya WA</a>
             </div>
           </article>
@@ -320,8 +331,8 @@ function renderCatalog() {
   state.catalogPage = page.currentPage;
 
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 fade-in">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div data-reveal="fade-up" class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
@@ -349,7 +360,7 @@ function renderCatalog() {
           <button type="button" id="btn-reset-catalog" class="min-h-[44px] px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold">Reset Filter</button>
         </div>
       ` : `
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">${page.items.map((item) => renderProductCard(item)).join('')}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">${page.items.map((item, idx) => renderProductCard(item, idx)).join('')}</div>
         ${page.totalPages > 1 ? `
           <nav aria-label="Navigasi Halaman Katalog" class="pt-4 flex flex-wrap items-center justify-center gap-2">
             <button type="button" data-cat-page="${page.currentPage - 1}" ${page.currentPage <= 1 ? 'disabled' : ''} class="min-w-[44px] min-h-[44px] px-4 rounded-xl border border-slate-300 bg-white text-xs font-bold text-kdmp-ink hover:border-kdmp-primary disabled:opacity-40 transition">Sebelumnya</button>
@@ -365,14 +376,161 @@ function renderCatalog() {
 }
 
 // ============================================================================
-// ROUTER WITH DYNAMIC IMPORT() CODE SPLITTING
+// SYNCHRONIZED SCROLL ANIMATIONS (IntersectionObserver + pure CSS transform/opacity)
+// 1. Fade Up (450ms)  2. Stagger (70ms, cap 350ms)  3. Counter (900ms)
 // ============================================================================
+let revealObserver = null;
+
+function animateCounter(el) {
+  const target = Number(el.dataset.counterTarget);
+  if (!Number.isFinite(target)) return;
+  const prefix = el.dataset.counterPrefix || '';
+  const suffix = el.dataset.counterSuffix || '';
+  const duration = 900;
+  const start = performance.now();
+
+  const tick = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(target * eased);
+    el.textContent = `${prefix}${current}${suffix}`;
+    if (progress < 1) requestAnimationFrame(tick);
+    else el.textContent = `${prefix}${target}${suffix}`;
+  };
+  el.textContent = `${prefix}0${suffix}`;
+  requestAnimationFrame(tick);
+}
+
+export function initScrollAnimations() {
+  if (revealObserver) {
+    revealObserver.disconnect();
+    revealObserver = null;
+  }
+  const reveals = document.querySelectorAll('#main-content [data-reveal]');
+  const counters = document.querySelectorAll('#main-content [data-counter-target]');
+  if (!reveals.length && !counters.length) return;
+
+  const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+    counters.forEach((el) => {
+      el.textContent = `${el.dataset.counterPrefix || ''}${el.dataset.counterTarget || ''}${el.dataset.counterSuffix || ''}`;
+    });
+    return;
+  }
+
+  revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      if (el.hasAttribute('data-reveal')) {
+        el.classList.add('is-visible');
+      }
+      if (el.hasAttribute('data-counter-target') && !el.dataset.counterDone) {
+        el.dataset.counterDone = '1';
+        animateCounter(el);
+      }
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach((el) => revealObserver.observe(el));
+  counters.forEach((el) => revealObserver.observe(el));
+}
+
+// ============================================================================
+// BROWSER ROUTER (CLEAN URLs + PER-ROUTE SEO + DYNAMIC IMPORT CODE SPLITTING)
+// ============================================================================
+const SITE_ORIGIN = 'https://kdmppawidean.vercel.app';
+const ROUTE_SEO = {
+  '/': {
+    title: 'KDMP Desa Pawidean | Koperasi Desa Merah Putih Kec. Jatibarang, Indramayu',
+    desc: 'Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu. Melayani simpan pinjam Bank Himbara 6% per tahun, usaha tani, sembako murah tanpa tengkulak, produk UMKM lokal, dan integrasi Simkopdes.'
+  },
+  '/layanan': {
+    title: '6 Layanan Resmi | KDMP Desa Pawidean, Jatibarang',
+    desc: 'Daftar 6 layanan resmi Koperasi Desa Merah Putih Desa Pawidean: Simpan Pinjam Himbara 6%/tahun, Sembako Murah, Apotek Desa, Klinik Kesehatan, Logistik Panen, dan Pupuk Saprotan HET.'
+  },
+  '/katalog': {
+    title: 'Katalog Produk Tani, UMKM & Sembako | KDMP Desa Pawidean',
+    desc: 'Belanja bibit dan buah segar Mangga Gedong Gincu Indramayu (IG ID G 000000205), olahan UMKM lokal Desa Pawidean, paket sembako murah tanpa tengkulak, dan pupuk saprotan.'
+  },
+  '/tentang': {
+    title: 'Profil & Legalitas Resmi | KDMP Desa Pawidean',
+    desc: 'Profil kelembagaan dan legalitas resmi KDMP Desa Pawidean: SK Kemenkum RI AHU-0068189.AH.01.29.TAHUN 2025, Akta No. 18 (16 Juni 2025), NIB 1507250125545, dan NPWP.'
+  },
+  '/unit/pawidean': {
+    title: 'Gerai, Dokumen & Rekening Resmi | KDMP Desa Pawidean',
+    desc: 'Profil lengkap unit Desa Pawidean: peta lokasi Blok Desa RT. 014 RW. 004, struktur pengurus dan pengawas, 4 dokumen legalitas resmi, serta rekening Bank Mandiri 1340031434763.'
+  },
+  '/trace': {
+    title: 'Cek QR Traceability Batch | KDMP Desa Pawidean',
+    desc: 'Verifikasi keaslian kode batch produk usaha tani, Mangga Gedong Gincu IG ID G 000000205, produk UMKM lokal, dan distribusi sembako KDMP Desa Pawidean.'
+  },
+  '/b2b': {
+    title: 'Kemitraan B2B, Grosir & RFQ | KDMP Desa Pawidean',
+    desc: 'Jejaring kemitraan strategis dan formulir Request for Quotation (RFQ) pasokan hasil panen, Mangga Gedong Gincu Indramayu, dan produk UMKM Desa Pawidean.'
+  },
+  '/galeri': {
+    title: 'Galeri Kegiatan | KDMP Desa Pawidean',
+    desc: 'Dokumentasi Musdesus Mei 2025, pengelolaan hasil panen, kurasi UMKM lokal, dan operasional gerai sembako murah KDMP Desa Pawidean.'
+  },
+  '/artikel': {
+    title: 'Berita & Pengumuman | KDMP Desa Pawidean',
+    desc: 'Informasi terbaru seputar kelembagaan, integrasi Simkopdes, pembiayaan Bank Himbara 6% per tahun, dan kegiatan KDMP Desa Pawidean.'
+  },
+  '/kontak': {
+    title: 'Kontak & Daftar Anggota | KDMP Desa Pawidean',
+    desc: 'Hubungi pengurus dan kirim minat pendaftaran anggota atau layanan KDMP Desa Pawidean di area Lapangan Bola Desa Pawidean, Kecamatan Jatibarang.'
+  },
+  '/anggota': {
+    title: 'Manajemen Anggota (Khusus Pengurus) | KDMP Desa Pawidean',
+    desc: 'Halaman pengelolaan data anggota Koperasi Desa Merah Putih Pawidean yang dilindungi autentikasi pengurus dan Supabase RLS.'
+  },
+  '/login': {
+    title: 'Masuk Pengurus & Admin | KDMP Desa Pawidean',
+    desc: 'Halaman masuk resmi pengurus dan admin Dashboard CMS Koperasi Desa Merah Putih Pawidean.'
+  },
+  '/admin': {
+    title: 'Dashboard Admin CMS | KDMP Desa Pawidean',
+    desc: 'Dashboard Admin CMS Koperasi Desa Merah Putih Pawidean terintegrasi Supabase Realtime dan sinkronisasi 2-arah Google Sheets.'
+  }
+};
+
+function normalizePath(path) {
+  const clean = String(path || '/').split('?')[0].split('#')[0].replace(/\/+$/, '');
+  if (!clean || clean === '/index.html') return '/';
+  return clean.startsWith('/') ? clean : '/' + clean;
+}
+
+function getCurrentRoute() {
+  return normalizePath(window.location.pathname);
+}
+
+function updateRouteSeo(path) {
+  const seo = ROUTE_SEO[path] || (path.startsWith('/unit/') ? ROUTE_SEO['/unit/pawidean'] : ROUTE_SEO['/']);
+  document.title = seo.title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', seo.desc);
+  const canonicalUrl = `${SITE_ORIGIN}${path === '/' ? '/' : path}`;
+  const canonicalEl = document.getElementById('canonical-link') || document.querySelector('link[rel="canonical"]');
+  if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute('content', seo.title);
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute('content', seo.desc);
+}
+
 export function navigate(path) {
   if (activeTraceModule) activeTraceModule.stopCameraStream();
   if (activeUnitModule) activeUnitModule.destroyUnitMap();
-  const target = path.startsWith('/') ? path : '/' + path;
-  if (window.location.hash !== '#' + target) window.location.hash = '#' + target;
-  else renderApp(false);
+  const target = normalizePath(path);
+  if (getCurrentRoute() !== target) {
+    window.history.pushState({ path: target }, '', target);
+  }
+  renderApp(false);
 }
 
 function updateNavHighlights(path) {
@@ -402,8 +560,9 @@ function updateNavHighlights(path) {
 }
 
 export async function renderApp(preserveScroll = false) {
-  const raw = window.location.hash.replace(/^#/, '') || '/';
+  const raw = getCurrentRoute();
   state.route = raw;
+  updateRouteSeo(raw);
   const main = document.getElementById('main-content');
   if (!main) return;
 
@@ -425,6 +584,7 @@ export async function renderApp(preserveScroll = false) {
     bindCommonEvents();
     await mod.bindUnitEvents(renderApp);
     if (window.lucide) lucide.createIcons();
+    initScrollAnimations();
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   } else if (raw === '/trace') {
@@ -436,6 +596,7 @@ export async function renderApp(preserveScroll = false) {
     bindCommonEvents();
     mod.bindTraceEvents();
     if (window.lucide) lucide.createIcons();
+    initScrollAnimations();
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   } else if (raw === '/anggota' || raw === '/login' || raw === '/admin') {
@@ -446,6 +607,7 @@ export async function renderApp(preserveScroll = false) {
     bindCommonEvents();
     mod.bindAdminAndMemberEvents(renderApp, navigate);
     if (window.lucide) lucide.createIcons();
+    initScrollAnimations();
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   } else if (['/tentang', '/b2b', '/galeri', '/artikel', '/kontak'].includes(raw)) {
@@ -460,6 +622,7 @@ export async function renderApp(preserveScroll = false) {
     bindCommonEvents();
     mod.bindSecondaryEvents(renderApp);
     if (window.lucide) lucide.createIcons();
+    initScrollAnimations();
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   } else {
@@ -470,6 +633,7 @@ export async function renderApp(preserveScroll = false) {
   updateCartBadge();
   bindCommonEvents();
   if (window.lucide) lucide.createIcons();
+  initScrollAnimations();
   if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -545,7 +709,7 @@ let baselineViewportHeight = window.innerHeight || 0;
 function syncFloatingNavVisibility() {
   const nav = document.getElementById('mobile-floating-nav');
   const waBtn = document.getElementById('floating-wa-btn');
-  if (!nav) return;
+  const pwaBar = document.getElementById('pwa-install-bar');
 
   const hasOpenOverlay = ['more-sheet', 'cart-drawer', 'app-modal'].some((id) => {
     const el = document.getElementById(id);
@@ -553,12 +717,53 @@ function syncFloatingNavVisibility() {
   });
 
   const shouldHideNav = hasOpenOverlay || isKeyboardOrInputFocused;
-  nav.classList.toggle('floating-nav-hidden', shouldHideNav);
-  nav.setAttribute('aria-hidden', shouldHideNav ? 'true' : 'false');
-
-  if (waBtn) {
-    waBtn.classList.toggle('floating-wa-hidden', hasOpenOverlay || isKeyboardOrInputFocused);
+  if (nav) {
+    nav.classList.toggle('floating-nav-hidden', shouldHideNav);
+    nav.setAttribute('aria-hidden', shouldHideNav ? 'true' : 'false');
   }
+  if (waBtn) {
+    waBtn.classList.toggle('floating-wa-hidden', shouldHideNav);
+  }
+  if (pwaBar && !pwaBar.classList.contains('hidden')) {
+    pwaBar.classList.toggle('floating-wa-hidden', shouldHideNav);
+  }
+}
+
+function initPwaFloatingToast() {
+  const bar = document.getElementById('pwa-install-bar');
+  if (!bar) return;
+  const isStandalone = Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (isStandalone) return;
+  try {
+    if (sessionStorage.getItem('kdmp_pwa_dismissed') === '1') return;
+  } catch (_) { /* ignore */ }
+
+  let revealed = false;
+  let idleTimer = null;
+  const revealBar = () => {
+    if (revealed) return;
+    try {
+      if (sessionStorage.getItem('kdmp_pwa_dismissed') === '1') return;
+    } catch (_) { /* ignore */ }
+    revealed = true;
+    bar.classList.remove('hidden');
+    if (window.lucide) lucide.createIcons();
+    syncFloatingNavVisibility();
+    window.removeEventListener('scroll', onScrollReveal);
+    if (idleTimer) clearTimeout(idleTimer);
+  };
+
+  const onScrollReveal = () => {
+    if (window.scrollY > 220) revealBar();
+  };
+
+  const armReveal = () => {
+    window.addEventListener('scroll', onScrollReveal, { passive: true });
+    idleTimer = setTimeout(revealBar, 5000);
+  };
+
+  if (document.readyState === 'complete') armReveal();
+  else window.addEventListener('load', armReveal, { once: true });
 }
 
 function initFloatingNavObservers() {
@@ -668,7 +873,10 @@ function initShell() {
   document.getElementById('btn-ios-guide')?.addEventListener('click', () => {
     openModal('Panduan Pasang PWA di iOS Safari', '<ol class="list-decimal pl-6 space-y-2 text-sm text-kdmp-ink"><li>Buka portal di <strong>Safari</strong>.</li><li>Ketuk <strong>Bagikan (Share)</strong>.</li><li>Pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong> lalu ketuk <strong>Tambah</strong>.</li></ol>');
   });
-  document.getElementById('btn-dismiss-pwa')?.addEventListener('click', () => document.getElementById('pwa-install-bar').classList.add('hidden'));
+  document.getElementById('btn-dismiss-pwa')?.addEventListener('click', () => {
+    document.getElementById('pwa-install-bar').classList.add('hidden');
+    try { sessionStorage.setItem('kdmp_pwa_dismissed', '1'); } catch (_) { /* ignore */ }
+  });
 
   document.getElementById('btn-open-privacy')?.addEventListener('click', () => {
     openModal('Kebijakan Privasi KDMP Desa Pawidean', '<div class="space-y-2 text-sm text-kdmp-muted leading-relaxed"><p>Portal publik KDMP Desa Pawidean menjaga kerahasiaan data pribadi anggota. Tabel <code>members</code> dilindungi Supabase RLS khusus pengurus terautentikasi.</p></div>');
@@ -677,9 +885,39 @@ function initShell() {
     openModal('Syarat Layanan KDMP Desa Pawidean', '<div class="space-y-2 text-sm text-kdmp-muted leading-relaxed"><p>Transaksi katalog mengikuti aturan 1 transaksi = 1 unit desa KDMP dengan pembayaran melalui QRIS resmi unit atau Bank Mandiri 1340031434763 A.N. KOPERASI DESA MERAH PUTIH PAWIDEAN.</p></div>');
   });
 
-  window.addEventListener('hashchange', () => renderApp(false));
+  // Auto-upgrade legacy #/path URLs to clean BrowserRouter URLs
+  if (window.location.hash && window.location.hash.startsWith('#/')) {
+    const cleanFromHash = normalizePath(window.location.hash.slice(1));
+    window.history.replaceState({ path: cleanFromHash }, '', cleanFromHash);
+  }
+
+  // Global SPA link interception for clean BrowserRouter URLs
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const anchor = e.target.closest('a[href]');
+    if (!anchor) return;
+    if (anchor.target && anchor.target !== '_self') return;
+    if (anchor.hasAttribute('download')) return;
+    const rawHref = anchor.getAttribute('href') || '';
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+    let url;
+    try { url = new URL(anchor.href, window.location.origin); } catch (_) { return; }
+    if (url.origin !== window.location.origin) return;
+    if (url.pathname.startsWith('/dokumen/') || url.pathname.startsWith('/api/') || /\.(pdf|webp|png|jpe?g|svg|xml|txt|webmanifest)$/i.test(url.pathname)) return;
+    e.preventDefault();
+    navigate(url.pathname);
+  });
+
+  window.addEventListener('popstate', () => renderApp(false));
   renderApp(false);
-  supabaseApi.syncUnitFromSupabase('pawidean').then((ok) => { if (ok) renderApp(true); });
+  initPwaFloatingToast();
+
+  // Defer Supabase background sync until after initial render so Hero LCP is untouched
+  const runDeferredSync = () => {
+    supabaseApi.syncUnitFromSupabase('pawidean').then((ok) => { if (ok) renderApp(true); });
+  };
+  if ('requestIdleCallback' in window) window.requestIdleCallback(runDeferredSync, { timeout: 2000 });
+  else setTimeout(runDeferredSync, 120);
 }
 
 if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', initShell);
