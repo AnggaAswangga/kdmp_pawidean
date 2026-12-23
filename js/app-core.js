@@ -614,8 +614,8 @@ function isAdminRoute(path) {
 function hasValidAdminSession() {
   return Boolean(
     state.session &&
-    state.session.accessToken &&
-    (state.session.role === 'super_admin' || state.session.role === 'unit_admin')
+    (state.session.role === 'super_admin' || state.session.role === 'unit_admin') &&
+    (state.session.authMode === 'cookie' || Boolean(state.session.accessToken))
   );
 }
 
@@ -626,23 +626,27 @@ export async function renderApp(preserveScroll = false) {
   const main = document.getElementById('main-content');
   if (!main) return;
 
-  // Route Guard /admin/** — blokir pengguna yang belum login Supabase Auth sebagai admin
-  if (isAdminRoute(raw)) {
+  // Route Guard /admin/** — cek sesi lokal atau HttpOnly Cookie (/api/admin/session)
+  if (isAdminRoute(raw) || raw === '/anggota') {
     if (!hasValidAdminSession()) {
-      state.pendingRedirect = raw;
-      if (getCurrentRoute() !== '/login') {
-        window.history.replaceState({ path: '/login' }, '', '/login');
-      }
-      state.route = '/login';
-    } else {
-      const subTab = raw.split('/')[2];
-      if (subTab) state.adminTab = subTab;
-      // Verifikasi ulang sesi Supabase & is_active di latar belakang
-      supabaseApi.verifySession(false).then((ok) => {
-        if (!ok && isAdminRoute(getCurrentRoute())) {
-          navigate('/login');
+      await supabaseApi.verifySession(true);
+    }
+    if (isAdminRoute(raw)) {
+      if (!hasValidAdminSession()) {
+        state.pendingRedirect = raw;
+        if (getCurrentRoute() !== '/login') {
+          window.history.replaceState({ path: '/login' }, '', '/login');
         }
-      });
+        state.route = '/login';
+      } else {
+        const subTab = raw.split('/')[2];
+        if (subTab) state.adminTab = subTab;
+        supabaseApi.verifySession(false).then((ok) => {
+          if (!ok && isAdminRoute(getCurrentRoute())) {
+            navigate('/login');
+          }
+        });
+      }
     }
   }
 

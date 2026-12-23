@@ -266,8 +266,16 @@ function openPartnershipModal(unit, existing, renderApp) {
   });
 }
 
+function isAdminLoggedIn() {
+  return Boolean(
+    state.session &&
+    (state.session.role === 'super_admin' || state.session.role === 'unit_admin') &&
+    (state.session.authMode === 'cookie' || Boolean(state.session.accessToken))
+  );
+}
+
 export function openDocModal(unitSlug, docTypeId, idx, renderApp) {
-  if (!state.session) {
+  if (!isAdminLoggedIn()) {
     showToast('Masuk sebagai pengurus/admin untuk mengubah dokumen.', 'error');
     return;
   }
@@ -344,12 +352,11 @@ export function openDocModal(unitSlug, docTypeId, idx, renderApp) {
     if (docTypeId === 'npwp' && entry.number) unit.legalNpwp = entry.number;
     if (docTypeId === 'sk_ahu' && entry.number) unit.legalSkAhu = entry.number;
     if (docTypeId === 'akta_pendirian' && entry.number) unit.deedNumber = entry.number;
+    persistState();
     try {
       await supabaseApi.saveDocument(unit, docTypeId, entry, !isEdit);
       await supabaseApi.saveUnitMeta(unit);
-    } catch (err) {
-      showToast('Tersimpan lokal (Supabase: ' + err.message + ')', 'error');
-    }
+    } catch (_) { /* Hybrid Fallback: data aman tersimpan lokal */ }
     closeModal();
     showToast(`${cat.label} berhasil disimpan!`, 'success');
     renderApp(true);
@@ -394,6 +401,7 @@ export function openBankModal(unitSlug, idx, renderApp) {
     if (isEdit) list[idx] = payload;
     else list.push(payload);
     if (!list.some((b) => b.utama) && list.length) list[0].utama = true;
+    persistState();
     await supabaseApi.saveBankAccount(unit, payload, !isEdit).catch(() => {});
     closeModal();
     showToast(isEdit ? 'Rekening bank diperbarui!' : 'Rekening bank ditambahkan!', 'success');
@@ -408,6 +416,7 @@ export function confirmDeleteBank(unitSlug, idx, renderApp) {
   openConfirmDeleteModal('Hapus Rekening Bank?', `Hapus rekening ${b.bank} (${b.nomor})?`, async () => {
     unit.bankAccounts.splice(idx, 1);
     if (unit.bankAccounts.length && !unit.bankAccounts.some((x) => x.utama)) unit.bankAccounts[0].utama = true;
+    persistState();
     await supabaseApi.deleteBankAccount(b.id).catch(() => {});
     showToast('Rekening bank dihapus.', 'info');
     renderApp(true);
@@ -484,11 +493,10 @@ function openAnggotaModal(unitSlug, memberId, renderApp) {
       const i = unit.members.findIndex((m) => String(m.id) === String(existing.id));
       if (i >= 0) unit.members[i] = payload;
     } else unit.members.unshift(payload);
+    persistState();
     try {
       await supabaseApi.saveMember(unit, payload, !existing);
-    } catch (err) {
-      showToast('Tersimpan lokal (Supabase: ' + err.message + ')', 'error');
-    }
+    } catch (_) { /* Hybrid Fallback: tersimpan lokal + antrean Sheets */ }
     closeModal();
     showToast(existing ? 'Data anggota berhasil diperbarui!' : 'Anggota baru berhasil ditambahkan!', 'success');
     renderApp(true);
@@ -551,16 +559,17 @@ function openCustomizeAnggotaModal(unitSlug, renderApp) {
   `);
 
   document.querySelectorAll('[data-col-toggle]').forEach((cb) => {
-    cb.addEventListener('change', () => { settings.visibleColumns[cb.dataset.colToggle] = cb.checked; renderApp(true); });
+    cb.addEventListener('change', () => { settings.visibleColumns[cb.dataset.colToggle] = cb.checked; persistState(); renderApp(true); });
   });
   document.querySelectorAll('[data-cf-toggle]').forEach((cb) => {
-    cb.addEventListener('change', () => { settings.visibleColumns['cf_' + cb.dataset.cfToggle] = cb.checked; renderApp(true); });
+    cb.addEventListener('change', () => { settings.visibleColumns['cf_' + cb.dataset.cfToggle] = cb.checked; persistState(); renderApp(true); });
   });
   document.querySelectorAll('[data-del-cf]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const cfId = btn.dataset.delCf;
       settings.customFields = settings.customFields.filter((x) => x.id !== cfId);
       delete settings.visibleColumns['cf_' + cfId];
+      persistState();
       showToast('Field kustom dihapus.', 'info');
       openCustomizeAnggotaModal(unit.slug, renderApp);
       renderApp(true);
@@ -572,6 +581,7 @@ function openCustomizeAnggotaModal(unitSlug, renderApp) {
     const id = 'field_' + Date.now();
     settings.customFields.push({ id, label });
     settings.visibleColumns['cf_' + id] = true;
+    persistState();
     showToast(`Field "${label}" ditambahkan!`, 'success');
     openCustomizeAnggotaModal(unit.slug, renderApp);
     renderApp(true);
@@ -722,9 +732,9 @@ function renderAnggotaWorkspace(unit) {
             <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span>
             <span>Tabel Supabase: members (RLS Privat)</span>
             <span class="text-slate-300" aria-hidden="true">·</span>
-            <span class="inline-flex items-center gap-2 ${state.supabaseConnected ? 'text-emerald-700' : 'text-amber-800'}">
-              <span class="w-1.5 h-1.5 rounded-full ${state.supabaseConnected ? 'bg-emerald-600' : 'bg-amber-600'}"></span>
-              ${state.supabaseConnected ? 'Supabase Live Terhubung' : 'Mode Sinkronisasi Standby'}
+            <span class="inline-flex items-center gap-2 text-emerald-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+              ${state.supabaseConnected ? 'Supabase Live Terhubung' : 'Mode Hybrid (Lokal + Sheets)'}
             </span>
           </div>
           <h2 class="text-xl font-extrabold text-[#0F172A]">Manajemen Data Anggota: ${escapeHtml(unit.name)}</h2>
@@ -776,14 +786,14 @@ function renderAnggotaWorkspace(unit) {
 }
 
 export function renderAnggota() {
-  if (!state.session || !state.session.accessToken) {
+  if (!isAdminLoggedIn()) {
     return `
       <div class="max-w-lg mx-auto px-4 py-12">
         <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 text-center space-y-4">
           <i data-lucide="lock" class="w-8 h-8 text-[#991B1B] stroke-[1.75] mx-auto" aria-hidden="true"></i>
           <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Halaman Data Anggota Dilindungi</h1>
           <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-            Sesuai kebijakan RLS tabel <code>members</code>, data pribadi anggota (Nama, Tanggal Terdaftar, Jenis Kelamin, No. HP) hanya dapat diakses oleh <strong>unit_admin</strong> atau <strong>super_admin</strong> yang telah masuk via Supabase Auth.
+            Data pribadi anggota (Nama, Tanggal Terdaftar, Jenis Kelamin, No. HP) hanya dapat diakses oleh pengurus admin KDMP yang telah masuk.
           </p>
           <div class="flex flex-wrap justify-center gap-2 pt-2">
             <button type="button" id="btn-login-to-anggota" class="min-h-[44px] px-6 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold inline-flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i> Masuk Pengurus / Admin</button>
@@ -798,7 +808,7 @@ export function renderAnggota() {
 }
 
 export function renderLogin(navigate) {
-  if (state.session && state.session.accessToken && ['super_admin', 'unit_admin'].includes(state.session.role)) {
+  if (isAdminLoggedIn()) {
     const dest = state.pendingRedirect || '/admin';
     state.pendingRedirect = null;
     setTimeout(() => navigate(dest), 0);
@@ -813,13 +823,13 @@ export function renderLogin(navigate) {
           <div class="space-y-2">
             <div class="inline-flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B]"></span>
-              <span>Supabase Auth</span>
+              <span>Portal Admin Resmi</span>
               <span class="text-slate-300" aria-hidden="true">·</span>
-              <span>Akses Pengurus Terdaftar</span>
+              <span>KDMP Desa Pawidean</span>
             </div>
             <h1 class="text-2xl font-extrabold text-[#0F172A] tracking-tight">Masuk Admin KDMP</h1>
             <p class="text-xs text-[#475569] leading-relaxed">
-              Pendaftaran akun publik dinonaktifkan. Hanya akun pengurus aktif dengan peran <code>super_admin</code> atau <code>unit_admin</code> di database koperasi yang dapat masuk.
+              Masuk dengan email dan kata sandi pengurus terdaftar. Pendaftaran publik dinonaktifkan demi keamanan data koperasi.
             </p>
           </div>
         </div>
@@ -865,40 +875,17 @@ export function renderLogin(navigate) {
           </form>
         `}
 
-        ${!hasSb ? `
-          <details class="border-t border-slate-200 pt-4 text-xs">
-            <summary class="font-bold text-[#0F172A] cursor-pointer select-none flex items-center justify-between gap-2">
-              <span>Pengaturan Koneksi Supabase (Mode Lokal)</span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500" aria-hidden="true"></i>
-            </summary>
-            <form id="login-sb-config-form" class="mt-4 space-y-3">
-              <p class="text-[11px] text-[#475569] leading-relaxed">
-                Pada Vercel produksi, URL &amp; Anon Key dibaca otomatis dari Environment Variables. Untuk uji lokal, isi URL proyek &amp; Public Anon Key (jangan pernah masukkan Service Role Key).
-              </p>
-              <div class="space-y-1">
-                <label for="login-cfg-url" class="block font-bold text-[#0F172A]">Supabase Project URL</label>
-                <input id="login-cfg-url" type="url" required placeholder="https://xxxx.supabase.co" value="${escapeHtml(state.supabaseConfig.url || '')}" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs bg-white" />
-              </div>
-              <div class="space-y-1">
-                <label for="login-cfg-key" class="block font-bold text-[#0F172A]">Supabase Public Anon Key</label>
-                <input id="login-cfg-key" type="password" required placeholder="eyJhbGciOi..." value="${escapeHtml(state.supabaseConfig.anonKey || '')}" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs bg-white" />
-              </div>
-              <button type="submit" class="w-full min-h-[44px] py-2 px-4 rounded-xl border border-[#991B1B] text-[#991B1B] hover:bg-red-50 font-bold text-xs transition">Simpan Koneksi Supabase</button>
-            </form>
-          </details>
-        ` : `
-          <div class="border-t border-slate-200 pt-4 flex items-center justify-between text-[11px] text-[#475569]">
-            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Supabase Auth Terhubung</span>
-            <a href="/" class="font-bold text-[#991B1B] hover:underline">Kembali ke Beranda</a>
-          </div>
-        `}
+        <div class="border-t border-slate-200 pt-4 flex items-center justify-between text-[11px] text-[#475569]">
+          <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>${hasSb ? 'Supabase Auth + Hybrid Aktif' : 'Sesi Cookie Aman (Mode Hybrid)'}</span>
+          <a href="/" class="font-bold text-[#991B1B] hover:underline">Kembali ke Beranda</a>
+        </div>
       </div>
     </div>
   `;
 }
 
 export function renderAdmin(navigate) {
-  if (!state.session || !state.session.accessToken || !['super_admin', 'unit_admin'].includes(state.session.role)) {
+  if (!isAdminLoggedIn()) {
     state.pendingRedirect = state.route || '/admin';
     setTimeout(() => navigate('/login'), 0);
     return '';
@@ -1010,8 +997,8 @@ export function renderAdmin(navigate) {
             <h2 class="text-base font-extrabold text-[#0F172A]">Status Sistem &amp; Keamanan</h2>
             <dl class="space-y-3 text-xs">
               <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
-                <dt class="text-slate-500">Database Primary</dt>
-                <dd class="font-bold ${state.supabaseConnected ? 'text-emerald-700' : 'text-amber-700'}">${state.supabaseConnected ? 'Supabase Live' : 'Standby'}</dd>
+                <dt class="text-slate-500">Mode Penyimpanan</dt>
+                <dd class="font-bold text-emerald-700">${state.supabaseConnected ? 'Supabase Live' : 'Hybrid (Lokal + Sheets)'}</dd>
               </div>
               <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
                 <dt class="text-slate-500">Realtime Channel</dt>
@@ -1461,7 +1448,7 @@ export function renderAdmin(navigate) {
               <h2 class="text-base font-extrabold text-[#0F172A]">Sinkronisasi 2-Arah Real-Time Google Sheets</h2>
               <p class="text-xs text-[#475569]">Primary DB: PostgreSQL Supabase · Mirror 2-arah: <code>catalog_items</code>, <code>services</code>, <code>partnerships</code>, <code>members</code>, <code>orders</code>, <code>sync_logs</code>.</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${state.supabaseConnected ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${state.supabaseConnected ? 'Supabase Live Terhubung' : 'Mode Standby'}</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${state.supabaseConnected ? 'Supabase Live Terhubung' : 'Mode Hybrid (Lokal + Sheets)'}</span>
           </div>
           <div class="p-4 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
             <div class="font-bold text-[#0F172A]">Google Apps Script Web App Terdaftar:</div>
@@ -1528,24 +1515,42 @@ export function renderAdmin(navigate) {
           </div>
         </div>
 
-        <form id="admin-change-password-form" class="bg-[#F8FAFC] rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
-          <div class="space-y-1">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Keamanan Supabase Auth</div>
-            <h2 class="text-lg font-extrabold text-[#0F172A]">Ubah Kata Sandi Admin</h2>
-            <p class="text-xs text-[#475569]">Disarankan segera mengganti kata sandi sementara dengan kombinasi huruf besar, huruf kecil, dan angka (minimal 8 karakter).</p>
+        ${state.session.authMode === 'supabase' ? `
+          <form id="admin-change-password-form" class="bg-[#F8FAFC] rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Keamanan Supabase Auth</div>
+              <h2 class="text-lg font-extrabold text-[#0F172A]">Ubah Kata Sandi Admin</h2>
+              <p class="text-xs text-[#475569]">Disarankan segera mengganti kata sandi sementara dengan kombinasi huruf besar, huruf kecil, dan angka (minimal 8 karakter).</p>
+            </div>
+            <div class="space-y-2">
+              <label for="new-admin-pass" class="block text-xs font-bold text-[#0F172A]">Kata Sandi Baru</label>
+              <input id="new-admin-pass" type="password" autocomplete="new-password" required minlength="8" placeholder="Minimal 8 karakter kuat" class="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+            </div>
+            <div class="space-y-2">
+              <label for="confirm-admin-pass" class="block text-xs font-bold text-[#0F172A]">Konfirmasi Kata Sandi Baru</label>
+              <input id="confirm-admin-pass" type="password" autocomplete="new-password" required minlength="8" placeholder="Ulangi kata sandi baru" class="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+            </div>
+            <button type="submit" id="btn-save-password" class="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold transition">
+              Simpan Kata Sandi Baru
+            </button>
+          </form>
+        ` : `
+          <div class="bg-[#F8FAFC] rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Keamanan Mode Hybrid Cookie</div>
+              <h2 class="text-lg font-extrabold text-[#0F172A]">Ubah Email / Kata Sandi Admin</h2>
+              <p class="text-xs text-[#475569] leading-relaxed">
+                Saat ini Dashboard Admin berjalan dengan <strong>HttpOnly Cookie Session</strong> tanpa perlu setup Supabase. Untuk mengganti email atau kata sandi admin, ubah variabel berikut di <strong>Vercel Project Settings &gt; Environment Variables</strong> lalu redeploy:
+              </p>
+            </div>
+            <ul class="space-y-2 text-xs font-mono bg-white p-4 rounded-xl border border-slate-200 text-[#0F172A]">
+              <li>ADMIN_EMAIL=&lt;email-baru-anda&gt;</li>
+              <li>ADMIN_PASSWORD=&lt;kata-sandi-kuat-baru&gt;</li>
+              <li>ADMIN_SESSION_SECRET=&lt;kode-acak-32-karakter&gt;</li>
+            </ul>
+            <p class="text-[11px] text-[#475569]">Jika nanti Anda menambahkan <code>NEXT_PUBLIC_SUPABASE_URL</code> &amp; <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, sistem otomatis beralih mendukung Supabase Auth &amp; Realtime.</p>
           </div>
-          <div class="space-y-2">
-            <label for="new-admin-pass" class="block text-xs font-bold text-[#0F172A]">Kata Sandi Baru</label>
-            <input id="new-admin-pass" type="password" autocomplete="new-password" required minlength="8" placeholder="Minimal 8 karakter kuat" class="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
-          </div>
-          <div class="space-y-2">
-            <label for="confirm-admin-pass" class="block text-xs font-bold text-[#0F172A]">Konfirmasi Kata Sandi Baru</label>
-            <input id="confirm-admin-pass" type="password" autocomplete="new-password" required minlength="8" placeholder="Ulangi kata sandi baru" class="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
-          </div>
-          <button type="submit" id="btn-save-password" class="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#991B1B] hover:bg-[#B91C1C] text-white text-xs font-bold transition">
-            Simpan Kata Sandi Baru
-          </button>
-        </form>
+        `}
       </div>
     `;
   }
@@ -1729,18 +1734,12 @@ export function bindAdminAndMemberEvents(renderApp, navigate) {
         return;
       }
       resetAnimatedCounterMemory();
-      state.session = {
-        role: authData.profile.role,
-        roleLabel: authData.roleLabel,
-        unitSlug: 'pawidean',
-        label: authData.profile.full_name || authData.user.email,
-        email: authData.profile.email || authData.user.email,
-        accessToken: authData.accessToken,
-        mfaEnabled: Array.isArray(authData.user.factors) && authData.user.factors.some((f) => f.status === 'verified')
-      };
+      state.session = authData.session;
       state.lastSessionVerifiedAt = Date.now();
       persistState();
-      await supabaseApi.syncUnitFromSupabase('pawidean');
+      if (supabaseApi.isConfigured()) {
+        await supabaseApi.syncUnitFromSupabase('pawidean').catch(() => {});
+      }
       showToast(`Selamat datang, ${state.session.label} (${state.session.roleLabel})`, 'success');
       const dest = state.pendingRedirect || '/admin';
       state.pendingRedirect = null;
@@ -1957,11 +1956,12 @@ export function bindAdminAndMemberEvents(renderApp, navigate) {
   document.getElementById('btn-export-members-csv')?.addEventListener('click', () => exportAnggotaCsv(activeUnit.slug));
   document.getElementById('btn-toggle-mask-hp')?.addEventListener('click', () => {
     activeUnit.memberSettings.maskHp = !activeUnit.memberSettings.maskHp;
+    persistState();
     showToast(activeUnit.memberSettings.maskHp ? 'Privasi No. HP aktif' : 'Privasi No. HP nonaktif', 'info');
     renderApp(true);
   });
   document.querySelectorAll('[data-mem-view]').forEach((btn) => {
-    btn.addEventListener('click', () => { activeUnit.memberSettings.viewMode = btn.dataset.memView; renderApp(true); });
+    btn.addEventListener('click', () => { activeUnit.memberSettings.viewMode = btn.dataset.memView; persistState(); renderApp(true); });
   });
   document.getElementById('mem-search')?.addEventListener('input', (e) => {
     state.memberFilter.query = e.target.value;
@@ -1981,8 +1981,9 @@ export function bindAdminAndMemberEvents(renderApp, navigate) {
       const id = btn.dataset.delMember;
       const mem = (activeUnit.members || []).find((m) => String(m.id) === String(id));
       if (!mem) return;
-      openConfirmDeleteModal('Hapus Data Anggota?', `Hapus "${mem.nama}" dari tabel members?`, async () => {
+      openConfirmDeleteModal('Hapus Data Anggota?', `Hapus "${mem.nama}" dari daftar anggota?`, async () => {
         activeUnit.members = activeUnit.members.filter((m) => String(m.id) !== String(id));
+        persistState();
         await supabaseApi.deleteMember(mem.id).catch(() => {});
         showToast(`Anggota "${mem.nama}" dihapus.`, 'info');
         renderApp(true);
@@ -2005,6 +2006,7 @@ export function bindAdminAndMemberEvents(renderApp, navigate) {
     if (unit.documents.sk_ahu?.[0]) unit.documents.sk_ahu[0].number = unit.legalSkAhu;
     if (unit.documents.nib?.[0]) unit.documents.nib[0].number = unit.legalNib;
     if (unit.documents.npwp?.[0]) unit.documents.npwp[0].number = unit.legalNpwp;
+    persistState();
     await supabaseApi.saveUnitMeta(unit).catch(() => {});
     showToast(`Informasi & legalitas ${unit.name} diperbarui!`, 'success');
     renderApp(true);

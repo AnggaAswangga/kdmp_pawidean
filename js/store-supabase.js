@@ -318,6 +318,27 @@ export function safeSave(key, value) {
   } catch (_) { /* ignore */ }
 }
 
+function loadPersistedUnits() {
+  const saved = safeLoad('kdmp_pawidean_units', null);
+  if (!Array.isArray(saved) || !saved.length) return JSON.parse(JSON.stringify(INITIAL_UNITS));
+  return saved.map((u, idx) => {
+    const base = INITIAL_UNITS[idx] || INITIAL_UNITS[0];
+    const merged = { ...JSON.parse(JSON.stringify(base)), ...u };
+    merged.legalSkPdfUrl = toAbsAsset(merged.legalSkPdfUrl || base.legalSkPdfUrl);
+    if (merged.documents) {
+      Object.keys(merged.documents).forEach((k) => {
+        if (Array.isArray(merged.documents[k])) {
+          merged.documents[k] = merged.documents[k].map((d) => ({
+            ...d,
+            fileUrl: toAbsAsset(d.fileUrl || '')
+          }));
+        }
+      });
+    }
+    return merged;
+  });
+}
+
 export const state = {
   lang: safeLoad('kdmp_pawidean_lang', 'id'),
   route: (window.location.pathname || '/').replace(/\/+$/, '') || '/',
@@ -335,7 +356,7 @@ export const state = {
     ...p,
     logoUrl: toAbsAsset(p.logoUrl || ASSETS.logo)
   })),
-  units: JSON.parse(JSON.stringify(INITIAL_UNITS)),
+  units: loadPersistedUnits(),
   catalog: safeLoad('kdmp_pawidean_catalog', INITIAL_CATALOG).map((c, idx) => ({
     sortOrder: idx + 1, isActive: true, syncSource: 'admin', ...c,
     image: toAbsAsset(c.image || ASSETS.buah)
@@ -377,6 +398,7 @@ export const state = {
 
 export function persistState() {
   safeSave('kdmp_pawidean_lang', state.lang);
+  safeSave('kdmp_pawidean_units', state.units);
   safeSave('kdmp_pawidean_services', state.services);
   safeSave('kdmp_pawidean_partnerships', state.partnerships);
   safeSave('kdmp_pawidean_catalog', state.catalog);
@@ -615,6 +637,11 @@ export const supabaseApi = {
     return txt ? JSON.parse(txt) : [];
   },
   async signOut(explicitToken) {
+    if (!explicitToken) {
+      try {
+        await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+      } catch (_) { /* ignore on static local server */ }
+    }
     const token = explicitToken || (state.session && state.session.accessToken);
     if (this.isConfigured() && token) {
       const base = state.supabaseConfig.url.replace(/\/+$/, '');
@@ -650,72 +677,107 @@ export const supabaseApi = {
     return profile;
   },
   async signIn(email, password) {
-    await this.loadRuntimeConfig();
-    if (!this.isConfigured()) {
-      throw new Error('Konfigurasi Supabase belum aktif. Isi NEXT_PUBLIC_SUPABASE_URL & NEXT_PUBLIC_SUPABASE_ANON_KEY atau atur melalui Pengaturan Koneksi.');
-    }
-    const base = state.supabaseConfig.url.replace(/\/+$/, '');
-    const res = await fetch(`${base}/auth/v1/token?grant_type=password`, {
-      method: 'POST',
-      headers: { apikey: state.supabaseConfig.anonKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      const rawErr = data.error_description || data.msg || '';
-      if (/invalid login credentials/i.test(rawErr)) {
-        throw new Error('Email atau kata sandi salah. Periksa kembali kredensial admin Anda.');
-      }
-      throw new Error(rawErr || 'Autentikasi Supabase gagal.');
-    }
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanPass = String(password || '');
 
-    const accessToken = data.access_token;
-    const user = data.user;
-    if (!accessToken || !user || !user.id) {
-      throw new Error('Respons autentikasi tidak valid.');
-    }
-
-    // Verifikasi ketat ke public.users: id = auth.uid(), is_active = TRUE, role IN ('super_admin', 'unit_admin')
-    const profile = await this.fetchVerifiedAdminProfile(accessToken, user.id);
-    if (!profile) {
-      await this.signOut(accessToken);
-      throw new Error('Akses ditolak: akun ini tidak memiliki hak akses Admin KDMP');
-    }
-
-    // Cek apakah akun memiliki faktor MFA (TOTP) terverifikasi yang membutuhkan verifikasi AAL2
-    const verifiedTotp = Array.isArray(user.factors)
-      ? user.factors.find((f) => f.factor_type === 'totp' && f.status === 'verified')
-      : null;
-
-    if (verifiedTotp) {
-      const chalRes = await fetch(`${base}/auth/v1/factors/${encodeURIComponent(verifiedTotp.id)}/challenge`, {
+    // Jalur Utama (Hybrid): POST /api/admin/login (HttpOnly Cookie aman — bekerja langsung tanpa wajib setup Supabase)
+    try {
+      const apiRes = await fetch('/api/admin/login', {
         method: 'POST',
-        headers: { apikey: state.supabaseConfig.anonKey, Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: cleanEmail, password: cleanPass })
       });
-      if (chalRes.ok) {
-        const chalData = await chalRes.json().catch(() => ({}));
-        if (chalData && chalData.id) {
-          return {
-            mfaRequired: true,
-            factorId: verifiedTotp.id,
-            challengeId: chalData.id,
-            accessToken,
-            refreshToken: data.refresh_token || '',
-            user,
-            profile
-          };
+      if (apiRes.status !== 404) {
+        const apiData = await apiRes.json().catch(() => ({}));
+        if (!apiRes.ok || !apiData.ok) {
+          throw new Error(apiData.error || 'Email atau kata sandi admin salah.');
+        }
+        return {
+          mfaRequired: false,
+          mode: apiData.mode || 'hybrid_fallback',
+          session: apiData.session
+        };
+      }
+    } catch (err) {
+      if (err && err.message && !/failed to fetch|networkerror|load failed/i.test(err.message)) {
+        throw err;
+      }
+    }
+
+    // Jalur Alternatif: Direct Supabase Auth jika dijalankan di server statis tanpa /api namun env Supabase tersedia
+    await this.loadRuntimeConfig();
+    if (this.isConfigured()) {
+      const base = state.supabaseConfig.url.replace(/\/+$/, '');
+      const res = await fetch(`${base}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: { apikey: state.supabaseConfig.anonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: cleanEmail, password: cleanPass })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const rawErr = data.error_description || data.msg || '';
+        if (/invalid login credentials/i.test(rawErr)) {
+          throw new Error('Email atau kata sandi salah. Periksa kembali kredensial admin Anda.');
+        }
+        throw new Error(rawErr || 'Autentikasi gagal.');
+      }
+
+      const accessToken = data.access_token;
+      const user = data.user;
+      if (!accessToken || !user || !user.id) {
+        throw new Error('Respons autentikasi tidak valid.');
+      }
+
+      const profile = await this.fetchVerifiedAdminProfile(accessToken, user.id);
+      if (!profile) {
+        await this.signOut(accessToken);
+        throw new Error('Akses ditolak: akun ini tidak memiliki hak akses Admin KDMP');
+      }
+
+      const verifiedTotp = Array.isArray(user.factors)
+        ? user.factors.find((f) => f.factor_type === 'totp' && f.status === 'verified')
+        : null;
+
+      if (verifiedTotp) {
+        const chalRes = await fetch(`${base}/auth/v1/factors/${encodeURIComponent(verifiedTotp.id)}/challenge`, {
+          method: 'POST',
+          headers: { apikey: state.supabaseConfig.anonKey, Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
+        });
+        if (chalRes.ok) {
+          const chalData = await chalRes.json().catch(() => ({}));
+          if (chalData && chalData.id) {
+            return {
+              mfaRequired: true,
+              factorId: verifiedTotp.id,
+              challengeId: chalData.id,
+              accessToken,
+              refreshToken: data.refresh_token || '',
+              user,
+              profile
+            };
+          }
         }
       }
+
+      const roleLabel = profile.role === 'super_admin' ? 'Super Admin Kecamatan' : 'Admin Unit Desa Pawidean';
+      return {
+        mfaRequired: false,
+        mode: 'supabase',
+        session: {
+          email: profile.email || user.email,
+          label: profile.full_name || user.email,
+          role: profile.role,
+          roleLabel,
+          unitSlug: 'pawidean',
+          authMode: 'supabase',
+          accessToken,
+          mfaEnabled: Array.isArray(user.factors) && user.factors.some((f) => f.status === 'verified')
+        }
+      };
     }
 
-    return {
-      mfaRequired: false,
-      accessToken,
-      refreshToken: data.refresh_token || '',
-      user,
-      profile,
-      roleLabel: profile.role === 'super_admin' ? 'Super Admin Kecamatan' : 'Admin Unit Desa Pawidean'
-    };
+    throw new Error('Endpoint /api/admin/login belum aktif pada server statis lokal ini. Deploy ke Vercel atau jalankan dengan `vercel dev`.');
   },
   async verifyMfaChallenge(accessToken, factorId, challengeId, code) {
     const base = state.supabaseConfig.url.replace(/\/+$/, '');
@@ -730,7 +792,7 @@ export const supabaseApi = {
   },
   async enrollTotpMfa() {
     if (!this.isConfigured() || !state.session || !state.session.accessToken) {
-      throw new Error('Sesi admin Supabase diperlukan untuk mengaktifkan 2FA.');
+      throw new Error('Aktifkan koneksi Supabase Auth untuk menggunakan 2FA Authenticator.');
     }
     const base = state.supabaseConfig.url.replace(/\/+$/, '');
     const res = await fetch(`${base}/auth/v1/factors`, {
@@ -743,10 +805,36 @@ export const supabaseApi = {
     return data;
   },
   async verifySession(force = false) {
+    if (!force && state.session && Date.now() - (state.lastSessionVerifiedAt || 0) < 60000) return true;
+
+    // 1) Cek HttpOnly Cookie via GET /api/admin/session
+    try {
+      const res = await fetch('/api/admin/session', { method: 'GET', credentials: 'same-origin' });
+      if (res.ok) {
+        const data = await res.json().catch(() => ({}));
+        if (data && data.authenticated && data.session) {
+          const prevToken = state.session && state.session.accessToken ? state.session.accessToken : '';
+          state.session = {
+            ...data.session,
+            accessToken: data.session.accessToken || prevToken || ''
+          };
+          state.lastSessionVerifiedAt = Date.now();
+          persistState();
+          return true;
+        }
+        if (state.session && state.session.authMode === 'cookie') {
+          state.session = null;
+          state.lastSessionVerifiedAt = 0;
+          persistState();
+          return false;
+        }
+      }
+    } catch (_) { /* ignore on static local preview */ }
+
+    // 2) Fallback: cek sesi Supabase JWT jika mode supabase
     if (!state.session || !state.session.accessToken) return false;
-    if (!force && Date.now() - (state.lastSessionVerifiedAt || 0) < 60000) return true;
     await this.loadRuntimeConfig();
-    if (!this.isConfigured()) return false;
+    if (!this.isConfigured()) return state.session.authMode === 'cookie';
     const base = state.supabaseConfig.url.replace(/\/+$/, '');
     try {
       const userRes = await fetch(`${base}/auth/v1/user`, {
@@ -776,7 +864,7 @@ export const supabaseApi = {
   },
   async updatePassword(newPassword) {
     if (!this.isConfigured() || !state.session || !state.session.accessToken) {
-      throw new Error('Sesi autentikasi Supabase tidak aktif. Silakan masuk ulang.');
+      throw new Error('Mode Hybrid Cookie aktif: ubah ADMIN_PASSWORD langsung melalui Vercel Project Settings > Environment Variables.');
     }
     const pwd = String(newPassword || '');
     if (pwd.length < 8) {
@@ -1174,6 +1262,7 @@ export const supabaseApi = {
     }
     return fetch('/api/sync/push', {
       method: 'POST',
+      credentials: 'same-origin',
       headers,
       body: JSON.stringify({ sheetName, action, rowData })
     })

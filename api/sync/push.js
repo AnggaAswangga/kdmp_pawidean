@@ -2,6 +2,7 @@
 // Dipanggil secara non-blocking oleh Dashboard Admin setiap Create/Update/Delete
 // untuk melakukan push upsert ke Google Sheets (doPost) dengan retry & sync_logs.
 const { verifySyncSecret, pushToGoogleSheets } = require('../_lib/sheets-sync');
+const { readAdminSession } = require('../_lib/admin-auth');
 
 async function verifyAdminJwt(req) {
   const auth = req.headers.authorization || '';
@@ -36,7 +37,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method Not Allowed. Gunakan POST.' });
   }
 
-  const authorized = verifySyncSecret(req) || await verifyAdminJwt(req);
+  const authorized = verifySyncSecret(req) || Boolean(readAdminSession(req)) || await verifyAdminJwt(req);
   if (!authorized) {
     return res.status(401).json({ ok: false, error: 'Unauthorized: diperlukan sesi admin (super_admin/unit_admin) atau X-Sync-Secret.' });
   }
