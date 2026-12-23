@@ -306,7 +306,7 @@ function renderServices() {
             </div>
             <div class="flex flex-wrap gap-2">
               <a href="/kontak" class="flex-1 min-h-[44px] py-2 px-4 rounded-xl bg-kdmp-primary hover:bg-kdmp-secondary text-white text-xs font-bold inline-flex items-center justify-center text-center transition">Ajukan / Daftar Layanan</a>
-              <a href="https://wa.me/${escapeHtml(svc.contactWa || '6280000000001')}?text=${encodeURIComponent(svc.waText || `Halo KDMP Pawidean, info ${svc.title}`)}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] py-2 px-4 rounded-xl border border-emerald-600 text-emerald-800 hover:bg-emerald-50 text-xs font-bold inline-flex items-center justify-center gap-2 transition"><i data-lucide="message-circle" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> Tanya WA</a>
+              <a href="https://wa.me/${escapeHtml(svc.contactWa || '6285951672870')}?text=${encodeURIComponent(svc.waText || `Halo Pak Yahya (Ketua KDMP Pawidean), info ${svc.title}`)}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] py-2 px-4 rounded-xl border border-emerald-600 text-emerald-800 hover:bg-emerald-50 text-xs font-bold inline-flex items-center justify-center gap-2 transition"><i data-lucide="message-circle" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> Tanya WA</a>
             </div>
           </article>
         `).join('')}

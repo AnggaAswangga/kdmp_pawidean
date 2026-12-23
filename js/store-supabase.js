@@ -58,7 +58,7 @@ export const INITIAL_SERVICES = [
     title: 'Simpan Pinjam (Himbara 6%/Th)', badge: 'BRI • BNI • Mandiri • BSI',
     short: 'Akses pembiayaan modal usaha bunga 6% per tahun dengan dukungan Bank Himbara (BRI, BNI, Mandiri, BSI) serta pencatatan terintegrasi platform digital Simkopdes.',
     requirements: 'Anggota aktif KDMP Desa Pawidean; verifikasi kelayakan usaha melalui pengurus dan pencatatan digital Simkopdes.',
-    hours: 'Senin–Jumat, 08.00–15.00 WIB', contactWa: '6280000000001',
+    hours: 'Senin–Jumat, 08.00–15.00 WIB', contactWa: '6285951672870',
     waText: 'Halo Pengurus KDMP Desa Pawidean, saya ingin menanyakan persyaratan layanan Simpan Pinjam Himbara (6%/tahun).'
   },
   {
@@ -66,7 +66,7 @@ export const INITIAL_SERVICES = [
     title: 'Sembako Murah Tanpa Tengkulak', badge: 'Langsung Distributor',
     short: 'Penyediaan beras, minyak goreng, gula, dan kebutuhan pokok harian dengan harga murah langsung dari distributor resmi tanpa tengkulak.',
     requirements: 'Terbuka bagi anggota dan seluruh warga Desa Pawidean di gerai operasional sekitar area Lapangan Bola Desa Pawidean.',
-    hours: 'Senin–Sabtu, 08.00–17.00 WIB', contactWa: '6280000000001',
+    hours: 'Senin–Sabtu, 08.00–17.00 WIB', contactWa: '6285951672870',
     waText: 'Halo Gerai Sembako KDMP Desa Pawidean, mohon info stok dan harga sembako murah hari ini.'
   },
   {
@@ -74,7 +74,7 @@ export const INITIAL_SERVICES = [
     title: 'Apotek Desa', badge: 'Obat Esensial Bersubsidi',
     short: 'Penyediaan obat-obatan esensial dengan harga bersubsidi dan terjangkau bagi masyarakat Desa Pawidean sesuai program nasional KDMP.',
     requirements: 'Pelayanan langsung di gerai Apotek Desa KDMP sesuai koordinasi tenaga kefarmasian.',
-    hours: 'Senin–Sabtu, 08.00–17.00 WIB', contactWa: '6280000000001',
+    hours: 'Senin–Sabtu, 08.00–17.00 WIB', contactWa: '6285951672870',
     waText: 'Halo KDMP Desa Pawidean, mohon informasi ketersediaan layanan Apotek Desa.'
   },
   {
@@ -82,7 +82,7 @@ export const INITIAL_SERVICES = [
     title: 'Klinik Kesehatan', badge: 'Layanan Dasar Terjangkau',
     short: 'Dukungan layanan pemeriksaan kesehatan dasar terjangkau untuk warga Desa Pawidean dan Kecamatan Jatibarang.',
     requirements: 'Pelayanan terjadwal sesuai koordinasi pemerintah Desa Pawidean bersama tenaga kesehatan.',
-    hours: 'Senin–Sabtu, 08.00–14.00 WIB', contactWa: '6280000000001',
+    hours: 'Senin–Sabtu, 08.00–14.00 WIB', contactWa: '6285951672870',
     waText: 'Halo KDMP Desa Pawidean, mohon informasi jadwal layanan Klinik Kesehatan Desa.'
   },
   {
@@ -90,7 +90,7 @@ export const INITIAL_SERVICES = [
     title: 'Logistik Panen & Usaha Tani', badge: 'Hasil Panen & UMKM',
     short: 'Pengelolaan, penampungan, sortasi, distribusi, dan pemasaran hasil panen petani (termasuk Mangga Gedong Gincu IG ID G 000000205) serta produk UMKM lokal Desa Pawidean.',
     requirements: 'Petani mitra dan pelaku UMKM Desa Pawidean mendaftarkan estimasi hasil panen atau produk ke pengurus.',
-    hours: 'Setiap hari (musim panen), 07.00–17.00 WIB', contactWa: '6280000000001',
+    hours: 'Setiap hari (musim panen), 07.00–17.00 WIB', contactWa: '6285951672870',
     waText: 'Halo Unit Usaha Tani & Logistik Panen KDMP Desa Pawidean, saya ingin menjadwalkan penyerapan hasil panen.'
   },
   {
@@ -98,7 +98,7 @@ export const INITIAL_SERVICES = [
     title: 'Pupuk & Saprotan (HET)', badge: 'Sesuai HET Resmi',
     short: 'Penyediaan pupuk bersubsidi sesuai Harga Eceran Tertinggi (HET) resmi serta sarana produksi pertanian bagi kelompok tani Desa Pawidean.',
     requirements: 'Mengikuti alokasi resmi penyaluran pupuk bersubsidi (e-RDKK) dan ketentuan kelompok tani di Desa Pawidean.',
-    hours: 'Senin–Sabtu, 07.30–16.00 WIB', contactWa: '6280000000001',
+    hours: 'Senin–Sabtu, 07.30–16.00 WIB', contactWa: '6285951672870',
     waText: 'Halo Unit Saprotan KDMP Desa Pawidean, mohon info jadwal tebus pupuk bersubsidi HET.'
   }
 ];
@@ -152,8 +152,8 @@ export const INITIAL_UNITS = [
     kemendagriCode: '32.12.13.2008',
     coords: { lat: -6.43667, lng: 108.29250 },
     hours: 'Senin–Sabtu, 08.00–16.00 WIB',
-    waDisplay: '[Nomor WA Admin KDMP Desa Pawidean]',
-    waDigits: '6280000000001',
+    waDisplay: '+62 859-5167-2870 (Pak Yahya, Ketua)',
+    waDigits: '6285951672870',
     qrisLabel: '[QRIS Resmi — KDMP Desa Pawidean]',
     managerRole: 'Pengurus Operasional KDMP Desa Pawidean',
     formation: 'Musyawarah Desa Khusus (Musdesus) Mei 2025 — dihadiri Kuwu Desa Pawidean (H. Warsono), Camat Jatibarang (Rory Firmansyah), serta unsur Koramil.',
@@ -327,7 +327,10 @@ export const state = {
   },
   supabaseConnected: false,
   realtimeStatus: 'offline',
-  services: safeLoad('kdmp_pawidean_services', JSON.parse(JSON.stringify(INITIAL_SERVICES))),
+  services: safeLoad('kdmp_pawidean_services', JSON.parse(JSON.stringify(INITIAL_SERVICES))).map((s) => ({
+    ...s,
+    contactWa: !s.contactWa || s.contactWa === '6280000000001' ? '6285951672870' : s.contactWa
+  })),
   partnerships: safeLoad('kdmp_pawidean_partnerships', JSON.parse(JSON.stringify(INITIAL_PARTNERSHIPS))).map((p) => ({
     ...p,
     logoUrl: toAbsAsset(p.logoUrl || ASSETS.logo)
@@ -670,7 +673,7 @@ export const supabaseApi = {
         title: sv.title, badge: sv.badge || 'Layanan Resmi',
         short: sv.description || '', requirements: sv.requirements || 'Terbuka bagi anggota & warga Desa Pawidean.',
         hours: sv.service_hours || 'Senin–Sabtu, 08.00–16.00 WIB',
-        contactWa: sv.contact_wa || '6280000000001',
+        contactWa: sv.contact_wa || '6285951672870',
         waText: `Halo Pengurus KDMP Desa Pawidean, saya ingin informasi layanan ${sv.title}.`,
         sortOrder: Number(sv.sort_order ?? idx + 1),
         isActive: sv.is_active !== false,
@@ -931,7 +934,7 @@ export const supabaseApi = {
       unit_id: unit.id, slug, title: svc.title, icon: svc.icon || 'grid-2x2',
       badge: svc.badge || 'Layanan Resmi', description: svc.short || '',
       requirements: svc.requirements || '', service_hours: svc.hours || '',
-      contact_wa: svc.contactWa || '6280000000001',
+      contact_wa: svc.contactWa || '6285951672870',
       sort_order: Number(svc.sortOrder || 0), is_active: svc.isActive !== false,
       sync_source: 'admin'
     };

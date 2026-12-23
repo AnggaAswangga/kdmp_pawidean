@@ -94,6 +94,10 @@ export function renderUnitStorefront(slug, renderProductCard) {
                   <dd class="font-mono font-bold text-[#991B1B] text-right">${escapeHtml(primaryBank.bank.replace(/^Bank\s+/i, ''))} ${escapeHtml(primaryBank.nomor)}</dd>
                 </div>
               ` : ''}
+              <div class="pt-2 mt-2 border-t border-slate-100 flex justify-between gap-2">
+                <dt class="text-[#475569]">Contact Person:</dt>
+                <dd class="text-right"><a href="https://wa.me/${escapeHtml(unit.waDigits)}?text=${encodeURIComponent('Halo Pak Yahya (Ketua KDMP Desa Pawidean), saya ingin menanyakan informasi unit koperasi.')}" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-emerald-700 hover:underline">+62 859-5167-2870</a><span class="block text-[10.5px] text-[#475569]">Pak Yahya (Ketua)</span></dd>
+              </div>
             </dl>
 
             <div class="space-y-2 pt-1">

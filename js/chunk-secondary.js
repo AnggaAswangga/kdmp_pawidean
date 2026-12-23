@@ -299,13 +299,18 @@ export function renderContact() {
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
-          <h2 class="text-base font-extrabold text-kdmp-ink">Lokasi Operasional KDMP Desa Pawidean</h2>
+          <h2 class="text-base font-extrabold text-kdmp-ink">Lokasi Operasional &amp; Contact Person</h2>
           <div class="space-y-4 text-sm text-kdmp-muted">
+            <p><strong class="text-kdmp-ink block">Contact Person (Ketua KDMP):</strong> Pak Yahya S.Tp &middot; <a href="https://wa.me/6285951672870?text=Halo%20Pak%20Yahya%20(Ketua%20KDMP%20Desa%20Pawidean)%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20koperasi." target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-emerald-700 hover:underline">+62 859-5167-2870</a></p>
             <p><strong class="text-kdmp-ink block">Lokasi Gerai &amp; Soft Opening:</strong> Blok Desa RT. 014 RW. 004 (Sekitar Area Lapangan Bola Desa Pawidean), Kec. Jatibarang, Kab. Indramayu 45273</p>
             <p><strong class="text-kdmp-ink block">Jam Layanan:</strong> Senin–Sabtu, 08.00–16.00 WIB</p>
             <p><strong class="text-kdmp-ink block">Rekening Resmi:</strong> Bank Mandiri 1340031434763 A.N. KOPERASI DESA MERAH PUTIH PAWIDEAN</p>
             <p><strong class="text-kdmp-ink block">Sistem &amp; Pembiayaan:</strong> Terintegrasi Simkopdes • Bank Himbara (BRI, BNI, Mandiri, BSI) bunga 6%/tahun</p>
           </div>
+          <a href="https://wa.me/6285951672870?text=Halo%20Pak%20Yahya%20(Ketua%20KDMP%20Desa%20Pawidean)%2C%20saya%20ingin%20berkomunikasi%20mengenai%20pendaftaran%20anggota%20atau%20layanan%20koperasi." target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition">
+            <i data-lucide="message-circle" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+            Chat WhatsApp Pak Yahya (+62 859-5167-2870)
+          </a>
         </div>
         <form id="contact-form" class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
           <h2 class="text-lg font-extrabold text-kdmp-ink">Kirim Minat Pendaftaran Anggota / Layanan</h2>

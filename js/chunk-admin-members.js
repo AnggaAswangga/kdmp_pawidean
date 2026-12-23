@@ -159,7 +159,7 @@ function openServiceModal(unit, existing, renderApp) {
       <div><label for="m-svc-req" class="block font-bold text-kdmp-ink mb-1">Persyaratan</label><textarea id="m-svc-req" rows="2" class="w-full px-4 py-2 rounded-lg border border-slate-300">${escapeHtml(existing ? existing.requirements : '')}</textarea></div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label for="m-svc-hours" class="block font-bold text-kdmp-ink mb-1">Jam Operasional</label><input id="m-svc-hours" type="text" value="${escapeHtml(existing ? existing.hours : 'Senin–Sabtu, 08.00–16.00 WIB')}" class="w-full px-4 py-2 rounded-lg border border-slate-300" /></div>
-        <div><label for="m-svc-wa" class="block font-bold text-kdmp-ink mb-1">Kontak WhatsApp (628...)</label><input id="m-svc-wa" type="text" value="${escapeHtml(existing ? (existing.contactWa || '6280000000001') : '6280000000001')}" class="w-full px-4 py-2 rounded-lg border border-slate-300 font-mono" /></div>
+        <div><label for="m-svc-wa" class="block font-bold text-kdmp-ink mb-1">Kontak WhatsApp (628...)</label><input id="m-svc-wa" type="text" value="${escapeHtml(existing ? (existing.contactWa || '6285951672870') : '6285951672870')}" class="w-full px-4 py-2 rounded-lg border border-slate-300 font-mono" /></div>
       </div>
       <label class="inline-flex items-center gap-2 cursor-pointer">
         <input id="m-svc-active" type="checkbox" ${!existing || existing.isActive !== false ? 'checked' : ''} class="rounded text-kdmp-primary" />
@@ -184,7 +184,7 @@ function openServiceModal(unit, existing, renderApp) {
       short: document.getElementById('m-svc-desc').value.trim(),
       requirements: document.getElementById('m-svc-req').value.trim() || 'Terbuka bagi anggota dan warga Desa Pawidean.',
       hours: document.getElementById('m-svc-hours').value.trim() || 'Senin–Sabtu, 08.00–16.00 WIB',
-      contactWa: document.getElementById('m-svc-wa').value.trim() || '6280000000001',
+      contactWa: document.getElementById('m-svc-wa').value.trim() || '6285951672870',
       waText: `Halo Pengurus KDMP Desa Pawidean, mohon informasi layanan ${title}.`,
       sortOrder: Number(document.getElementById('m-svc-order').value) || 0,
       isActive: document.getElementById('m-svc-active').checked,
