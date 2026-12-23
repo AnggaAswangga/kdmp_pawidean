@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'kdmp-pawidean-static-v1.8';
-const DATA_CACHE = 'kdmp-pawidean-data-v1.8';
+const STATIC_CACHE = 'kdmp-pawidean-static-v1.9';
+const DATA_CACHE = 'kdmp-pawidean-data-v1.9';
 const OFFLINE_URL = '/offline.html';
 
 // Precache only critical shell & core images (lazy chunks & PDFs are loaded on-demand)
@@ -9,6 +9,7 @@ const STATIC_ASSETS = [
   '/offline.html',
   '/manifest.webmanifest',
   '/js/store-supabase.js',
+  '/js/components-ui.js',
   '/js/app-core.js',
   '/Logo_Koperasi_Desa_Merah_Putih.ico',
   '/favicon.ico',

@@ -97,6 +97,18 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* GPU Parallax Layer (translate3d only, mobile & iOS Safari safe) */
+    .parallax-layer {
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+    body.is-admin-view #main-content {
+      padding-bottom: 0 !important;
+    }
+    body.is-admin-view footer {
+      display: none !important;
+    }
+
     /* Synchronized Pure-CSS Scroll Animations (transform & opacity only, never on Hero LCP) */
     [data-reveal] {
       opacity: 0;
@@ -186,6 +198,10 @@
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+      }
+      .parallax-layer {
+        transform: none !important;
+        will-change: auto !important;
       }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;

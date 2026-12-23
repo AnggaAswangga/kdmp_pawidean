@@ -7,6 +7,7 @@ import {
   getUnit, getActiveServices, getActiveCatalog, getActivePartnerships, paginateList,
   updateCartBadge, closeModal, openModal, supabaseApi
 } from './store-supabase.js';
+import { initParallaxSections } from './components-ui.js';
 
 let activeTraceModule = null;
 let activeUnitModule = null;
@@ -52,19 +53,21 @@ function renderHome() {
   const previewCatalog = activeCatalog.slice(0, 4);
   return `
     <div class="space-y-6 sm:space-y-8">
-      <!-- HERO (LCP Priority — NO scroll animation, instant opacity: 1, mobile <= 80 KB WebP) -->
-      <section class="relative bg-slate-900 text-white overflow-hidden">
-        <img
-          src="${ASSETS.heroMobile}"
-          srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w"
-          sizes="100vw"
-          alt="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu"
-          width="1200"
-          height="675"
-          fetchpriority="high"
-          decoding="async"
-          class="absolute inset-0 w-full h-full object-cover opacity-35"
-        />
+      <!-- HERO (LCP Priority — instant opacity: 1 + lightweight GPU ParallaxSection) -->
+      <section data-parallax-section data-parallax-speed="0.24" class="relative bg-slate-900 text-white overflow-hidden">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+          <img
+            src="${ASSETS.heroMobile}"
+            srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w"
+            sizes="100vw"
+            alt="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu"
+            width="1200"
+            height="675"
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-full object-cover opacity-35"
+          />
+        </div>
         <div class="absolute inset-0 bg-gradient-to-r from-red-950/95 via-red-900/80 to-slate-900/65"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div class="max-w-3xl space-y-4">
@@ -137,19 +140,26 @@ function renderHome() {
         </div>
       </section>
 
-      <!-- 6 LAYANAN RESMI (Header Fade Up + Cards Stagger 70ms max 350ms) -->
+      <!-- 6 LAYANAN RESMI (Latar Transisi Parallax Ringan + Header Fade Up + Cards Stagger) -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-        <div data-reveal="fade-up" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
-              <span>Program Koperasi Nasional</span>
-              <span class="text-slate-300" aria-hidden="true">·</span>
-              <span>Desa Pawidean</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-kdmp-ink">6 Layanan Resmi KDMP Desa Pawidean</h2>
+        <div data-parallax-section data-parallax-speed="0.22" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
+          <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+            <img src="${ASSETS.sembako}" alt="Layanan Sembako Murah & Koperasi KDMP Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
           </div>
-          <a href="/layanan" class="min-h-[44px] text-sm font-bold text-kdmp-primary hover:text-kdmp-secondary inline-flex items-center gap-2">Lihat Detail &amp; Persyaratan <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></a>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
+          <div data-reveal="fade-up" class="relative p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
+                <span>Program Koperasi Nasional</span>
+                <span class="text-white/40" aria-hidden="true">·</span>
+                <span>Desa Pawidean</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">6 Layanan Resmi KDMP Desa Pawidean</h2>
+              <p class="text-xs sm:text-sm text-red-100 leading-relaxed">Terhubung Simkopdes dan dukungan Bank Himbara 6%/tahun di gerai sekitar area Lapangan Bola Desa Pawidean.</p>
+            </div>
+            <a href="/layanan" class="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-red-50 text-[#991B1B] text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 transition">Lihat Detail &amp; Persyaratan <i data-lucide="arrow-right" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i></a>
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           ${activeServices.map((svc, idx) => `
@@ -271,6 +281,30 @@ function renderHome() {
           </div>
         </div>
       </section>
+
+      <!-- CTA PENUTUP (GPU ParallaxSection) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div data-parallax-section data-parallax-speed="0.24" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
+          <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+            <img src="${ASSETS.buah}" alt="Komoditas Unggulan Mangga Gedong Gincu & Usaha Tani KDMP Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/80"></div>
+          <div data-reveal="fade-up" class="relative p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
+                <span>Bersama Membangun Ekonomi Desa Pawidean</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Bergabung Menjadi Anggota atau Mitra Distribusi KDMP</h2>
+              <p class="text-xs sm:text-sm text-red-100 leading-relaxed">Hubungi langsung Ketua KDMP Desa Pawidean (Pak Yahya) atau ajukan permintaan pasokan grosir Mangga Gedong Gincu IG ID G 000000205 &amp; produk UMKM lokal.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <a href="/kontak" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-white hover:bg-red-50 text-[#991B1B] text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition">Daftar Anggota / Layanan</a>
+              <a href="/b2b" class="min-h-[44px] px-5 py-2.5 rounded-xl border border-white/40 hover:bg-white/10 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition">Kemitraan B2B &amp; RFQ</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   `;
 }
@@ -279,15 +313,21 @@ function renderServices() {
   const activeServices = getActiveServices();
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div data-reveal="fade-up" class="max-w-3xl space-y-2">
-        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
-          <span>Bidang Usaha &amp; Pembiayaan Resmi KDMP Desa Pawidean</span>
+      <div data-parallax-section data-parallax-speed="0.22" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+          <img src="${ASSETS.sembako}" alt="Layanan Resmi Koperasi Desa Merah Putih Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink">Layanan Resmi KDMP Desa Pawidean</h1>
-        <p class="text-sm sm:text-base text-kdmp-muted">
-          Operasional berpusat di Blok Desa RT. 014 RW. 004 (area Lapangan Bola Desa Pawidean), terintegrasi platform digital <strong>Simkopdes</strong> dan dukungan pembiayaan <strong>Bank Himbara (BRI, BNI, Mandiri, BSI)</strong> bunga <strong>6% per tahun</strong>.
-        </p>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
+        <div data-reveal="fade-up" class="relative p-6 sm:p-8 max-w-3xl space-y-2">
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
+            <span>Bidang Usaha &amp; Pembiayaan Resmi KDMP Desa Pawidean</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Layanan Resmi KDMP Desa Pawidean</h1>
+          <p class="text-sm sm:text-base text-red-100">
+            Operasional berpusat di Blok Desa RT. 014 RW. 004 (area Lapangan Bola Desa Pawidean), terintegrasi platform digital <strong>Simkopdes</strong> dan dukungan pembiayaan <strong>Bank Himbara (BRI, BNI, Mandiri, BSI)</strong> bunga <strong>6% per tahun</strong>.
+          </p>
+        </div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         ${activeServices.map((svc, idx) => `
@@ -567,81 +607,123 @@ function updateNavHighlights(path) {
   if (langLbl) langLbl.textContent = state.lang.toUpperCase();
 }
 
+function isAdminRoute(path) {
+  return path === '/admin' || path.startsWith('/admin/');
+}
+
+function hasValidAdminSession() {
+  return Boolean(
+    state.session &&
+    state.session.accessToken &&
+    (state.session.role === 'super_admin' || state.session.role === 'unit_admin')
+  );
+}
+
 export async function renderApp(preserveScroll = false) {
   const raw = getCurrentRoute();
   state.route = raw;
-  updateRouteSeo(raw);
+  updateRouteSeo(isAdminRoute(raw) ? '/admin' : raw);
   const main = document.getElementById('main-content');
   if (!main) return;
 
-  if (activeTraceModule && raw !== '/trace') activeTraceModule.stopCameraStream();
-  if (activeUnitModule && !raw.startsWith('/unit/')) activeUnitModule.destroyUnitMap();
+  // Route Guard /admin/** — blokir pengguna yang belum login Supabase Auth sebagai admin
+  if (isAdminRoute(raw)) {
+    if (!hasValidAdminSession()) {
+      state.pendingRedirect = raw;
+      if (getCurrentRoute() !== '/login') {
+        window.history.replaceState({ path: '/login' }, '', '/login');
+      }
+      state.route = '/login';
+    } else {
+      const subTab = raw.split('/')[2];
+      if (subTab) state.adminTab = subTab;
+      // Verifikasi ulang sesi Supabase & is_active di latar belakang
+      supabaseApi.verifySession(false).then((ok) => {
+        if (!ok && isAdminRoute(getCurrentRoute())) {
+          navigate('/login');
+        }
+      });
+    }
+  }
 
-  if (raw === '/' || raw === '') {
+  const activeRoute = state.route;
+  document.body.classList.toggle('is-admin-view', isAdminRoute(activeRoute));
+  syncFloatingNavVisibility();
+
+  if (activeTraceModule && activeRoute !== '/trace') activeTraceModule.stopCameraStream();
+  if (activeUnitModule && !activeRoute.startsWith('/unit/')) activeUnitModule.destroyUnitMap();
+
+  if (activeRoute === '/' || activeRoute === '') {
     main.innerHTML = renderHome();
-  } else if (raw === '/layanan') {
+  } else if (activeRoute === '/layanan') {
     main.innerHTML = renderServices();
-  } else if (raw === '/katalog') {
+  } else if (activeRoute === '/katalog') {
     main.innerHTML = renderCatalog();
-  } else if (raw.startsWith('/unit/')) {
+  } else if (activeRoute.startsWith('/unit/')) {
     const mod = await import('./chunk-unit.js');
     activeUnitModule = mod;
-    main.innerHTML = mod.renderUnitStorefront(raw.split('/')[2] || 'pawidean', renderProductCard);
-    updateNavHighlights(raw);
+    main.innerHTML = mod.renderUnitStorefront(activeRoute.split('/')[2] || 'pawidean', renderProductCard);
+    updateNavHighlights(activeRoute);
     updateCartBadge();
     bindCommonEvents();
     await mod.bindUnitEvents(renderApp);
     if (window.lucide) lucide.createIcons();
     initScrollAnimations();
+    initParallaxSections();
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
-  } else if (raw === '/trace') {
+  } else if (activeRoute === '/trace') {
     const mod = await import('./chunk-trace.js');
     activeTraceModule = mod;
     main.innerHTML = mod.renderTrace();
-    updateNavHighlights(raw);
+    updateNavHighlights(activeRoute);
     updateCartBadge();
     bindCommonEvents();
     mod.bindTraceEvents();
     if (window.lucide) lucide.createIcons();
     initScrollAnimations();
+    initParallaxSections();
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
-  } else if (raw === '/anggota' || raw === '/login' || raw === '/admin') {
+  } else if (activeRoute === '/anggota' || activeRoute === '/login' || isAdminRoute(activeRoute)) {
+    await supabaseApi.loadRuntimeConfig();
     const mod = await import('./chunk-admin-members.js');
-    main.innerHTML = raw === '/anggota' ? mod.renderAnggota() : raw === '/login' ? mod.renderLogin(navigate) : mod.renderAdmin(navigate);
-    updateNavHighlights(raw);
+    main.innerHTML = activeRoute === '/anggota' ? mod.renderAnggota() : activeRoute === '/login' ? mod.renderLogin(navigate) : mod.renderAdmin(navigate);
+    updateNavHighlights(activeRoute);
     updateCartBadge();
     bindCommonEvents();
     mod.bindAdminAndMemberEvents(renderApp, navigate);
     if (window.lucide) lucide.createIcons();
     initScrollAnimations();
+    initParallaxSections();
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
-  } else if (['/tentang', '/b2b', '/galeri', '/artikel', '/kontak'].includes(raw)) {
+  } else if (['/tentang', '/b2b', '/galeri', '/artikel', '/kontak'].includes(activeRoute)) {
     const mod = await import('./chunk-secondary.js');
-    main.innerHTML = raw === '/tentang' ? mod.renderAbout()
-      : raw === '/b2b' ? mod.renderB2B()
-      : raw === '/galeri' ? mod.renderGallery()
-      : raw === '/artikel' ? mod.renderArticles()
+    main.innerHTML = activeRoute === '/tentang' ? mod.renderAbout()
+      : activeRoute === '/b2b' ? mod.renderB2B()
+      : activeRoute === '/galeri' ? mod.renderGallery()
+      : activeRoute === '/artikel' ? mod.renderArticles()
       : mod.renderContact();
-    updateNavHighlights(raw);
+    updateNavHighlights(activeRoute);
     updateCartBadge();
     bindCommonEvents();
     mod.bindSecondaryEvents(renderApp);
     if (window.lucide) lucide.createIcons();
     initScrollAnimations();
+    initParallaxSections();
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   } else {
     main.innerHTML = renderHome();
   }
 
-  updateNavHighlights(raw);
+  updateNavHighlights(activeRoute);
   updateCartBadge();
   bindCommonEvents();
   if (window.lucide) lucide.createIcons();
   initScrollAnimations();
+  initParallaxSections();
   if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -724,7 +806,8 @@ function syncFloatingNavVisibility() {
     return el && !el.classList.contains('hidden');
   });
 
-  const shouldHideNav = hasOpenOverlay || isKeyboardOrInputFocused;
+  const isAdminView = document.body.classList.contains('is-admin-view');
+  const shouldHideNav = hasOpenOverlay || isKeyboardOrInputFocused || isAdminView;
   if (nav) {
     nav.classList.toggle('floating-nav-hidden', shouldHideNav);
     nav.setAttribute('aria-hidden', shouldHideNav ? 'true' : 'false');

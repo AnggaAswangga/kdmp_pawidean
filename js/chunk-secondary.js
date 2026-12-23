@@ -10,14 +10,21 @@ export function renderAbout() {
   const unit = getUnit('pawidean');
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div data-reveal="fade-up" class="max-w-3xl space-y-2">
-        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
-          <span>Profil Lembaga</span>
-          <span class="text-slate-300" aria-hidden="true">·</span>
-          <span>Legalitas Badan Hukum</span>
+      <!-- BANNER TENTANG KDMP (GPU ParallaxSection) -->
+      <div data-parallax-section data-parallax-speed="0.22" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+          <img src="${ASSETS.heroMobile}" srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w" sizes="100vw" alt="Profil Lembaga KDMP Desa Pawidean" width="1200" height="675" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink">Tentang KDMP Desa Pawidean, Kecamatan Jatibarang</h1>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
+        <div data-reveal="fade-up" class="relative p-6 sm:p-8 max-w-3xl space-y-2">
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
+            <span>Profil Lembaga</span>
+            <span class="text-white/40" aria-hidden="true">·</span>
+            <span>Legalitas Badan Hukum</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Tentang KDMP Desa Pawidean, Kecamatan Jatibarang</h1>
+        </div>
       </div>
 
       <section data-reveal="fade-up" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
@@ -82,30 +89,37 @@ export function renderAbout() {
         </div>
       </section>
 
-      <section data-reveal="fade-up" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
-        <div class="space-y-2">
-          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
-            <span>Bagian B</span>
-            <span class="text-slate-300" aria-hidden="true">·</span>
-            <span>Komoditas &amp; UMKM</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-kdmp-ink">Usaha Tani, Produk UMKM Lokal &amp; Sinergi Mangga Gedong Gincu</h2>
+      <!-- BANNER KOMODITAS MANGGA GEDONG GINCU (GPU ParallaxSection) -->
+      <section data-parallax-section data-parallax-speed="0.26" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+          <img src="${ASSETS.buah}" alt="Hasil Panen Usaha Tani & Mangga Gedong Gincu Indramayu" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-          <img src="${ASSETS.buah}" alt="Hasil Panen Usaha Tani & Mangga Gedong Gincu Indramayu" width="800" height="600" loading="lazy" decoding="async" class="rounded-2xl w-full aspect-[4/3] object-cover border border-slate-200" />
-          <div class="lg:col-span-2 space-y-4 text-sm sm:text-base text-kdmp-muted leading-relaxed">
-            <p>
-              KDMP Desa Pawidean berfokus pada <strong>simpan pinjam</strong>, <strong>usaha tani (pengelolaan hasil panen)</strong>, <strong>penyediaan kebutuhan pokok murah tanpa tengkulak</strong>, serta <strong>pengelolaan produk UMKM lokal</strong>.
-            </p>
-            <p>
-              Dalam ekosistem agribisnis Kabupaten Indramayu, KDMP mendukung pemasaran <strong>Mangga Gedong Gincu Indramayu</strong> bersertifikat <strong>Indikasi Geografis (IG) nomor <code>ID G 000000205</code></strong> (DJKI Kemenkum RI, 6 Agustus 2025).
-            </p>
-            <div class="pt-2 flex flex-wrap gap-4">
-              <a href="/katalog" class="px-4 py-2 rounded-xl bg-kdmp-primary text-white text-xs font-bold hover:bg-kdmp-secondary">Belanja Katalog KDMP Pawidean</a>
-              <a href="https://websitemanggagincuindramayu.vercel.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-amber-500 text-amber-900 bg-amber-50 text-xs font-bold inline-flex items-center gap-2 hover:bg-amber-100">
-                Buka Portal Mangga Gedong Gincu <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
-              </a>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/80"></div>
+        <div data-reveal="fade-up" class="relative p-6 sm:p-8 space-y-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
+              <span>Bagian B</span>
+              <span class="text-white/40" aria-hidden="true">·</span>
+              <span>Komoditas Unggulan &amp; UMKM</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Usaha Tani, Produk UMKM Lokal &amp; Sinergi Mangga Gedong Gincu</h2>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+            <img src="${ASSETS.buah}" alt="Hasil Panen Usaha Tani & Mangga Gedong Gincu Indramayu" width="800" height="600" loading="lazy" decoding="async" class="rounded-2xl w-full aspect-[4/3] object-cover border border-white/20" />
+            <div class="lg:col-span-2 space-y-4 text-sm sm:text-base text-red-50 leading-relaxed">
+              <p>
+                KDMP Desa Pawidean berfokus pada <strong>simpan pinjam</strong>, <strong>usaha tani (pengelolaan hasil panen)</strong>, <strong>penyediaan kebutuhan pokok murah tanpa tengkulak</strong>, serta <strong>pengelolaan produk UMKM lokal</strong>.
+              </p>
+              <p>
+                Dalam ekosistem agribisnis Kabupaten Indramayu, KDMP mendukung pemasaran <strong>Mangga Gedong Gincu Indramayu</strong> bersertifikat <strong>Indikasi Geografis (IG) nomor <code class="text-amber-200">ID G 000000205</code></strong> (DJKI Kemenkum RI, 6 Agustus 2025).
+              </p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="/katalog" class="min-h-[44px] px-4 py-2 rounded-xl bg-white text-[#991B1B] text-xs font-bold hover:bg-red-50 inline-flex items-center">Belanja Katalog KDMP Pawidean</a>
+                <a href="https://websitemanggagincuindramayu.vercel.app" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 py-2 rounded-xl border border-amber-300/60 text-amber-200 hover:bg-white/10 text-xs font-bold inline-flex items-center gap-2">
+                  Buka Portal Mangga Gedong Gincu <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -118,15 +132,22 @@ export function renderB2B() {
   const partners = getActivePartnerships();
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div data-reveal="fade-up" class="max-w-3xl space-y-2">
-        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
-          <span>Kemitraan Pemasaran &amp; Distribusi KDMP Desa Pawidean</span>
+      <!-- BANNER KEMITRAAN B2B (GPU ParallaxSection) -->
+      <div data-parallax-section data-parallax-speed="0.24" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+          <img src="${ASSETS.olahan}" alt="Kemitraan B2B, Grosir & Ekspor KDMP Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-kdmp-ink">Kemitraan Grosir, Ekspor &amp; Penyerapan Hasil Panen (B2B)</h1>
-        <p class="text-sm sm:text-base text-kdmp-muted mt-2">
-          Terbuka bagi pembeli grosir hasil usaha tani Desa Pawidean, mitra Mangga Gedong Gincu Indramayu (IG ID G 000000205), distributor sembako tanpa tengkulak, serta mitra penyerapan produk UMKM lokal.
-        </p>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
+        <div data-reveal="fade-up" class="relative p-6 sm:p-8 max-w-3xl space-y-2">
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
+            <span>Kemitraan Pemasaran &amp; Distribusi KDMP Desa Pawidean</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Kemitraan Grosir, Ekspor &amp; Penyerapan Hasil Panen (B2B)</h1>
+          <p class="text-sm sm:text-base text-red-100 mt-2">
+            Terbuka bagi pembeli grosir hasil usaha tani Desa Pawidean, mitra Mangga Gedong Gincu Indramayu (IG ID G 000000205), distributor sembako tanpa tengkulak, serta mitra penyerapan produk UMKM lokal.
+          </p>
+        </div>
       </div>
       ${partners.length ? `
         <section class="space-y-4">
