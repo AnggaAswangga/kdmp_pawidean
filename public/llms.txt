@@ -1,0 +1,51 @@
+# Koperasi Desa Merah Putih (KDMP) Pawidean
+
+> Portal resmi Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu, Jawa Barat — unit koperasi desa bagian dari program nasional Inpres No. 9 Tahun 2025.
+
+## Profil Lembaga & Legalitas Resmi
+
+- **Nama Resmi:** Koperasi Desa Merah Putih (KDMP) Pawidean
+- **Dasar Program:** Instruksi Presiden (Inpres) No. 9 Tahun 2025
+- **Pembentukan:** Musyawarah Desa Khusus (Musdesus) Mei 2025 (dihadiri Kuwu Desa Pawidean H. Warsono, Camat Jatibarang Rory Firmansyah, serta unsur Koramil)
+- **Lokasi Operasional:** Blok Desa RT. 014 RW. 004 (sekitar area Lapangan Bola Desa Pawidean), Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu, Jawa Barat 45273
+- **SK Kemenkum RI (AHU):** `AHU-0068189.AH.01.29.TAHUN 2025` (24 Juni 2025)
+- **Akta Pendirian:** Akta No. 18 tanggal 16 Juni 2025 (Notaris Kusni Triharto, S.H., M.Kn.)
+- **NIK Koperasi:** `3212130140003`
+- **NIB (OSS):** `1507250125545`
+- **NPWP Badan:** `1000000003774766`
+- **Rekening Resmi:** Bank Mandiri `1340031434763` A.N. KOPERASI DESA MERAH PUTIH PAWIDEAN
+- **Sistem & Pembiayaan:** Terintegrasi platform digital Simkopdes dengan dukungan pembiayaan Bank Himbara (BRI, BNI, Mandiri, BSI) bunga 6% per tahun
+- **Contact Person (Ketua):** Pak Yahya S.Tp — WhatsApp `+62 859-5167-2870`
+
+## 6 Layanan Utama KDMP Pawidean
+
+1. **Simpan Pinjam (Himbara 6%/Tahun):** Pembiayaan modal usaha anggota bunga ringan 6% per tahun bersama Bank Himbara (BRI, BNI, Mandiri, BSI) terintegrasi Simkopdes.
+2. **Sembako Murah Tanpa Tengkulak:** Penyediaan beras, minyak goreng, gula, dan kebutuhan pokok harian langsung dari distributor resmi.
+3. **Apotek Desa:** Penyediaan obat-obatan esensial bersubsidi dan terjangkau bagi warga Desa Pawidean.
+4. **Klinik Kesehatan:** Dukungan layanan pemeriksaan kesehatan dasar terjangkau bagi warga desa.
+5. **Logistik Panen & Usaha Tani:** Penampungan, sortasi mutu, distribusi hasil panen petani, dan pemasaran produk UMKM lokal.
+6. **Pupuk & Saprotan (HET):** Penyaluran pupuk bersubsidi sesuai Harga Eceran Tertinggi (HET) resmi dan sarana produksi pertanian.
+
+## Komoditas Unggulan Indikasi Geografis
+
+- **Mangga Gedong Gincu Indramayu:** Bersertifikat Indikasi Geografis (IG) nomor `ID G 000000205` (DJKI Kemenkum RI, 6 Agustus 2025).
+- Tersedia bibit okulasi bersertifikat, buah segar Grade A dan kolektif, olahan UMKM lokal Desa Pawidean (dodol, selai, manisan, frozen puree), serta verifikasi keaslian melalui QR Traceability Batch.
+
+## Halaman Utama
+
+- [Beranda](https://kdmppawidean.vercel.app/): Ringkasan kelembagaan, KPI, 6 layanan resmi, katalog produk, dan mitra strategis KDMP Pawidean.
+- [Tentang & Legalitas](https://kdmppawidean.vercel.app/tentang): Profil lengkap KDMP Desa Pawidean, SK Kemenkum RI, Akta Pendirian, NIB, NPWP, dan sinergi Mangga Gedong Gincu.
+- [6 Layanan Resmi](https://kdmppawidean.vercel.app/layanan): Rincian persyaratan, jam operasional, dan kontak WhatsApp masing-masing layanan.
+- [Katalog Produk](https://kdmppawidean.vercel.app/katalog): Etalase bibit, buah segar Mangga Gedong Gincu, produk UMKM lokal, sembako murah, dan pupuk saprotan.
+- [Profil Unit Desa Pawidean](https://kdmppawidean.vercel.app/unit/pawidean): Peta kedudukan interaktif, struktur pengurus & pengawas, repositori 4 dokumen legalitas (PDF), dan rekening resmi Bank Mandiri.
+- [Cek QR Traceability](https://kdmppawidean.vercel.app/trace): Verifikasi keaslian kode batch dan rantai pasok produk petani & UMKM Pawidean.
+- [Kemitraan B2B & RFQ](https://kdmppawidean.vercel.app/b2b): Daftar mitra strategis dan formulir Request for Quotation (RFQ) pasokan grosir/ekspor.
+- [Galeri Kegiatan](https://kdmppawidean.vercel.app/galeri): Dokumentasi Musdesus Mei 2025, usaha tani, UMKM lokal, dan operasional gerai.
+- [Berita & Pengumuman](https://kdmppawidean.vercel.app/artikel): Informasi kelembagaan, pembiayaan Himbara, dan kegiatan KDMP Desa Pawidean.
+- [Kontak & Pendaftaran Anggota](https://kdmppawidean.vercel.app/kontak): Lokasi gerai area Lapangan Bola Desa Pawidean, kontak WhatsApp Ketua (Pak Yahya), dan formulir minat anggota.
+
+## Discovery & Metadata
+
+- [ARD Manifest](https://kdmppawidean.vercel.app/.well-known/ard.json): Metadata Agentic Resource Discovery (JSON).
+- [Sitemap XML](https://kdmppawidean.vercel.app/sitemap.xml): Peta seluruh URL publik yang dapat diindeks.
+- [Robots.txt](https://kdmppawidean.vercel.app/robots.txt): Aturan perayapan mesin pencari dan agen web.

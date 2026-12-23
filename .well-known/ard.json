@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "name": "Koperasi Desa Merah Putih (KDMP) Pawidean",
+  "short_name": "KDMP Pawidean",
+  "description": "Portal resmi Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu (Inpres No. 9 Tahun 2025). Melayani 6 layanan resmi KDMP, komoditas Mangga Gedong Gincu Indramayu (IG ID G 000000205), sembako murah tanpa tengkulak, dan UMKM lokal.",
+  "url": "https://kdmppawidean.vercel.app",
+  "language": "id-ID",
+  "llms_txt": "https://kdmppawidean.vercel.app/llms.txt",
+  "sitemap": "https://kdmppawidean.vercel.app/sitemap.xml",
+  "robots": "https://kdmppawidean.vercel.app/robots.txt",
+  "organization": {
+    "legal_name": "KOPERASI DESA MERAH PUTIH PAWIDEAN",
+    "program": "Inpres No. 9 Tahun 2025",
+    "sk_ahu": "AHU-0068189.AH.01.29.TAHUN 2025",
+    "nik": "3212130140003",
+    "nib": "1507250125545",
+    "ig_commodity": "Mangga Gedong Gincu Indramayu (ID G 000000205)",
+    "location": "Blok Desa RT. 014 RW. 004, Desa Pawidean, Kec. Jatibarang, Kab. Indramayu, Jawa Barat 45273, Indonesia"
+  },
+  "contact": {
+    "name": "Yahya S.Tp (Ketua KDMP Desa Pawidean)",
+    "whatsapp": "+62 859-5167-2870",
+    "url": "https://kdmppawidean.vercel.app/kontak"
+  },
+  "resources": [
+    {
+      "name": "Ringkasan LLM (llms.txt)",
+      "url": "https://kdmppawidean.vercel.app/llms.txt",
+      "type": "text/markdown"
+    },
+    {
+      "name": "6 Layanan Resmi KDMP Pawidean",
+      "url": "https://kdmppawidean.vercel.app/layanan",
+      "type": "text/html"
+    },
+    {
+      "name": "Katalog Produk Tani, UMKM & Sembako",
+      "url": "https://kdmppawidean.vercel.app/katalog",
+      "type": "text/html"
+    },
+    {
+      "name": "Profil & Legalitas Resmi",
+      "url": "https://kdmppawidean.vercel.app/tentang",
+      "type": "text/html"
+    },
+    {
+      "name": "Profil Unit, Dokumen & Rekening Pawidean",
+      "url": "https://kdmppawidean.vercel.app/unit/pawidean",
+      "type": "text/html"
+    },
+    {
+      "name": "Cek QR Traceability Batch",
+      "url": "https://kdmppawidean.vercel.app/trace",
+      "type": "text/html"
+    },
+    {
+      "name": "Kemitraan B2B & RFQ",
+      "url": "https://kdmppawidean.vercel.app/b2b",
+      "type": "text/html"
+    },
+    {
+      "name": "API Katalog Publik (JSON)",
+      "url": "https://kdmppawidean.vercel.app/api/public/catalog?slug=pawidean",
+      "type": "application/json"
+    }
+  ]
+}
