@@ -268,17 +268,18 @@ function renderHome() {
       <!-- HERO (LCP Priority — locked min-h, instant opacity: 1 + GPU ParallaxSection) -->
       <section data-parallax-section data-parallax-speed="0.24" class="relative bg-slate-900 text-white overflow-hidden min-h-[440px] sm:min-h-[470px] lg:min-h-[510px] flex items-center">
         <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
-          <img
-            src="${ASSETS.heroMobile}"
-            srcset="${ASSETS.heroMobile} 640w, ${ASSETS.hero} 1200w"
-            sizes="100vw"
-            alt="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu"
-            width="640"
-            height="360"
-            fetchpriority="high"
-            decoding="sync"
-            class="w-full h-full object-cover opacity-35"
-          />
+          <picture class="block w-full h-full">
+            <source media="(max-width: 767px)" srcset="${ASSETS.heroMobile}" type="image/webp" />
+            <img
+              src="${ASSETS.hero}"
+              alt="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang"
+              width="1200"
+              height="675"
+              fetchpriority="high"
+              decoding="sync"
+              class="w-full h-full object-cover opacity-35"
+            />
+          </picture>
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-red-950/95 via-red-900/80 to-slate-900/65"></div>
         <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">

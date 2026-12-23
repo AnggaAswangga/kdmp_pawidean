@@ -13,7 +13,10 @@ export function renderAbout() {
       <!-- BANNER TENTANG KDMP (GPU ParallaxSection) -->
       <div data-parallax-section data-parallax-speed="0.22" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
         <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
-          <img src="${ASSETS.heroMobile}" srcset="${ASSETS.heroMobile} 640w, ${ASSETS.hero} 1200w" sizes="100vw" alt="Profil Lembaga KDMP Desa Pawidean" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
+          <picture class="block w-full h-full">
+            <source media="(max-width: 767px)" srcset="${ASSETS.heroMobile}" type="image/webp" />
+            <img src="${ASSETS.hero}" alt="Profil Lembaga KDMP Desa Pawidean" width="1200" height="675" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
+          </picture>
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
         <div data-reveal="fade-up" class="relative p-6 sm:p-8 max-w-3xl space-y-2">

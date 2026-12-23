@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'kdmp-pawidean-static-v2.1';
-const DATA_CACHE = 'kdmp-pawidean-data-v2.1';
+const STATIC_CACHE = 'kdmp-pawidean-static-v2.2';
+const DATA_CACHE = 'kdmp-pawidean-data-v2.2';
 const OFFLINE_URL = '/offline.html';
 
 // Precache only critical shell & core images (lazy chunks & PDFs are loaded on-demand)
