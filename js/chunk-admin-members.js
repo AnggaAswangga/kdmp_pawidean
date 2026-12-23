@@ -1114,7 +1114,9 @@ export function renderAdmin(navigate) {
                   </td>
                   <td class="py-2 px-4">
                     <div class="flex items-center gap-2">
-                      <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="36" height="36" loading="lazy" decoding="async" class="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0" />
+                      <div class="w-10 h-10 rounded-lg border border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0">
+                        <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="40" height="40" loading="lazy" decoding="async" class="w-full h-full ${/(logo|icon|\.svg$|\.png$)/i.test(p.logoUrl || ASSETS.logo) ? 'object-contain p-1' : 'object-cover'}" />
+                      </div>
                       <div>
                         <div class="font-extrabold text-kdmp-ink">${escapeHtml(p.name)}</div>
                         <div class="text-kdmp-muted line-clamp-1 max-w-md">${escapeHtml(p.description)}</div>

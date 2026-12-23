@@ -143,7 +143,9 @@ export function renderB2B() {
                     <span>${escapeHtml(p.category)}</span>
                   </div>
                   <div class="flex items-center gap-4">
-                    <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="48" height="48" loading="lazy" decoding="async" class="w-12 h-12 rounded-xl object-cover border border-slate-200 bg-white shrink-0" />
+                    <div class="w-12 h-12 rounded-xl border border-slate-200/80 bg-white overflow-hidden flex items-center justify-center shrink-0">
+                      <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="48" height="48" loading="lazy" decoding="async" class="w-full h-full ${/(logo|icon|\.svg$|\.png$)/i.test(p.logoUrl || ASSETS.logo) ? 'object-contain p-1.5' : 'object-cover'}" />
+                    </div>
                     <h3 class="text-sm font-extrabold text-kdmp-ink leading-snug">${escapeHtml(p.name)}</h3>
                   </div>
                   <p class="text-xs text-kdmp-muted leading-relaxed pt-2">${escapeHtml(p.description)}</p>

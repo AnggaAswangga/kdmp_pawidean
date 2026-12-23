@@ -210,7 +210,9 @@ function renderHome() {
                     <span>${escapeHtml(p.category)}</span>
                   </div>
                   <div class="flex items-center gap-4">
-                    <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="44" height="44" loading="lazy" decoding="async" class="w-11 h-11 rounded-xl object-cover border border-slate-200/80 bg-white shrink-0" />
+                    <div class="w-12 h-12 rounded-xl border border-slate-200/80 bg-white overflow-hidden flex items-center justify-center shrink-0">
+                      <img src="${escapeHtml(p.logoUrl || ASSETS.logo)}" alt="${escapeHtml(p.name)}" width="48" height="48" loading="lazy" decoding="async" class="w-full h-full ${/(logo|icon|\.svg$|\.png$)/i.test(p.logoUrl || ASSETS.logo) ? 'object-contain p-1.5' : 'object-cover'}" />
+                    </div>
                     <h3 class="text-sm font-extrabold text-kdmp-ink leading-snug">${escapeHtml(p.name)}</h3>
                   </div>
                 </div>
@@ -231,7 +233,7 @@ function renderHome() {
           <div class="divide-y divide-slate-200/70">
             ${state.articles.slice(0, 3).map((art) => `
               <article class="py-4 first:pt-0 last:pb-0 flex gap-4 items-start">
-                <img src="${art.image}" alt="${escapeHtml(art.title)}" width="120" height="90" loading="lazy" decoding="async" class="w-24 h-18 object-cover rounded-xl shrink-0" />
+                <img src="${art.image}" alt="${escapeHtml(art.title)}" width="120" height="90" loading="lazy" decoding="async" class="w-24 aspect-[4/3] object-cover rounded-xl shrink-0" />
                 <div class="min-w-0 space-y-2">
                   <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#991B1B] shrink-0"></span>
