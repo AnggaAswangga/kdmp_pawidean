@@ -12,7 +12,7 @@ export function renderAbout() {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <!-- BANNER TENTANG KDMP (GPU ParallaxSection) -->
       <div data-parallax-section data-parallax-speed="0.22" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
-        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
           <img src="${ASSETS.heroMobile}" srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w" sizes="100vw" alt="Profil Lembaga KDMP Desa Pawidean" width="1200" height="675" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
@@ -91,7 +91,7 @@ export function renderAbout() {
 
       <!-- BANNER KOMODITAS MANGGA GEDONG GINCU (GPU ParallaxSection) -->
       <section data-parallax-section data-parallax-speed="0.26" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
-        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
           <img src="${ASSETS.buah}" alt="Hasil Panen Usaha Tani & Mangga Gedong Gincu Indramayu" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/80"></div>
@@ -134,7 +134,7 @@ export function renderB2B() {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <!-- BANNER KEMITRAAN B2B (GPU ParallaxSection) -->
       <div data-parallax-section data-parallax-speed="0.24" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
-        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
           <img src="${ASSETS.olahan}" alt="Kemitraan B2B, Grosir & Ekspor KDMP Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>

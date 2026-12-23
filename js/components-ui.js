@@ -136,7 +136,7 @@ function computeParallaxPositions() {
     if (!layer) return;
 
     if (prefersReduced) {
-      layer.style.transform = 'translate3d(0, 0, 0)';
+      layer.style.transform = 'scale(1) translate3d(0, 0, 0)';
       return;
     }
 
@@ -146,14 +146,14 @@ function computeParallaxPositions() {
     const desktopSpeed = Math.min(Math.max(Number(sec.dataset.parallaxSpeed) || 0.24, 0.1), 0.32);
     const speed = isMobile ? Math.min(Math.max(desktopSpeed * 0.58, 0.12), 0.16) : Math.min(Math.max(desktopSpeed, 0.22), 0.30);
 
-    // Hitung offset relatif terhadap pusat viewport (clamp +-42px agar layer tidak pernah bocor)
+    // Hitung offset relatif terhadap pusat viewport (layer inset:0 + scale(1.12) agar zero CLS & zero edge gap)
     const sectionCenter = rect.top + rect.height / 2;
     const viewportCenter = vh / 2;
     const rawOffset = (viewportCenter - sectionCenter) * speed;
-    const maxOffset = isMobile ? 24 : 40;
+    const maxOffset = isMobile ? 20 : 32;
     const clampedOffset = Math.max(-maxOffset, Math.min(maxOffset, rawOffset));
 
-    layer.style.transform = `translate3d(0, ${clampedOffset.toFixed(2)}px, 0)`;
+    layer.style.transform = `scale(1.12) translate3d(0, ${clampedOffset.toFixed(2)}px, 0)`;
   });
 }
 

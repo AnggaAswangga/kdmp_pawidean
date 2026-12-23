@@ -46,59 +46,12 @@ export function renderProductCard(item, staggerIdx = 0) {
   `;
 }
 
-function renderHome() {
+function renderHomeBelowFold() {
   const activeCatalog = getActiveCatalog();
   const activeServices = getActiveServices();
   const activePartners = getActivePartnerships();
   const previewCatalog = activeCatalog.slice(0, 4);
   return `
-    <div class="space-y-6 sm:space-y-8">
-      <!-- HERO (LCP Priority — instant opacity: 1 + lightweight GPU ParallaxSection) -->
-      <section data-parallax-section data-parallax-speed="0.24" class="relative bg-slate-900 text-white overflow-hidden">
-        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
-          <img
-            src="${ASSETS.heroMobile}"
-            srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w"
-            sizes="100vw"
-            alt="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu"
-            width="1200"
-            height="675"
-            fetchpriority="high"
-            decoding="async"
-            class="w-full h-full object-cover opacity-35"
-          />
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-r from-red-950/95 via-red-900/80 to-slate-900/65"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div class="max-w-3xl space-y-4">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-200">${escapeHtml(t('hero_badge'))}</p>
-            <h1 class="text-[clamp(1.75rem,4.5vw,3rem)] font-extrabold tracking-tight leading-tight text-white">${escapeHtml(t('hero_title'))}</h1>
-            <p class="text-base sm:text-lg text-slate-100 leading-relaxed">${escapeHtml(t('hero_desc'))}</p>
-            <div class="pt-2 flex flex-wrap gap-2 sm:gap-4">
-              <a href="/layanan" class="min-h-[44px] px-4 py-2 rounded-xl bg-kdmp-accent hover:bg-red-700 text-white font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
-                <i data-lucide="grid-2x2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> ${escapeHtml(t('btn_services'))}
-              </a>
-              <a href="/katalog" class="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-kdmp-primary font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
-                <i data-lucide="shopping-bag" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> ${escapeHtml(t('btn_catalog'))}
-              </a>
-              <a href="/unit/pawidean" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-white/30 text-white font-bold text-sm transition inline-flex items-center gap-2">
-                <i data-lucide="map-pin" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> Profil &amp; Dokumen Pawidean
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- KPI STRIP (Counter 900ms on viewport entry | 8-16-24 Scale) -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary tabular-nums" data-counter-target="2025" data-counter-prefix="Mei ">Mei 2025</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Pembentukan via Musdesus</div></div>
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary tabular-nums" data-counter-target="6" data-counter-suffix="% / Th">6% / Th</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Pembiayaan Bank Himbara</div></div>
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-xl sm:text-2xl font-extrabold text-amber-700 leading-snug">Simkopdes</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Platform Digital Terintegrasi</div></div>
-          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary tabular-nums" data-counter-target="${activeCatalog.length}" data-counter-suffix=" SKU">${activeCatalog.length} SKU</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Tani, UMKM &amp; Sembako</div></div>
-        </div>
-      </section>
-
       <!-- INFORMASI UMUM KDMP PAWIDEAN (Fade Up) -->
       <section data-reveal="fade-up" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 space-y-6">
@@ -143,7 +96,7 @@ function renderHome() {
       <!-- 6 LAYANAN RESMI (Latar Transisi Parallax Ringan + Header Fade Up + Cards Stagger) -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
         <div data-parallax-section data-parallax-speed="0.22" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
-          <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+          <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
             <img src="${ASSETS.sembako}" alt="Layanan Sembako Murah & Koperasi KDMP Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
           </div>
           <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
@@ -285,7 +238,7 @@ function renderHome() {
       <!-- CTA PENUTUP (GPU ParallaxSection) -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <div data-parallax-section data-parallax-speed="0.24" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
-          <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+          <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
             <img src="${ASSETS.buah}" alt="Komoditas Unggulan Mangga Gedong Gincu & Usaha Tani KDMP Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
           </div>
           <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/80"></div>
@@ -305,6 +258,60 @@ function renderHome() {
           </div>
         </div>
       </section>
+  `;
+}
+
+function renderHome() {
+  const activeCatalog = getActiveCatalog();
+  return `
+    <div class="space-y-6 sm:space-y-8">
+      <!-- HERO (LCP Priority — locked min-h, instant opacity: 1 + GPU ParallaxSection) -->
+      <section data-parallax-section data-parallax-speed="0.24" class="relative bg-slate-900 text-white overflow-hidden min-h-[440px] sm:min-h-[470px] lg:min-h-[510px] flex items-center">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
+          <img
+            src="${ASSETS.heroMobile}"
+            srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w"
+            sizes="100vw"
+            alt="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu"
+            width="768"
+            height="432"
+            fetchpriority="high"
+            decoding="sync"
+            class="w-full h-full object-cover opacity-35"
+          />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-red-950/95 via-red-900/80 to-slate-900/65"></div>
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div class="max-w-3xl space-y-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-200">${escapeHtml(t('hero_badge'))}</p>
+            <h1 class="text-[clamp(1.75rem,4.5vw,3rem)] font-extrabold tracking-tight leading-tight text-white">${escapeHtml(t('hero_title'))}</h1>
+            <p class="text-base sm:text-lg text-slate-100 leading-relaxed">${escapeHtml(t('hero_desc'))}</p>
+            <div class="pt-2 flex flex-wrap gap-2 sm:gap-4">
+              <a href="/layanan" class="min-h-[44px] px-4 py-2 rounded-xl bg-kdmp-accent hover:bg-red-700 text-white font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
+                <i data-lucide="grid-2x2" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> ${escapeHtml(t('btn_services'))}
+              </a>
+              <a href="/katalog" class="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-kdmp-primary font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> ${escapeHtml(t('btn_catalog'))}
+              </a>
+              <a href="/unit/pawidean" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-white/30 text-white font-bold text-sm transition inline-flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i> Profil &amp; Dokumen Pawidean
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI STRIP (Locked min-h -> ZERO vertical shift) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10 min-h-[224px] lg:min-h-[124px]">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2 min-h-[104px] sm:min-h-[124px] flex flex-col justify-center"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary tabular-nums" data-counter-target="2025" data-counter-prefix="Mei ">Mei 2025</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Pembentukan via Musdesus</div></div>
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2 min-h-[104px] sm:min-h-[124px] flex flex-col justify-center"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary tabular-nums" data-counter-target="6" data-counter-suffix="% / Th">6% / Th</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Pembiayaan Bank Himbara</div></div>
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2 min-h-[104px] sm:min-h-[124px] flex flex-col justify-center"><div class="text-xl sm:text-2xl font-extrabold text-amber-700 leading-snug">Simkopdes</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Platform Digital Terintegrasi</div></div>
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-xs space-y-2 min-h-[104px] sm:min-h-[124px] flex flex-col justify-center"><div class="text-2xl sm:text-3xl font-extrabold text-kdmp-primary tabular-nums" data-counter-target="${activeCatalog.length}" data-counter-suffix=" SKU">${activeCatalog.length} SKU</div><div class="text-xs sm:text-sm font-semibold text-kdmp-muted">Tani, UMKM &amp; Sembako</div></div>
+        </div>
+      </section>
+
+      ${renderHomeBelowFold()}
     </div>
   `;
 }
@@ -314,7 +321,7 @@ function renderServices() {
   return `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div data-parallax-section data-parallax-speed="0.22" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
-        <div data-parallax-bg class="parallax-layer pointer-events-none absolute -inset-y-12 inset-x-0">
+        <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
           <img src="${ASSETS.sembako}" alt="Layanan Resmi Koperasi Desa Merah Putih Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
@@ -658,12 +665,28 @@ export async function renderApp(preserveScroll = false) {
   if (activeUnitModule && !activeRoute.startsWith('/unit/')) activeUnitModule.destroyUnitMap();
 
   if (activeRoute === '/' || activeRoute === '') {
-    main.innerHTML = renderHome();
+    const ssrBelow = document.getElementById('home-below-fold');
+    if (main.dataset.ssrHome === '1' && ssrBelow && state.lang === 'id') {
+      // Zero-CLS Hydration: pertahankan Hero & KPI SSR utuh di DOM, hanya isi bagian below-the-fold
+      ssrBelow.innerHTML = renderHomeBelowFold();
+      const skuEl = document.getElementById('ssr-sku-count');
+      if (skuEl) {
+        const len = getActiveCatalog().length;
+        skuEl.dataset.counterTarget = String(len);
+        skuEl.textContent = `${len} SKU`;
+      }
+    } else {
+      delete main.dataset.ssrHome;
+      main.innerHTML = renderHome();
+    }
   } else if (activeRoute === '/layanan') {
+    delete main.dataset.ssrHome;
     main.innerHTML = renderServices();
   } else if (activeRoute === '/katalog') {
+    delete main.dataset.ssrHome;
     main.innerHTML = renderCatalog();
   } else if (activeRoute.startsWith('/unit/')) {
+    delete main.dataset.ssrHome;
     const mod = await import('./chunk-unit.js');
     activeUnitModule = mod;
     main.innerHTML = mod.renderUnitStorefront(activeRoute.split('/')[2] || 'pawidean', renderProductCard);
@@ -677,6 +700,7 @@ export async function renderApp(preserveScroll = false) {
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   } else if (activeRoute === '/trace') {
+    delete main.dataset.ssrHome;
     const mod = await import('./chunk-trace.js');
     activeTraceModule = mod;
     main.innerHTML = mod.renderTrace();
@@ -690,6 +714,7 @@ export async function renderApp(preserveScroll = false) {
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   } else if (activeRoute === '/anggota' || activeRoute === '/login' || isAdminRoute(activeRoute)) {
+    delete main.dataset.ssrHome;
     await supabaseApi.loadRuntimeConfig();
     const mod = await import('./chunk-admin-members.js');
     main.innerHTML = activeRoute === '/anggota' ? mod.renderAnggota() : activeRoute === '/login' ? mod.renderLogin(navigate) : mod.renderAdmin(navigate);
@@ -703,6 +728,7 @@ export async function renderApp(preserveScroll = false) {
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   } else if (['/tentang', '/b2b', '/galeri', '/artikel', '/kontak'].includes(activeRoute)) {
+    delete main.dataset.ssrHome;
     const mod = await import('./chunk-secondary.js');
     main.innerHTML = activeRoute === '/tentang' ? mod.renderAbout()
       : activeRoute === '/b2b' ? mod.renderB2B()
@@ -719,6 +745,7 @@ export async function renderApp(preserveScroll = false) {
     if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   } else {
+    delete main.dataset.ssrHome;
     main.innerHTML = renderHome();
   }
 
