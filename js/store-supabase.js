@@ -17,6 +17,7 @@ export const ASSETS = {
   olahan: '/assets/olahan.webp',
   sembako: '/assets/sembako.webp',
   logo: '/Logo_Koperasi_Desa_Merah_Putih.webp',
+  logoSm: '/Logo_Koperasi_Desa_Merah_Putih-sm.webp',
   struktur: '/Stuktur%20Kepengurusan.webp'
 };
 
@@ -106,13 +107,13 @@ export const INITIAL_SERVICES = [
 export const INITIAL_PARTNERSHIPS = [
   {
     id: 'prt-himbara', unitSlug: 'pawidean', name: 'Bank Himbara (BRI, BNI, Mandiri, BSI)',
-    category: 'B2B', logoUrl: ASSETS.logo,
+    category: 'B2B', logoUrl: ASSETS.logoSm,
     description: 'Dukungan akses pembiayaan modal koperasi & anggota dengan bunga ringan 6% per tahun serta rekening resmi operasional Bank Mandiri 1340031434763.',
     websiteUrl: 'https://bankmandiri.co.id', sortOrder: 1, isActive: true, syncSource: 'admin', updatedAt: '2026-12-22T08:00:00Z'
   },
   {
     id: 'prt-simkopdes', unitSlug: 'pawidean', name: 'Platform Digital Simkopdes',
-    category: 'Komunitas', logoUrl: ASSETS.logo,
+    category: 'Komunitas', logoUrl: ASSETS.logoSm,
     description: 'Integrasi pencatatan kelembagaan, simpan pinjam, dan pelaporan tata kelola KDMP Desa Pawidean secara digital dan akuntabel.',
     websiteUrl: 'https://kop.go.id', sortOrder: 2, isActive: true, syncSource: 'admin', updatedAt: '2026-12-22T08:00:00Z'
   },
@@ -354,7 +355,7 @@ export const state = {
   })),
   partnerships: safeLoad('kdmp_pawidean_partnerships', JSON.parse(JSON.stringify(INITIAL_PARTNERSHIPS))).map((p) => ({
     ...p,
-    logoUrl: toAbsAsset(p.logoUrl || ASSETS.logo)
+    logoUrl: toAbsAsset(p.logoUrl === '/Logo_Koperasi_Desa_Merah_Putih.webp' || p.logoUrl === 'Logo_Koperasi_Desa_Merah_Putih.webp' ? ASSETS.logoSm : (p.logoUrl || ASSETS.logoSm))
   })),
   units: loadPersistedUnits(),
   catalog: safeLoad('kdmp_pawidean_catalog', INITIAL_CATALOG).map((c, idx) => ({

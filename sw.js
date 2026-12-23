@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'kdmp-pawidean-static-v2.0';
-const DATA_CACHE = 'kdmp-pawidean-data-v2.0';
+const STATIC_CACHE = 'kdmp-pawidean-static-v2.1';
+const DATA_CACHE = 'kdmp-pawidean-data-v2.1';
 const OFFLINE_URL = '/offline.html';
 
 // Precache only critical shell & core images (lazy chunks & PDFs are loaded on-demand)
@@ -13,11 +13,11 @@ const STATIC_ASSETS = [
   '/js/app-core.js',
   '/Logo_Koperasi_Desa_Merah_Putih.ico',
   '/favicon.ico',
+  '/Logo_Koperasi_Desa_Merah_Putih-sm.webp',
   '/Logo_Koperasi_Desa_Merah_Putih.webp',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
   '/icons/icon-maskable-512x512.png',
-  '/assets/styles.min.css?v=1',
   '/assets/hero-mobile.webp',
   '/assets/hero.webp',
   '/assets/bibit.webp',

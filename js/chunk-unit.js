@@ -71,7 +71,7 @@ export function renderUnitStorefront(slug, renderProductCard) {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
           <div class="relative h-36 bg-gradient-to-br from-[#991B1B] via-[#B91C1C] to-slate-900">
-            <img src="${ASSETS.heroMobile}" srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w" sizes="(max-width: 1023px) 100vw, 33vw" alt="Banner ${escapeHtml(unit.name)}" width="1200" height="675" fetchpriority="high" decoding="async" class="w-full h-full object-cover opacity-35" />
+            <img src="${ASSETS.heroMobile}" srcset="${ASSETS.heroMobile} 640w, ${ASSETS.hero} 1200w" sizes="(max-width: 1023px) 100vw, 33vw" alt="Banner ${escapeHtml(unit.name)}" width="640" height="360" fetchpriority="high" decoding="async" class="w-full h-full object-cover opacity-35" />
             <div class="absolute -bottom-8 left-5 w-16 h-16 rounded-full bg-white p-2 shadow-md border border-slate-200 flex items-center justify-center">
               <img src="${ASSETS.logo}" alt="Logo ${escapeHtml(unit.name)}" width="688" height="512" decoding="async" class="w-full h-full object-contain" />
             </div>

@@ -97,7 +97,7 @@ function renderHomeBelowFold() {
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
         <div data-parallax-section data-parallax-speed="0.22" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
           <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
-            <img src="${ASSETS.sembako}" alt="Layanan Sembako Murah & Koperasi KDMP Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
+            <img src="${ASSETS.sembako}" alt="Layanan Sembako Murah & Koperasi KDMP Desa Pawidean" width="662" height="496" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
           </div>
           <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
           <div data-reveal="fade-up" class="relative p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -270,11 +270,11 @@ function renderHome() {
         <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
           <img
             src="${ASSETS.heroMobile}"
-            srcset="${ASSETS.heroMobile} 768w, ${ASSETS.hero} 1200w"
+            srcset="${ASSETS.heroMobile} 640w, ${ASSETS.hero} 1200w"
             sizes="100vw"
             alt="Operasional Koperasi Desa Merah Putih (KDMP) Desa Pawidean, Kecamatan Jatibarang, Kabupaten Indramayu"
-            width="768"
-            height="432"
+            width="640"
+            height="360"
             fetchpriority="high"
             decoding="sync"
             class="w-full h-full object-cover opacity-35"
@@ -322,7 +322,7 @@ function renderServices() {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div data-parallax-section data-parallax-speed="0.22" class="relative rounded-2xl overflow-hidden bg-slate-900 text-white border border-slate-200">
         <div data-parallax-bg class="parallax-layer pointer-events-none absolute inset-0">
-          <img src="${ASSETS.sembako}" alt="Layanan Resmi Koperasi Desa Merah Putih Desa Pawidean" width="800" height="600" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
+          <img src="${ASSETS.sembako}" alt="Layanan Resmi Koperasi Desa Merah Putih Desa Pawidean" width="662" height="496" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-30" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#7F1D1D]/95 via-[#991B1B]/85 to-slate-900/75"></div>
         <div data-reveal="fade-up" class="relative p-6 sm:p-8 max-w-3xl space-y-2">
